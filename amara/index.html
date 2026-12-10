@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安澜 AMARA 智能守护手环 · 产品概念设计 | 郑若曦</title>
+<meta name="description" content="安澜 AMARA：把守护做成首饰。面向夜间独行与独居场景的智能守护手环，从市场观察、形态推演、结构定义到配色与功能逻辑的完整产品概念设计。">
+<style>
+:root{
+  --ink:#1A1A1A; --ink-soft:#5C574F; --ink-faint:#70695E;
+  --ivory:#FAF8F4; --sand:#F1E9DE; --line:rgba(26,26,26,.14); --line-soft:rgba(26,26,26,.08);
+  --night:#0E1517; --night-2:#18211F;
+  --gold:#B8935A; --alarm:#B23A32;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 6vw}
+section{padding:9vh 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.2vw,38px);line-height:1.35;margin-bottom:20px}
+h3{font-family:var(--serif);font-weight:400;font-size:19px;margin-bottom:10px}
+p{color:var(--ink-soft);max-width:780px}
+.label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.back{display:inline-block;font-size:11px;color:var(--ink-soft);text-decoration:none;letter-spacing:.1em;margin-bottom:22px}
+.back:hover{color:var(--ink)}
+figure img{border:1px solid var(--line);width:100%;background:#fff}
+figure figcaption{font-size:10px;color:var(--ink-faint);margin-top:9px;letter-spacing:.04em;line-height:1.7}
+
+/* ---------- hero ---------- */
+.hero{padding:13vh 0 8vh;border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,68px);line-height:1.08;margin-bottom:14px;letter-spacing:.01em}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ink-soft);margin-bottom:24px}
+.hero .lead{font-size:14px;max-width:660px;margin-bottom:30px}
+.meta-row{display:flex;gap:38px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);padding-top:22px;border-top:1px solid var(--line-soft)}
+.meta-row div span{display:block;font-size:10px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:3px}
+.tags{margin-top:26px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:10px;letter-spacing:.12em;color:var(--ink-soft);margin:0 6px 6px 0}
+
+/* ---------- 全出血深色舞台 ---------- */
+.stage{width:100vw;position:relative;left:50%;margin-left:-50vw;background:var(--night);border-bottom:none;padding:0}
+.stage .inner{max-width:1280px;margin:0 auto;padding:0}
+.stage figure{margin:0;position:relative}
+.stage img{width:100%;height:auto;border:0;display:block}
+.stage .cap{padding:22px 6vw 6vh;max-width:1080px;margin:0 auto}
+.stage .cap p{color:rgba(237,232,224,.62);font-size:11px;letter-spacing:.05em;margin-bottom:14px}
+.stage .cap .big{font-family:var(--serif);font-style:italic;font-size:clamp(15px,2vw,19px);color:rgba(237,232,224,.9);line-height:1.8;letter-spacing:.01em;max-width:640px;margin-bottom:0}
+
+/* ---------- 对照 ---------- */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:32px;border-top:1px solid var(--line)}
+.compare>div{padding:26px 0 8px}
+.compare>div:first-child{padding-right:38px;border-right:1px solid var(--line)}
+.compare>div:last-child{padding-left:38px}
+.compare ul{list-style:none;margin-top:6px}
+.compare li{font-size:12.5px;color:var(--ink-soft);padding:9px 0 9px 20px;border-bottom:1px solid var(--line-soft);position:relative;line-height:1.65}
+.compare li:last-child{border-bottom:none}
+.compare>div:first-child li::before{content:"";position:absolute;left:2px;top:18px;width:7px;height:1px;background:var(--ink-faint);opacity:.6}
+.compare>div:last-child li{color:var(--ink)}
+.compare>div:last-child li::before{content:"";position:absolute;left:2px;top:16px;width:5px;height:5px;border-radius:50%;background:var(--alarm)}
+.conclusion{margin-top:28px;padding:18px 22px;border-left:2px solid var(--ink);background:rgba(26,26,26,.028);font-size:13px;color:var(--ink);max-width:none;line-height:1.85}
+
+/* ---------- 观察三条 ---------- */
+.obs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.obs>div{padding:22px 24px 20px 0}
+.obs>div+div{padding-left:24px;border-left:1px solid var(--line-soft)}
+.obs b{display:block;font-size:9.5px;letter-spacing:.22em;color:var(--gold);font-weight:400;text-transform:uppercase;margin-bottom:8px}
+.obs p{font-size:12.5px;line-height:1.75;margin:0;max-width:none}
+
+/* ---------- 通用栅格 ---------- */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+/* ---------- 引语 ---------- */
+blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.7vw,29px);line-height:1.6;color:var(--ink);margin:6px 0 30px;padding-left:22px;border-left:1px solid var(--line)}
+
+/* ---------- 形态三条 ---------- */
+.three{margin-top:30px;border-top:1px solid var(--line)}
+.three>div{display:grid;grid-template-columns:38px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line-soft);align-items:start}
+.three .n{font-family:var(--serif);font-size:13px;color:var(--gold);padding-top:2px}
+.three h3{margin-bottom:5px;font-size:16px}
+.three p{font-size:12.5px;margin:0;max-width:600px;line-height:1.75}
+
+/* ---------- 结构图标注 ---------- */
+.mark{position:relative}
+.mark img{display:block}
+.pin{position:absolute;width:27px;height:27px;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9.5px;color:#fff;background:rgba(14,21,23,.58);letter-spacing:.03em;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.struct-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.struct-list>div{font-size:12px;color:var(--ink-soft);line-height:1.7}
+.struct-list b{display:block;font-size:12px;color:var(--ink);font-weight:400;margin-bottom:4px;letter-spacing:.02em}
+.struct-list em{font-family:var(--serif);font-style:normal;font-size:10px;color:var(--gold);letter-spacing:.14em;margin-right:7px}
+
+/* ---------- 配色 ---------- */
+.color-note{display:flex;gap:12px;align-items:baseline;margin-top:14px;font-size:10.5px;color:var(--ink-faint)}
+.color-note i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.cw{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.cw>div{padding:20px 20px 18px 0}
+.cw>div+div{padding-left:20px;border-left:1px solid var(--line-soft)}
+.cw b{display:block;font-family:var(--serif);font-size:14px;font-weight:400;margin-bottom:3px;letter-spacing:.02em}
+.cw span{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+.cw i{display:block;width:100%;height:5px;margin-bottom:14px;border-radius:1px}
+
+/* ---------- 功能四格 ---------- */
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.feats>div{padding:24px 30px 22px 0;border-bottom:1px solid var(--line-soft)}
+.feats>div:nth-child(2n){padding-left:30px;padding-right:0;border-left:1px solid var(--line-soft)}
+.feats .n{font-size:9.5px;letter-spacing:.22em;color:var(--gold);margin-bottom:7px}
+.feats h3{font-size:17px;margin-bottom:7px}
+.feats p{font-size:12.5px;line-height:1.75;margin:0;max-width:none}
+
+/* ---------- 同心圆 ---------- */
+.radar-blk{margin-top:52px;padding-top:44px;border-top:1px solid var(--line)}
+.radar{display:grid;grid-template-columns:460px minmax(0,1fr);gap:38px;align-items:center;margin-top:22px}
+.radar svg{width:100%;height:auto;overflow:visible}
+.radar-legend>div{padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.radar-legend>div:last-child{border-bottom:none}
+.radar-legend .db{font-family:var(--serif);font-size:22px;line-height:1.1;letter-spacing:.01em}
+.radar-legend .dt{font-size:11px;color:var(--ink-faint);letter-spacing:.12em;margin-top:3px}
+.radar-legend .ds{font-size:11.5px;color:var(--ink-soft);margin-top:6px;line-height:1.6}
+
+/* ---------- 时间轴 ---------- */
+.tl-blk{margin-top:52px;padding-top:44px;border-top:1px solid var(--line)}
+.tl{position:relative;margin:34px 0 0;padding-top:30px}
+.tl-track{position:relative;height:16px;display:flex;border-radius:2px;overflow:hidden}
+.tl-seg{height:100%}
+.seg-a{width:16.667%;background:var(--alarm)}
+.seg-b{width:83.333%;background:#DCD5C9}
+.tl-mark{position:absolute;top:0;bottom:-9px;width:1px;background:rgba(26,26,26,.4)}
+.tl-mark.first{background:var(--ink)}
+.tl-lbl{position:absolute;top:-26px;font-size:10px;letter-spacing:.1em;color:var(--ink-soft);white-space:nowrap}
+.tl-lbl.end{transform:translateX(-100%)}
+.tl-key{display:flex;justify-content:space-between;margin-top:16px;font-size:10.5px;color:var(--ink-faint);letter-spacing:.04em}
+.tl-key b{color:var(--ink);font-weight:400}
+.tl-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.tl-cards>div{padding:18px 18px 16px 0}
+.tl-cards>div+div{padding-left:18px;border-left:1px solid var(--line-soft)}
+.tl-cards .s{font-family:var(--serif);font-size:13px;color:var(--gold);margin-bottom:4px;letter-spacing:.03em}
+.tl-cards b{display:block;font-size:13px;font-weight:400;color:var(--ink);margin-bottom:4px}
+.tl-cards p{font-size:11.5px;line-height:1.65;margin:0;max-width:none}
+.tl-note{margin-top:24px;font-size:12.5px;color:var(--ink);padding:16px 20px;background:rgba(178,58,50,.045);border-left:2px solid var(--alarm);max-width:none;line-height:1.8}
+.limit{margin-top:30px;font-size:12.5px;color:var(--ink-soft);padding:16px 20px;background:rgba(184,147,90,.06);border-left:2px solid var(--gold);max-width:none;line-height:1.85}
+
+/* ---------- 流程 ---------- */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:26px;border-top:1px solid var(--line)}
+.flow .step{flex:1;min-width:150px;padding:18px 18px 16px 0;border-bottom:1px solid var(--line-soft)}
+.flow .step+.step{padding-left:18px;border-left:1px solid var(--line-soft)}
+.flow .step b{font-family:var(--serif);font-size:22px;font-weight:400;display:block;margin-bottom:2px;color:var(--ink)}
+.flow .step span{font-size:11.5px;color:var(--ink-soft);line-height:1.6;display:block}
+
+/* ---------- 复盘 ---------- */
+.rework{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.rework>div{padding:24px 30px 20px 0;border-bottom:1px solid var(--line-soft)}
+.rework>div:nth-child(2n){padding-left:30px;padding-right:0;border-left:1px solid var(--line-soft)}
+.rework .label{margin-bottom:8px;color:var(--alarm)}
+.rework p{font-size:12.5px;line-height:1.8;margin:0;max-width:none}
+
+/* ---------- 轮廓对比 ---------- */
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.shapes>div{padding:26px 22px 22px 0;border-bottom:1px solid var(--line-soft)}
+.shapes>div+div{padding-left:26px;border-left:1px solid var(--line-soft)}
+.shapes svg{width:96px;height:96px;display:block;margin-bottom:18px;overflow:visible}
+.shapes .nm{font-family:var(--serif);font-size:15px;color:var(--ink);margin-bottom:4px}
+.shapes .ds{font-size:11.5px;color:var(--ink-faint);line-height:1.65}
+.shapes .on .nm{color:var(--gold)}
+
+/* ---------- 设计语言 ---------- */
+.lang{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.lang>div{padding:22px 24px 18px 0}
+.lang>div+div{padding-left:24px;border-left:1px solid var(--line-soft)}
+.lang b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;color:var(--ink);margin-bottom:7px}
+.lang p{font-size:11.5px;line-height:1.75;margin:0;max-width:none}
+
+/* ---------- 场景：三步 ---------- */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:32px;border-top:1px solid var(--line)}
+.steps3>div{padding:22px 24px 20px 0}
+.steps3>div+div{padding-left:24px;border-left:1px solid var(--line-soft)}
+.steps3 .n{font-family:var(--serif);font-size:10.5px;color:var(--gold);letter-spacing:.16em;margin-bottom:9px}
+.steps3 b{display:block;font-size:14px;font-weight:400;color:var(--ink);margin-bottom:6px}
+.steps3 p{font-size:11.5px;line-height:1.7;margin:0;max-width:none}
+
+/* ---------- 场景：距离—声压双轨 ---------- */
+.dual{margin-top:42px;border-top:1px solid var(--line);padding-top:8px}
+.dual-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:end;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+.dual-row:last-of-type{border-bottom:none}
+.dual-row .who em{display:block;font-family:var(--serif);font-style:normal;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+.dual-row .who{font-size:10.5px;color:var(--ink-faint);letter-spacing:.05em;line-height:1.5;padding-bottom:16px}
+.dual-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:114px;max-width:620px;border-bottom:1px solid var(--line);padding-bottom:0}
+.dual-bars>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.dual-bars .db2{font-size:10px;color:var(--ink-soft);margin-bottom:5px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.dual-bars .b{display:block;width:100%;max-width:66px;border-radius:2px 2px 0 0;background:#D9D2C6}
+.dual-bars .b.on{background:var(--alarm)}
+.dual-scale{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px;max-width:620px;font-size:9.5px;color:var(--ink-faint);letter-spacing:.06em;text-align:center}
+.dual-cap{margin-top:22px;font-size:11.5px;color:var(--ink-soft);line-height:1.8;max-width:780px}
+
+/* ---------- 声明 ---------- */
+.disclaimer{padding:7vh 0 9vh;font-size:11px;color:var(--ink-faint);line-height:1.9;border-top:1px solid var(--line)}
+.disclaimer p{font-size:11px;color:var(--ink-faint);max-width:760px;line-height:1.9}
+.foot{padding:0 0 50px;text-align:center;font-size:10px;letter-spacing:.2em;color:var(--ink-faint)}
+
+@media(max-width:900px){
+  .g2,.compare,.feats,.rework{grid-template-columns:1fr}
+  .compare>div:first-child{padding-right:0;border-right:none;border-bottom:1px solid var(--line)}
+  .compare>div:last-child{padding-left:0}
+  .feats>div:nth-child(2n){padding-left:0;border-left:none}
+  .rework>div:nth-child(2n){padding-left:0;border-left:none}
+  .obs,.g3,.g4,.cw,.struct-list,.tl-cards{grid-template-columns:1fr 1fr}
+  .obs>div+div,.cw>div+div,.tl-cards>div+div{border-left:none;padding-left:0}
+  .obs>div{padding:18px 0}
+  .lang,.steps3{grid-template-columns:1fr}
+  .lang>div,.steps3>div{padding:18px 0;border-left:none;border-bottom:1px solid var(--line-soft)}
+  .lang>div+div,.steps3>div+div{padding-left:0}
+  .dual-row{grid-template-columns:1fr;gap:6px}
+  .dual-row .who{padding-bottom:0}
+  .radar{grid-template-columns:1fr}
+  .pin{display:none}
+  .tl-lbl{font-size:9px}
+}
+@media(max-width:600px){
+  .obs,.g3,.g4,.cw,.struct-list,.tl-cards{grid-template-columns:1fr}
+  .shapes{grid-template-columns:1fr}
+  .shapes>div{padding:18px 0;border-left:none}
+  .shapes>div+div{padding-left:0}
+  .shapes svg{width:62px;height:62px;margin-bottom:10px}
+  .dual-bars{gap:8px;height:100px}
+  .dual-bars .db2{font-size:9px}
+  .dual-bars .b{max-width:none}
+  .tl-key{flex-direction:column;gap:3px}
+  .tl-key span:last-child{text-align:left}
+  .flow{flex-direction:column}
+  .flow .step{min-width:100%;padding-left:0;padding-right:0}
+  .flow .step+.step{border-left:none;padding-left:0;border-top:1px solid var(--line-soft)}
+  .cw>div{padding:16px 0;border-bottom:1px solid var(--line-soft)}
+  .tl-cards>div{padding:14px 0;border-bottom:1px solid var(--line-soft)}
+  .tl-lbl{font-size:8.5px;letter-spacing:0}
+  section{padding:7vh 0}
+  .hero{padding:9vh 0 6vh}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回作品集</a>
+
+  <header class="hero">
+    <p class="kicker">Product Concept · AIGC 全流程</p>
+    <h1>安澜 AMARA</h1>
+    <p class="sub">把守护做成首饰 · Safety, worn as jewellery.</p>
+    <p class="lead">一款面向夜间独行、独居与出差住宿场景的智能守护手环。从市场观察、形态推演、结构定义，到配色、功能逻辑与一场完整的发布会叙事，由一人在两周内用 AIGC 走完全流程。</p>
+    <div class="tags">
+      <span class="tag">产品概念</span><span class="tag">形态推演</span><span class="tag">结构定义</span>
+      <span class="tag">CMF 配色</span><span class="tag">隐私场景</span><span class="tag">叙事与发布</span><span class="tag">AIGC 工作流</span>
+    </div>
+    <div class="meta-row" style="margin-top:24px">
+      <div><span>角色</span>概念 / 视觉 / 叙事（独立）</div>
+      <div><span>周期</span>2026.11 · 两周</div>
+      <div><span>工具</span>AIGC · HTML/CSS · Keynote</div>
+      <div><span>交付</span>13 页发布会 · 5 组概念图</div>
+    </div>
+  </header>
+</div>
+
+<section class="stage">
+  <figure>
+    <img src="assets/sos-night.webp" alt="安澜 AMARA 佩戴于手腕，雨夜街道背景，屏幕显示红色 SOS">
+  </figure>
+  <div class="cap">
+    <p>概念氛围图 · 雨夜街道中的红色 SOS 是画面唯一光源 · AIGC 生成</p>
+    <p class="big">一个人走夜路时，手机在包里。<br>手腕上这块屏幕，是唯一不需要翻找的求救通道。</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="problem">
+    <p class="kicker">01 · 问题</p>
+    <h2>现有手环守住了健康，<br>漏掉了安全</h2>
+    <p>我把市面上的手环功能摊开来看，会发现一个很整齐的规律：它们都在解决「我状态怎么样」，没有解决「我出事了怎么办」。前者是记录，后者是救援——两者的技术栈相似，但产品逻辑完全不同。</p>
+
+    <div class="compare">
+      <div>
+        <p class="label">它们已经做得很好</p>
+        <ul>
+          <li>心率、血氧、睡眠的分期报告</li>
+          <li>运动模式与配速、轨迹记录</li>
+          <li>NFC 支付与门禁卡</li>
+          <li>消息提醒与找手机</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">但用户真正怕的是这些</p>
+        <ul>
+          <li>夜里独自回家，身后有人跟着</li>
+          <li>浴室、泳池滑倒，没人知道</li>
+          <li>独居老人跌倒，几小时后才被发现</li>
+          <li>意外那一刻，手机不在手上</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="obs">
+      <div>
+        <b>观察 01</b>
+        <p>手环正在被手表挤压，厂商的新增量几乎都押在「形态」上，而不是参数上。参数已经卷到头了。</p>
+      </div>
+      <div>
+        <b>观察 02</b>
+        <p>安全功能长期是手机 App 里的一个开关，它的隐含前提是——你还能腾出手，掏出手机，点亮屏幕。</p>
+      </div>
+      <div>
+        <b>观察 03</b>
+        <p>独居与夜间出行的场景在扩大，但没有产品把它当作主语，只把它当作一个附加卖点。</p>
+      </div>
+    </div>
+
+    <p class="conclusion">机会：把「安全」做成手环的第一性功能，而不是手机 App 里的一个开关。</p>
+  </section>
+
+  <section id="insight">
+    <p class="kicker">02 · 洞察</p>
+    <h2>深夜独行的二十分钟</h2>
+    <blockquote>安全感不该是手机里的一个按钮。<br>它应该戴在手腕上。</blockquote>
+    <div class="g2">
+      <div>
+        <p>起点是一个非常具体的场景：从地铁站到家门口，那二十分钟。这段时间里，人的手通常在做三件事——攥着钥匙、扶着包、或者握着手机但不敢低头看。</p>
+        <p style="margin-top:14px">真正需要求助的那一刻，解锁、找 App、按住说话、等接通，每一步都在增加失败概率。而失败的成本是不可逆的。</p>
+        <p style="margin-top:14px">所以产品的第一性不是「记录健康」，是「在你还剩一点力气的时候，让声音先出去」。这也决定了后面所有设计取舍：按键必须在侧面且不需要看屏幕，报警必须不依赖网络，屏幕必须小到不像电子设备。</p>
+      </div>
+      <figure>
+        <img src="assets/wear-day.webp" alt="安澜 AMARA 佩戴于手腕，白天日常场景">
+        <figcaption>白天它只是一件首饰 · 这也是「戴满 24 小时」的前提 · AIGC 生成</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="form">
+    <p class="kicker">03 · 形态</p>
+    <h2>不是椭圆，是流动</h2>
+    <p>标准椭圆会被读成「运动手环」，圆角方形会被读成「手表」。AMARA 两条都不走：轮廓刻意不规则——一端饱满、一端收窄；环体也不是正圆，是一段被压扁、又扭转了 15° 的闭合曲线。远看它不像电子设备，像一个被水流磨过的金属件。</p>
+
+    <div class="shapes">
+      <div>
+        <svg viewBox="0 0 90 90" aria-hidden="true">
+          <circle cx="45" cy="45" r="28" fill="none" stroke="#B5AC9D" stroke-width="1.1"/>
+        </svg>
+        <div class="nm">正圆</div>
+        <div class="ds">被读成「传感器」。运动手环的标准解法。</div>
+      </div>
+      <div>
+        <svg viewBox="0 0 90 90" aria-hidden="true">
+          <rect x="17" y="17" width="56" height="56" rx="15" fill="none" stroke="#B5AC9D" stroke-width="1.1"/>
+        </svg>
+        <div class="nm">方圆</div>
+        <div class="ds">被读成「仪表」。手表的通用解法。</div>
+      </div>
+      <div class="on">
+        <svg viewBox="0 0 90 90" aria-hidden="true">
+          <path d="M16 44 C14 34 22 26 34 25 C46 24 56 30 62 34 C68 38 74 41 78 46 C72 52 66 56 58 60 C46 66 30 68 22 60 C16 54 17 49 16 44 Z"
+                fill="#B8935A" fill-opacity=".13" stroke="#B8935A" stroke-width="1.3"/>
+        </svg>
+        <div class="nm">不规则</div>
+        <div class="ds">被读成「一件首饰」。这是它唯一想要的读法。</div>
+      </div>
+    </div>
+
+    <p style="margin-top:34px">不规则不是随手画的。轮廓做了三处偏离，每一处都对应一个具体的佩戴问题，不是为了好看。</p>
+
+    <div class="three">
+      <div>
+        <span class="n">01</span>
+        <div>
+          <h3>轮廓偏离标准椭圆</h3>
+          <p>一端饱满、一端收窄，正面看像一枚被水流打磨过的卵石。避免和手表的工业几何撞脸。</p>
+        </div>
+      </div>
+      <div>
+        <span class="n">02</span>
+        <div>
+          <h3>环带截面非对称</h3>
+          <p>上下厚度不等，光在金属面上流动，不再是车床车出来的等厚件。侧面看有首饰的转折感。</p>
+        </div>
+      </div>
+      <div>
+        <span class="n">03</span>
+        <div>
+          <h3>15° 扭转贴合腕线</h3>
+          <p>模块随腕骨微微转向，抬腕看时间不用拧手臂，压在桌面上也不硌。</p>
+        </div>
+      </div>
+    </div>
+
+    <figure style="margin-top:34px">
+      <img src="assets/product-hero.webp" alt="安澜 AMARA 玫瑰金配色产品概念图">
+      <figcaption>概念主视觉 · 端到端 11mm，环径 52mm · AIGC 生成</figcaption>
+    </figure>
+    <p class="conclusion">结果：远看是首饰，近看才发现是设备。</p>
+
+    <div style="margin-top:44px">
+      <h3>设计的三个约束：不规则、极简、通勤百搭</h3>
+      <p style="font-size:12.5px;margin-top:6px">这三条不是风格形容词，是三条可以判断对错的规则——每一次改稿，我都会拿它们回来卡。</p>
+      <div class="lang">
+        <div>
+          <b>不规则</b>
+          <p>没有任何一条边是直线，也没有一条对称轴。正面看是卵石，侧面看是扭转的金属带——它不像被车床加工出来的东西。</p>
+        </div>
+        <div>
+          <b>极简</b>
+          <p>正面只有时间。没有表冠、没有按键、没有装饰刻线、没有发光边框。唯一的按键藏在侧面，唯一的开孔是那颗摄像头。</p>
+        </div>
+        <div>
+          <b>通勤百搭</b>
+          <p>四种金属色对应四种场合：衬衫、针织、T 恤、运动服都不冲突。它不做「科技感」，所以不需要你去配一件「配得上它」的衣服。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px">
+      <h3>一毫米里，藏着求救的通道</h3>
+      <p style="font-size:12.5px;margin-top:6px">11mm 的模块里塞进了针孔摄像头、蓝宝石传感器与 120dB 蜂鸣腔体。厚度是这里最硬的约束——每加 1mm，它就更像设备、更不像首饰。</p>
+      <figure class="mark" style="margin-top:22px;position:relative">
+        <img src="assets/detail.webp" alt="安澜 AMARA 侧视细节，可见针孔摄像头与蓝宝石传感器">
+        <span class="pin" style="left:65.4%;top:53.3%">01</span>
+        <span class="pin" style="left:66.2%;top:63.2%">02</span>
+        <figcaption>概念细节图 · 模块右侧的圆孔与宝石结构 · AIGC 生成</figcaption>
+      </figure>
+      <div class="struct-list">
+        <div><b><em>01</em>针孔摄像头</b>两用：平时留存 10 秒画面用于事后核验，不持续录制；也是检测针孔摄像头的接收端。</div>
+        <div><b><em>02</em>蓝宝石传感器</b>贴合皮肤的接触面，抗刮，同时承担心率与血氧采样。</div>
+        <div><b><em>03</em>120dB 蜂鸣腔体</b>相当于站在消防警报旁边，全程鸣笛可持续 30 分钟。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="color">
+    <p class="kicker">04 · 配色</p>
+    <h2>四种材质，四种性格</h2>
+    <p>四种金属，四种场合，一个形态。屏幕一律做成黑色：熄屏时它与表体同调，产品先被读成一件深色首饰，而不是一块亮着的屏；亮起时只有时间和一句询问，不抢脸。</p>
+
+    <figure style="margin-top:28px">
+      <img src="assets/colorways.webp" alt="安澜 AMARA 四种配色：玫瑰金、曜石黑、樱花粉、月岩灰">
+      <figcaption>上：玫瑰金 / 曜石黑 · 下：樱花粉 / 月岩灰 · 概念渲染（发布会 Deck 原图）</figcaption>
+    </figure>
+
+    <div class="cw">
+      <div><i style="background:#C9A277"></i><b>玫瑰金 × 黑陶瓷</b><span>通勤与晚宴都不出戏</span></div>
+      <div><i style="background:#2B2B2D"></i><b>曜石黑 × 金属链</b><span>中性克制，适合叠戴</span></div>
+      <div><i style="background:#E3C0BC"></i><b>樱花粉 × 陶瓷</b><span>轻盈，偏年轻女性</span></div>
+      <div><i style="background:#9B9B98"></i><b>月岩灰 × 拉丝金属</b><span>运动户外，耐看耐刮</span></div>
+    </div>
+
+    <p class="conclusion">这是首饰的逻辑，不是电子产品的逻辑——所以它没有「主推色」，四个色是四个佩戴场景。</p>
+  </section>
+
+  <section id="function">
+    <p class="kicker">05 · 功能</p>
+    <h2>四重守护，一个动作</h2>
+
+    <div class="feats">
+      <div>
+        <p class="n">01</p>
+        <h3>三连击报警</h3>
+        <p>侧面金属键连按三下，鸣笛拉满并推送定位。0.5 秒内完成，戴着手套也能按到——不需要看屏幕。</p>
+      </div>
+      <div>
+        <p class="n">02</p>
+        <h3>溺水与撞击自动 SOS</h3>
+        <p>六轴加速度加水面压力双判定，15 秒内未撤销，自动呼叫 120 并推送紧急联系人。</p>
+      </div>
+      <div>
+        <p class="n">03</p>
+        <h3>摔倒检测</h3>
+        <p>识别跌倒姿态后询问，30 秒无应答即升级为自动呼叫。长按 1 秒可撤销误报。</p>
+      </div>
+      <div>
+        <p class="n">04</p>
+        <h3>基础手表功能</h3>
+        <p>时间、消息、心率血氧、睡眠、门禁卡，一样不少。它得先能被戴住，才谈得上被信任。</p>
+      </div>
+    </div>
+    <p class="conclusion">四项功能共享同一个前提：紧急时，你不需要先找到手机。</p>
+
+    <div class="radar-blk">
+      <h3>越靠近，声音越大</h3>
+      <p style="font-size:12.5px;margin-top:6px">反尾随不能靠人判断。毫米波距离感应负责「有没有人」，环境声纹比对负责「是不是同一个人」——持续靠近 3 秒才触发，路过不算。</p>
+
+      <div class="radar">
+        <svg viewBox="0 42 370 316" role="img" aria-label="反尾随距离分三档：0.5 米 95 分贝、1.5 米 75 分贝、3 米 55 分贝。圆心为手环位置，三个圆按真实距离等比绘制">
+          <circle cx="160" cy="200" r="150" fill="#EDF0F0" stroke="#C2CDD0" stroke-width="0.8"/>
+          <circle cx="160" cy="200" r="75" fill="#F4ECDD" stroke="#CBA97A" stroke-width="0.8"/>
+          <circle cx="160" cy="200" r="25" fill="#F0D9D5" stroke="#B23A32" stroke-width="1"/>
+          <line x1="160" y1="200" x2="322" y2="200" stroke="#B5ADA0" stroke-width="0.6" stroke-dasharray="2 3"/>
+          <circle cx="160" cy="200" r="5.5" fill="#1A1A1A"/>
+          <circle cx="185" cy="200" r="2.8" fill="#B23A32"/>
+          <circle cx="235" cy="200" r="2.8" fill="#CBA97A"/>
+          <circle cx="310" cy="200" r="2.8" fill="#8C979D"/>
+          <text x="185" y="226" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#B23A32" paint-order="stroke" stroke="#FAF8F4" stroke-width="3.4" stroke-linejoin="round">0.5m</text>
+          <text x="235" y="226" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#9A7B4C" paint-order="stroke" stroke="#FAF8F4" stroke-width="3.4" stroke-linejoin="round">1.5m</text>
+          <text x="316" y="226" text-anchor="start" font-family="Georgia,serif" font-size="11" fill="#8C979D" paint-order="stroke" stroke="#FAF8F4" stroke-width="3.4" stroke-linejoin="round">3m</text>
+        </svg>
+
+        <div class="radar-legend">
+          <div>
+            <div class="db" style="color:#B23A32">95 dB</div>
+            <div class="dt">贴身 · 相当于电锯启动</div>
+            <div class="ds">唯一能让整条街回头的声音。</div>
+          </div>
+          <div>
+            <div class="db" style="color:#9A7B4C">75 dB</div>
+            <div class="dt">一个身位 · 接近吸尘器</div>
+            <div class="ds">足以打断对方继续靠近的节奏。</div>
+          </div>
+          <div>
+            <div class="db" style="color:#8C979D">55 dB</div>
+            <div class="dt">三米外 · 只是警示</div>
+            <div class="ds">持续靠近 3 秒才响，路过的人不会触发。</div>
+          </div>
+        </div>
+      </div>
+      <p class="conclusion">只留 10 秒声纹特征，不录音、不录像——反尾随要的不是证据，而是把「不对劲」提前变成声音。</p>
+    </div>
+
+    <div class="tl-blk">
+      <h3>摔倒之后的三分钟</h3>
+      <p style="font-size:12.5px;margin-top:6px">四个节点按真实时间比例排列。看上去前三步很挤，是因为它们真的很快——而后面那一大段空白，是救护车在路上的时间。</p>
+
+      <div class="tl">
+        <div class="tl-track">
+          <div class="tl-seg seg-a"></div>
+          <div class="tl-seg seg-b"></div>
+        </div>
+        <div class="tl-mark first" style="left:0"><span class="tl-lbl" style="left:0">0s</span></div>
+        <div class="tl-mark" style="left:5.556%"><span class="tl-lbl" style="left:0">10s</span></div>
+        <div class="tl-mark" style="left:16.667%"><span class="tl-lbl" style="left:0">30s</span></div>
+        <div class="tl-mark" style="left:100%"><span class="tl-lbl end" style="left:0">180s</span></div>
+      </div>
+
+      <div class="tl-key">
+        <span><b>0–30s</b> 识别与呼叫 · 占全程 1/6</span>
+        <span><b>30–180s</b> 救护车在途 · 占全程 5/6</span>
+      </div>
+
+      <div class="tl-cards">
+        <div><div class="s">0s</div><b>姿态突变</b><p>三轴加速度突变超过 2.5g，判定为跌倒而非蹲下。</p></div>
+        <div><div class="s">10s</div><b>腕上询问</b><p>屏幕亮起「需要帮助吗」，等待长按确认或语音回应。</p></div>
+        <div><div class="s">30s</div><b>自动呼叫</b><p>无应答即拨通 120，播报定位与联系人信息。</p></div>
+        <div><div class="s">180s</div><b>通知家属</b><p>同步推送紧急联系人，附既往病史与用药提示。</p></div>
+      </div>
+
+      <p class="tl-note">救护车到达前的三分钟，决定的是后果，不是体验。所以 AMARA 把「识别—询问—呼叫—通知」压进了同一块 11mm 的模块——这也是为什么它必须能戴满 24 小时。</p>
+    </div>
+
+    <p style="margin-top:38px;font-size:13px;color:var(--ink)">以上四件都发生在「已经出事」之后。还有一件发生在什么都没发生的时候——它不救你，它让你不必一个人确认这间房安不安全。</p>
+  </section>
+
+  <section id="camera">
+    <p class="kicker">06 · 场景</p>
+    <h2>酒店房间的十分钟</h2>
+    <blockquote>进门第一件事不是开灯。<br>是先确认这间房只有你一个人。</blockquote>
+    <p>出差、旅行、短租，女生进房间后的动作几乎是固定的：拉上窗帘、关灯、把手机摄像头反过来扫一圈床头和插座。这套动作每一次都要重做，靠肉眼、靠运气，而且做完心里仍然没底——因为你不确定自己漏了哪个角度。</p>
+    <p style="margin-top:14px">这是「安全」里最日常、也最说不出口的一段。它和前面四件事不在同一个时刻发生：那四件是出事之后把声音送出去，这一件是在什么都没发生的时候把不确定消掉。但它们用的是同一套硬件。</p>
+
+    <h3 style="margin-top:42px">不需要新增任何零件</h3>
+    <p style="font-size:12.5px;margin-top:6px">这是这个功能最值得说的地方：手环里已经有三样东西可以直接用，BOM 一行没加。</p>
+    <div class="lang">
+      <div>
+        <b>2.4G / 5G 射频</b>
+        <p>无线摄像头要持续往外发信号才能工作，RSSI 随距离衰减。这是「越靠近越响」的物理来源，也是唯一需要在产线上标定的参数。</p>
+      </div>
+      <div>
+        <b>磁力计</b>
+        <p>有线摄像头不发射射频，但镜头模组里有线圈和磁铁。射频探不到的，靠磁场异常兜底。</p>
+      </div>
+      <div>
+        <b>120dB 蜂鸣器</b>
+        <p>原本用于报警的腔体，在这里改成刻度：越近，间隔越短、声压越高。不看屏幕也知道远近。</p>
+      </div>
+    </div>
+
+    <div class="steps3">
+      <div>
+        <div class="n">STEP 01</div>
+        <b>抬手进入检测</b>
+        <p>侧面键长按 2 秒进入扫描态。不用掏手机、不用装 App、不用连网。</p>
+      </div>
+      <div>
+        <div class="n">STEP 02</div>
+        <b>沿墙面缓慢横扫</b>
+        <p>一次一面墙，每面约 10 秒。优先顺序写死在屏上：床头、插座、烟雾报警器、镜子。</p>
+      </div>
+      <div>
+        <div class="n">STEP 03</div>
+        <b>声音自己说话</b>
+        <p>越靠近，蜂鸣越密越响。0.5 米内长按 1 秒存证，屏幕记下方位与信号强度，事后可回看。</p>
+      </div>
+    </div>
+
+    <div class="dual">
+      <div class="dual-row">
+        <div class="who"><em>反尾随</em>有人靠近你</div>
+        <div>
+          <div class="dual-bars">
+            <div><span class="db2">55</span><span class="b" style="height:49px"></span></div>
+            <div><span class="db2">75</span><span class="b" style="height:66px"></span></div>
+            <div><span class="db2">88</span><span class="b" style="height:78px"></span></div>
+            <div><span class="db2">95</span><span class="b on" style="height:84px"></span></div>
+          </div>
+          <div class="dual-scale"><span>3.0 m</span><span>1.5 m</span><span>0.8 m</span><span>0.5 m</span></div>
+        </div>
+      </div>
+      <div class="dual-row">
+        <div class="who"><em>找摄像头</em>你靠近它</div>
+        <div>
+          <div class="dual-bars">
+            <div><span class="db2">—</span><span class="b" style="height:6px"></span></div>
+            <div><span class="db2">55</span><span class="b" style="height:49px"></span></div>
+            <div><span class="db2">78</span><span class="b" style="height:70px"></span></div>
+            <div><span class="db2">95</span><span class="b on" style="height:84px"></span></div>
+          </div>
+          <div class="dual-scale"><span>3.0 m</span><span>1.5 m</span><span>0.8 m</span><span>0.5 m</span></div>
+        </div>
+      </div>
+      <p class="dual-cap">两个功能共用同一条「距离—声压」曲线，只是方向相反、阈值不同：反尾随从 3 米就开始试探，怕来不及；找摄像头要到 1.5 米内才出声，怕在走廊里误响。真正被复用的不是传感器，是这套输出模型。</p>
+    </div>
+
+    <p class="limit">边界写清楚：它只对无线摄像头敏感；有线设备要靠磁力计，灵敏度明显下降；镜面与金属条会产生误报。所以它的定位是「告诉你该检查哪里」，不是「替你确认安全」——最后那一下判断，仍然由人来做。</p>
+  </section>
+
+  <section id="retro">
+    <p class="kicker">07 · 复盘</p>
+    <h2>两周，一个人，一套完整叙事</h2>
+    <p>这套东西不是画出来的，是跑出来的。AIGC 承担了执行，我承担判断——包括判断哪一版不能用。</p>
+
+    <div class="flow">
+      <div class="step"><b>01</b><span>设计调研<br>拆竞品功能矩阵，找功能空白</span></div>
+      <div class="step"><b>02</b><span>创意灵感<br>从场景倒推形态，定三处偏离</span></div>
+      <div class="step"><b>03</b><span>概念图生成<br>固定形态基准，再改材质与配色</span></div>
+      <div class="step"><b>04</b><span>发布会叙事<br>13 页，从问题到价格的完整闭环</span></div>
+    </div>
+
+    <div class="rework">
+      <div>
+        <p class="label">返工 01 · 形态漂移</p>
+        <p>同一段描述生成四次，表体长宽比、表带接口、屏幕比例都不一样。真正的解法不是改 prompt，而是先选定一张「形态基准图」，后续全部用图生图约束，只改材质和颜色。这是我在这套流程里学到最实用的一条。</p>
+      </div>
+      <div>
+        <p class="label">返工 02 · 比例失真</p>
+        <p>初版把 0 / 10 / 30 / 180 秒画成等距，把 3 / 1.5 / 0.5 米画成等半径差——看上去整齐，但把「前 30 秒有多紧」和「越靠近声音越急」这两件事全抹平了。这一版全部改成真实比例。</p>
+      </div>
+    </div>
+
+    <p class="conclusion" style="margin-top:34px">如果重做一次，我会先做这一件事：把时间轴和距离图画对。因为它们错了，整份方案的「严谨感」就是假的——而面试官最先怀疑的，往往不是审美，是数字。</p>
+  </section>
+
+  <div class="disclaimer">
+    <p><b style="color:var(--ink);font-weight:400">项目说明 ·</b> 本页为课程作业「AIGC 产品概念设计」的成果展示。产品形态、结构参数、功能设定与场景均为概念设定，不构成真实产品信息；其中的传感器方案、检测方式与声压阈值属概念推演，未经过硬件与算法验证；全部产品图与场景图由 AIGC 生成，非工业设计建模渲染，未经过 CMF 与结构可行性验证。页内不含市场统计数据。</p>
+  </div>
+
+  <div class="foot">AMARA · 2026</div>
+</div>
+</body>
+</html>

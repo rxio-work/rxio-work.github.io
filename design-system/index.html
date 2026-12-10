@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCENT CHANT · 设计系统规范</title>
+<style>
+:root{
+  --ink:#1A1A1A; --ink-soft:#5C574F; --ink-faint:#70695E;
+  --ivory:#FAF8F4; --sand:#F5EBE0; --mist:#EFF1EE; --line:rgba(26,26,26,.14);
+  --sea:#4E8C96; --after:#C98B6B; --tundra:#4A6455; --fruit:#D9A441;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 6vw}
+section{padding:7vh 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,34px);margin-bottom:6px}
+h3{font-family:var(--serif);font-weight:400;font-size:17px;margin-bottom:12px}
+p{color:var(--ink-soft);max-width:760px}
+.label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.hero{padding:10vh 0 7vh}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,56px);line-height:1.15;margin-bottom:12px}
+.hero p{font-family:var(--serif);font-style:italic;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+/* 色板 */
+.sw{height:96px;border:1px solid var(--line);margin-bottom:8px;position:relative}
+.sw span{position:absolute;bottom:6px;right:8px;font-size:9px;opacity:.55;font-family:var(--sans)}
+.sw-name{font-size:12px;color:var(--ink)}
+.sw-hex{font-size:10px;color:var(--ink-faint);font-family:var(--sans)}
+.sw-usage{font-size:11px;color:var(--ink-soft);margin-top:4px}
+/* 字阶 */
+.type-row{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:300px 1fr 150px;gap:24px;align-items:baseline}
+.type-row .t1,.type-row .body-sample{white-space:nowrap}
+.type-row .t1{font-family:var(--serif)}
+.type-row .meta{font-size:10px;color:var(--ink-faint);text-align:right}
+/* 间距 */
+.space-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.space-row .bar{height:14px;background:var(--sea);opacity:.65}
+.space-row .cap{font-size:11px;color:var(--ink-soft);min-width:110px}
+/* 组件 */
+.card-demo{border:1px solid var(--line);background:#fff;padding:14px;display:flex;gap:14px;align-items:center}
+.card-demo.active{border-color:var(--ink);border-width:1.5px}
+.thumb{width:54px;height:70px;background:var(--sand);flex:none;object-fit:cover}
+.num{font-family:var(--serif);font-size:30px;color:var(--ink);opacity:.5;line-height:1}
+.card-demo.active .num{opacity:1}
+.card-txt strong{font-family:var(--serif);font-weight:400;font-size:14px;display:block}
+.card-txt span{font-size:9px;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+.state{display:inline-block;font-size:10px;letter-spacing:.12em;color:var(--ink-faint);padding:6px 10px;border:1px solid var(--line);margin-right:6px}
+.state.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* 图形符号 */
+.symbol{height:90px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+@media(max-width:768px){.grid2{grid-template-columns:1fr}.type-row{grid-template-columns:1fr;gap:2px}.type-row .meta{text-align:left}.grid4{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="/" style="display:inline-block;font-size:11px;color:#70695E;text-decoration:none;letter-spacing:.1em;margin:0 0 20px;">← 返回作品集</a>
+
+
+  <header class="hero">
+    <p class="kicker">Design System · SCENT CHANT</p>
+    <h1>自然意象系列<br>视觉规范</h1>
+    <p>Color · Typography · Grid · Components · 2026.11</p>
+  </header>
+
+  <section>
+    <p class="kicker">01 · Color</p>
+    <h2>色彩系统</h2>
+    <p>象牙白打底，暖砂作幕，雾白承托细节；四款主题色取自气味意象，控制在相近明度区间，并置时不互相抢色。正文与辅助文字对底色实测对比度 4.6–16.4:1，满足 WCAG AA 小字 4.5:1 要求。</p>
+    <div class="grid4" style="margin-top:26px">
+      <div><div class="sw" style="background:#FAF8F4"></div><div class="sw-name">象牙白 · 主背景</div><div class="sw-hex">#FAF8F4</div><div class="sw-usage">页面基底</div></div>
+      <div><div class="sw" style="background:#F5EBE0"></div><div class="sw-name">暖砂 · 次背景</div><div class="sw-hex">#F5EBE0</div><div class="sw-usage">第二幕</div></div>
+      <div><div class="sw" style="background:#EFF1EE"></div><div class="sw-name">雾白 · 次背景</div><div class="sw-hex">#EFF1EE</div><div class="sw-usage">第三幕</div></div>
+      <div><div class="sw" style="background:#1A1A1A"></div><div class="sw-name">墨黑 · 文字</div><div class="sw-hex">#1A1A1A</div><div class="sw-usage">标题 / 正文</div></div>
+    </div>
+    <div class="label" style="margin-top:34px">四款主题色 · Scent accents</div>
+    <div class="grid4">
+      <div><div class="sw" style="background:#C98B6B"></div><div class="sw-name">一朵小花</div><div class="sw-hex">#C98B6B · After</div></div>
+      <div><div class="sw" style="background:#D9A441"></div><div class="sw-name">无花果马天尼</div><div class="sw-hex">#D9A441 · Fruit</div></div>
+      <div><div class="sw" style="background:#4A6455"></div><div class="sw-name">威士忌</div><div class="sw-hex">#4A6455 · Tundra</div></div>
+      <div><div class="sw" style="background:#4E8C96"></div><div class="sw-name">仲夏夜</div><div class="sw-hex">#4E8C96 · Sea</div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">02 · Typography</p>
+    <h2>字体层级</h2>
+    <p>只用一个字重（400），靠字号、字距与字体家族建立层级。标题走衬线（中文宋体 / 西文 Georgia），正文走无衬线，英文标签统一大写 + 宽字距。</p>
+    <div style="margin-top:24px">
+      <div class="type-row"><div class="t1" style="font-size:34px">自然意象系列</div><div>Display · Hero 标题 · 字距 .06em</div><div class="meta">clamp(40–88px)</div></div>
+      <div class="type-row"><div class="t1" style="font-size:26px">把光，装进玻璃里。</div><div>Heading 1 · 章节标题</div><div class="meta">clamp(26–44px)</div></div>
+      <div class="type-row"><div class="t1" style="font-size:19px">De Petites Fleurs</div><div>Heading 2 · 香型名 / 副标题</div><div class="meta">clamp(13–17px)</div></div>
+      <div class="type-row"><div style="font-size:13px">高透玻璃、清晰液面弧线、黑色亮面宽檐盖。</div><div>Body · 正文 · 行高 1.9</div><div class="meta">13px / 1.9</div></div>
+      <div class="type-row"><div style="font-size:10px;letter-spacing:.3em">COLLECTION / 04 SCENTS</div><div>Kicker · 章节标签 · 大写宽字距</div><div class="meta">10px / .3em</div></div>
+      <div class="type-row"><div class="t1" style="font-size:13px;font-style:italic">Light, held in a bottle.</div><div>Accent · 西文斜体点缀</div><div class="meta">13px italic</div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">03 · Grid & spacing</p>
+    <h2>网格与间距</h2>
+    <p>桌面端 6vw 安全边距内容居中，最大宽度 1240px；画廊与套盒采用 4 列栅格。纵向节奏以 8px 为基数，章节间用细线分隔而非色块。</p>
+    <div class="grid2" style="margin-top:24px">
+      <div>
+        <div class="label">间距刻度</div>
+        <div class="space-row"><div class="bar" style="width:8px"></div><span class="cap">8px · 微调</span></div>
+        <div class="space-row"><div class="bar" style="width:16px"></div><span class="cap">16px · 元素内</span></div>
+        <div class="space-row"><div class="bar" style="width:24px"></div><span class="cap">24px · 组件间</span></div>
+        <div class="space-row"><div class="bar" style="width:48px"></div><span class="cap">48px · 区块间</span></div>
+        <div class="space-row"><div class="bar" style="width:92px"></div><span class="cap">92px · 章节间</span></div>
+      </div>
+      <div>
+        <div class="label">形态语言</div>
+        <p style="font-size:13px">极简直角（0–4px 圆角）· 1px 细线分隔 · 大量留白 · 低对比装饰层。装饰不出画面，只做衬底。</p>
+        <div class="label" style="margin-top:22px">图形符号 · 液面弧线</div>
+        <div class="symbol">
+          <svg width="120" height="60" viewBox="0 0 120 60" aria-label="液面弧线符号">
+            <path d="M10 30 Q60 14 110 30" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+            <path d="M18 40 Q60 27 102 40" fill="none" stroke="#1A1A1A" stroke-width="0.5" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">04 · Components</p>
+    <h2>组件与状态</h2>
+    <p style="margin-top:6px">在 Figma 中以 Variant Set 搭建 Button 组件，三态共用同一套 Text style，颜色绑定全局变量——改一次变量，三态同步更新。</p>
+    <figure style="margin:24px 0 6px;background:#fff;border:1px solid var(--line);padding:22px 18px;text-align:center">
+      <img src="assets/figma-button-states.png" alt="Figma 中搭建的 Button 三态组件：Disabled / Default / Hover" style="max-width:100%;height:auto;display:block;margin:0 auto">
+      <figcaption style="font-size:10px;letter-spacing:.16em;color:var(--ink-faint);margin-top:16px;text-transform:uppercase">Figma · Button / Disabled · Default · Hover · Bound to variables</figcaption>
+    </figure>
+    <div class="grid2" style="margin-top:24px">
+      <div>
+        <div class="label">按钮 · Button / 三态</div>
+        <p style="font-size:13px">Disabled 禁用态：浅灰底 + 灰字，不响应操作；Default 默认态：墨黑底 + 白字，主要操作入口；Hover 悬停态：暖棕底，提示可点击。三态共用同一组变量，切换主题时无需逐个改色。</p>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="state">Disabled</span><span class="state on">Default</span><span class="state">Hover</span>
+        </div>
+      </div>
+      <div>
+        <div class="label">画廊卡片 · Gallery card</div>
+        <div class="card-demo active" style="margin-bottom:10px">
+          <span class="num">01</span>
+          <div class="thumb"></div>
+          <div class="card-txt"><strong>一朵小花</strong><span>De Petites Fleurs</span></div>
+        </div>
+        <div class="card-demo">
+          <span class="num">02</span>
+          <div class="thumb"></div>
+          <div class="card-txt"><strong>无花果</strong><span>Fig Martini</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:30px">
+      <div>
+        <div class="label">香调行 · Note row</div>
+        <div style="border-top:1px solid var(--line)">
+          <div style="display:grid;grid-template-columns:74px 1fr;gap:18px;padding:11px 0;border-bottom:1px solid var(--line)">
+            <div style="font-size:9px;letter-spacing:.24em;color:var(--ink-faint)">前调<span style="display:block;font-family:var(--serif);font-style:italic;margin-top:2px">Top</span></div>
+            <div style="font-size:12px;letter-spacing:.12em">柚子 · 橙子 · 香柠檬</div>
+          </div>
+          <div style="display:grid;grid-template-columns:74px 1fr;gap:18px;padding:11px 0;border-bottom:1px solid var(--line)">
+            <div style="font-size:9px;letter-spacing:.24em;color:var(--ink-faint)">中调<span style="display:block;font-family:var(--serif);font-style:italic;margin-top:2px">Middle</span></div>
+            <div style="font-size:12px;letter-spacing:.12em">小苍兰 · 铃兰 · 兰花</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="label">状态规则</div>
+        <p style="font-size:13px">卡片选中态：编号由 .5 透明度变 1，底部 2px 实线下划；悬停态整体上移 2px、透明度 .85。动效统一 .35–.7s ease，无弹跳。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:7vh 0;text-align:center;color:var(--ink-faint);font-size:11px;letter-spacing:.2em">
+    SCENT CHANT · DESIGN SYSTEM · 2026
+  </footer>
+
+</div>
+</body>
+</html>

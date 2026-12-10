@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCENT CHANT · 商品详情</title>
+<style>
+:root{
+  --ink:#1A1A1A; --ink-soft:#5C574F; --ink-faint:#70695E;
+  --ivory:#FAF8F4; --sand:#F5EBE0; --line:rgba(26,26,26,.12);
+  --serif:Georgia,"Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  --accent:#C98B6B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 5vw}
+
+/* 顶栏 */
+.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:15px;letter-spacing:.22em}
+.back{font-size:11px;color:var(--ink-faint);letter-spacing:.1em;transition:color .2s}
+.back:hover{color:var(--ink)}
+.topbar .right{display:flex;align-items:center;gap:26px}
+.cart{font-size:11px;letter-spacing:.12em;position:relative}
+.cart .badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;margin-left:6px;background:var(--ink);color:#fff;border-radius:99px;font-size:10px;transition:transform .25s}
+.cart .badge.pop{transform:scale(1.35)}
+
+.crumb{font-size:10px;letter-spacing:.14em;color:var(--ink-faint);padding:22px 0 26px}
+.crumb span{margin:0 8px;opacity:.5}
+
+/* 主区 */
+.main{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(40px,6vw,90px);align-items:start;padding-bottom:70px}
+
+/* 画廊 */
+.gallery{position:sticky;top:30px}
+.hero-img{width:100%;aspect-ratio:4/4.4;background:var(--sand);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.hero-img img.fade{opacity:0}
+.hero-tag{position:absolute;top:20px;left:20px;font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:var(--ink-soft)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.thumb{aspect-ratio:1;background:var(--sand);border:1px solid transparent;cursor:pointer;padding:0;overflow:hidden;transition:border-color .2s}
+.thumb.on{border-color:var(--ink)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 信息 */
+.info{padding-top:8px}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px}
+.title{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.1;margin-bottom:8px;transition:opacity .2s}
+.en{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink-soft);margin-bottom:18px}
+.rating{font-size:10px;letter-spacing:.08em;color:var(--ink-faint);margin-bottom:24px}
+.rating b{color:var(--ink);font-weight:400}
+.price{font-family:var(--serif);font-size:30px;margin-bottom:6px}
+.price-note{font-size:10px;color:var(--ink-faint);letter-spacing:.08em;margin-bottom:26px}
+.desc{font-size:12px;line-height:1.9;color:var(--ink-soft);max-width:460px;margin-bottom:30px;padding-top:22px;border-top:1px solid var(--line)}
+
+/* 规格 */
+.opt-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
+.opt-label .val{color:var(--ink);letter-spacing:.06em;text-transform:none;font-size:11px}
+.sizes{display:flex;gap:10px;margin-bottom:28px}
+.size{border:1px solid var(--line);background:#fff;padding:11px 0;flex:1;text-align:center;cursor:pointer;font-size:12px;transition:all .2s;font-family:var(--sans)}
+.size b{display:block;font-size:9px;color:var(--ink-faint);font-weight:400;margin-top:3px;letter-spacing:.06em}
+.size:hover{border-color:var(--ink-soft)}
+.size.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.size.on b{color:rgba(255,255,255,.7)}
+
+/* 数量 + 加购 */
+.buy{display:flex;gap:12px;margin-bottom:14px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);flex:none}
+.qty button{width:42px;height:50px;border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--ink)}
+.qty span{width:38px;text-align:center;font-size:13px}
+.add{flex:1;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+.add:hover{background:transparent;color:var(--ink)}
+.add.done{background:var(--ink-soft);border-color:var(--ink-soft)}
+
+.ship{font-size:10px;color:var(--ink-faint);letter-spacing:.06em;line-height:1.7}
+.ship::before{content:"✦";margin-right:8px;color:var(--accent)}
+
+/* 香调 */
+.notes{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.notes h3{font-family:var(--serif);font-weight:400;font-size:16px;margin-bottom:4px}
+.notes .sub{font-size:10px;color:var(--ink-faint);letter-spacing:.12em;margin-bottom:18px}
+.nrow{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}
+.nrow .st{font-size:11px;letter-spacing:.1em}
+.nrow .st span{display:block;font-family:var(--serif);font-style:italic;font-size:9px;color:var(--ink-faint);margin-top:2px;letter-spacing:0}
+.nrow .ing{font-size:11px;color:var(--ink-soft);line-height:1.7}
+
+/* 底部闭环 */
+.bridge{border-top:1px solid var(--line);padding:44px 0 70px;text-align:center}
+.bridge .kicker{margin-bottom:14px}
+.bridge h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,32px);margin-bottom:12px}
+.bridge p{font-size:12px;color:var(--ink-soft);line-height:1.8;max-width:520px;margin:0 auto 24px}
+.bridge a.cta{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);padding:13px 26px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .3s,color .3s}
+.bridge a.cta:hover{background:var(--ink);color:#fff}
+.bridge a.cta span{font-size:14px}
+
+footer{padding:30px 0 40px;text-align:center;font-size:10px;letter-spacing:.2em;color:var(--ink-faint);border-top:1px solid var(--line)}
+
+@media(max-width:900px){
+  .main{grid-template-columns:1fr;gap:34px}
+  .gallery{position:static}
+  .hero-img{aspect-ratio:4/4}
+}
+@media(max-width:520px){
+  .topbar{gap:8px}
+  .topbar .right{gap:12px}
+  .topbar .right > a.cart{display:none}
+  .brand{font-size:12px;letter-spacing:.14em}
+  .back{font-size:10px}
+  .cart{font-size:10px}
+  .price{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="/">← 返回作品集</a>
+    <div class="brand">SCENT CHANT</div>
+    <div class="right">
+      <a class="cart" href="#notes">香调说明</a>
+      <div class="cart">购物袋 <span class="badge" id="badge">0</span></div>
+    </div>
+  </div>
+
+  <div class="crumb">自然意象系列 <span>/</span> 香氛 <span>/</span> <span id="crumbName">一朵小花</span></div>
+
+  <main class="main">
+    <!-- 画廊 -->
+    <section class="gallery" aria-label="商品图片">
+      <div class="hero-img">
+        <span class="hero-tag" id="heroTag">01 / FLE</span>
+        <img id="heroImg" src="../work/assets/scent-flower.webp" alt="一朵小花 香水">
+      </div>
+      <div class="thumbs" id="thumbs">
+        <button class="thumb on" data-i="0" aria-label="一朵小花"><img src="../work/assets/scent-flower.webp" alt=""></button>
+        <button class="thumb" data-i="1" aria-label="无花果马天尼"><img src="../work/assets/scent-fig-martini.webp" alt=""></button>
+        <button class="thumb" data-i="2" aria-label="威士忌"><img src="../work/assets/scent-whisky.webp" alt=""></button>
+        <button class="thumb" data-i="3" aria-label="仲夏夜"><img src="../work/assets/scent-midsummer.webp" alt=""></button>
+      </div>
+    </section>
+
+    <!-- 信息 -->
+    <section class="info">
+      <div class="kicker">Eau de Parfum · 自然意象系列</div>
+      <h1 class="title" id="title">一朵小花</h1>
+      <div class="en" id="en">De Petites Fleurs</div>
+      <div class="rating"><b>★ 4.9</b> &nbsp;·&nbsp; 128 条评价 &nbsp;·&nbsp; <span id="family">Floral · Fruity</span></div>
+      <div class="price" id="price">¥ 680</div>
+      <div class="price-note" id="priceNote">50 ML · Eau de Parfum</div>
+      <p class="desc" id="desc">花果香调。粉与淡黄绿在亚麻与晨光间轻轻舒展，像一朵刚开的小花。轻盈、克制，把一天里最柔软的光留在皮肤上。</p>
+
+      <div class="opt-label">容量 <span class="val" id="sizeVal">50 ML</span></div>
+      <div class="sizes" id="sizes">
+        <button class="size" data-ml="30">30 ML<b id="p30">¥ 500</b></button>
+        <button class="size on" data-ml="50">50 ML<b id="p50">¥ 680</b></button>
+        <button class="size" data-ml="100">100 ML<b id="p100">¥ 980</b></button>
+      </div>
+
+      <div class="buy">
+        <div class="qty"><button id="minus" aria-label="减少">−</button><span id="qty">1</span><button id="plus" aria-label="增加">+</button></div>
+        <button class="add" id="add">加入购物袋</button>
+      </div>
+      <div class="ship">顺丰包邮 · 下单附赠同香型试香片与抽拉式礼盒</div>
+
+      <div class="notes" id="notes">
+        <h3>香调结构</h3>
+        <div class="sub">OLFACTORY PYRAMID</div>
+        <div class="nrow"><div class="st">前调<span>Top</span></div><div class="ing" id="top">柚子 · 橙子 · 香柠檬 · 菠萝 · 石榴 · 西瓜</div></div>
+        <div class="nrow"><div class="st">中调<span>Middle</span></div><div class="ing" id="mid">小苍兰 · 铃兰 · 兰花 · 莲花</div></div>
+        <div class="nrow"><div class="st">后调<span>Base</span></div><div class="ing" id="base">檀木 · 麝香 · 雪松</div></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="bridge">
+    <div class="kicker">From System to Screen</div>
+    <h2>从视觉规范，到完整的购物体验</h2>
+    <p>本页面是 SCENT CHANT 品牌视觉系统在电商商品详情页上的延展设计——色彩、字阶、组件状态均来自同一套设计变量。下方为完整的移动端购物流程界面稿。</p>
+    <a class="cta" href="/ui-app/index.html">查看移动应用界面 <span>↗</span></a>
+  </section>
+
+  <footer>SCENT CHANT · UI DESIGN EXPLORATION · 2026</footer>
+</div>
+
+<script>
+/* 四款香水数据 —— 与主站一致 */
+var products = [
+  {name:'一朵小花', en:'De Petites Fleurs', tag:'01 / FLE', family:'Floral · Fruity', base:680,
+   img:'../work/assets/scent-flower.webp',
+   desc:'花果香调。粉与淡黄绿在亚麻与晨光间轻轻舒展，像一朵刚开的小花。轻盈、克制，把一天里最柔软的光留在皮肤上。',
+   top:'柚子 · 橙子 · 香柠檬 · 菠萝 · 石榴 · 西瓜', mid:'小苍兰 · 铃兰 · 兰花 · 莲花', baseNote:'檀木 · 麝香 · 雪松'},
+  {name:'无花果马天尼', en:'Fig Martini at 22:30', tag:'02 / FIG', family:'Gourmand · Woody', base:720,
+   img:'../work/assets/scent-fig-martini.webp',
+   desc:'美食花香调。无花果、金酒与橄榄交织，收尾于琥珀、雪松与麝香。像一杯停在 22:30 的晚风，微醺而清醒。',
+   top:'无花果 · 无花果叶 · 柠檬', mid:'橙花 · 金酒 · 橄榄', baseNote:'琥珀 · 雪松 · 麝香'},
+  {name:'威士忌', en:'Whisky', tag:'03 / WHI', family:'Woody · Aromatic', base:760,
+   img:'../work/assets/scent-whisky.webp',
+   desc:'木质芳香调。橙皮与茶的开场，落入香草、兰花与快乐鼠尾草，最终停在柚木与冷杉的沉静里。温润，有余韵。',
+   top:'橙皮 · 茶 · 苹果', mid:'香草 · 兰花 · 快乐鼠尾草', baseNote:'柚木 · 雪松 · 香脂冷杉'},
+  {name:'仲夏夜', en:"At Midsummer's Night", tag:'04 / MID', family:'Floral · Aquatic', base:720,
+   img:'../work/assets/scent-midsummer.webp',
+   desc:'水感花香调。铃兰、露珠与绿叶铺陈，白色花系在夜色里舒展，收于喀什米尔木与麝香。像一场被海风轻轻翻过的仲夏夜。',
+   top:'铃兰 · 露珠 · 绿叶 · 香柠', mid:'白色花系 · 玫瑰 · 茉莉 · 毛尖茶', baseNote:'喀什米尔木 · 麝香 · 希蒂莺 · 亚基夏纳木'}
+];
+
+var current = 0, ml = 50, qty = 1, bag = 0;
+var $ = function(id){ return document.getElementById(id); };
+
+/* 容量差价 */
+function priceOf(base, size){ return size===30 ? base-180 : size===100 ? base+300 : base; }
+
+function render(){
+  var p = products[current];
+  $('title').textContent = p.name;
+  $('en').textContent = p.en;
+  $('family').textContent = p.family;
+  $('crumbName').textContent = p.name;
+  $('heroTag').textContent = p.tag;
+  $('desc').textContent = p.desc;
+  $('top').textContent = p.top;
+  $('mid').textContent = p.mid;
+  $('base').textContent = p.baseNote;
+  updatePrice();
+}
+function updatePrice(){
+  var p = products[current], v = priceOf(p.base, ml);
+  $('price').textContent = '¥ ' + v;
+  $('sizeVal').textContent = ml + ' ML';
+  $('priceNote').textContent = ml + ' ML · Eau de Parfum';
+  $('p30').textContent = '¥ ' + priceOf(p.base,30);
+  $('p50').textContent = '¥ ' + priceOf(p.base,50);
+  $('p100').textContent = '¥ ' + priceOf(p.base,100);
+}
+
+/* 切换香水 */
+$('thumbs').addEventListener('click', function(e){
+  var b = e.target.closest('.thumb'); if(!b) return;
+  var i = +b.dataset.i; if(i===current) return;
+  current = i;
+  Array.prototype.forEach.call(this.children, function(c){ c.classList.toggle('on', c===b); });
+  var img = $('heroImg');
+  img.classList.add('fade');
+  setTimeout(function(){ img.src = products[i].img; img.alt = products[i].name+' 香水'; img.classList.remove('fade'); }, 220);
+  render();
+});
+
+/* 容量选择 */
+$('sizes').addEventListener('click', function(e){
+  var b = e.target.closest('.size'); if(!b) return;
+  ml = +b.dataset.ml;
+  Array.prototype.forEach.call(this.children, function(c){ c.classList.toggle('on', c===b); });
+  updatePrice();
+});
+
+/* 数量 */
+$('minus').addEventListener('click', function(){ if(qty>1){ qty--; $('qty').textContent = qty; } });
+$('plus').addEventListener('click', function(){ if(qty<9){ qty++; $('qty').textContent = qty; } });
+
+/* 加入购物袋 */
+$('add').addEventListener('click', function(){
+  bag += qty;
+  var badge = $('badge');
+  badge.textContent = bag;
+  badge.classList.add('pop');
+  setTimeout(function(){ badge.classList.remove('pop'); }, 260);
+  var btn = this;
+  btn.textContent = '已加入购物袋 ✓';
+  btn.classList.add('done');
+  setTimeout(function(){ btn.textContent = '加入购物袋'; btn.classList.remove('done'); }, 1400);
+});
+
+render();
+</script>
+</body>
+</html>

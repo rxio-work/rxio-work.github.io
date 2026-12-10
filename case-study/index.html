@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCENT CHANT 宣香 · 品牌视觉系统与交互网页 | 设计过程</title>
+<meta name="description" content="UI 设计作品集案例：SCENT CHANT 宣香自然意象系列，从定位、视觉系统到六幕交互网页的完整设计过程。">
+<style>
+:root{
+  --ink:#1A1A1A; --ink-soft:#5C574F; --ink-faint:#70695E;
+  --ivory:#FAF8F4; --sand:#F5EBE0; --line:rgba(26,26,26,.14);
+  --sea:#4E8C96; --after:#C98B6B; --tundra:#4A6455; --fruit:#D9A441;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.8}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 6vw}
+section{padding:9vh 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.2vw,40px);line-height:1.35;margin-bottom:20px}
+h3{font-family:var(--serif);font-weight:400;font-size:19px;margin-bottom:10px}
+p{color:var(--ink-soft);max-width:780px}
+.label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:10px;letter-spacing:.12em;color:var(--ink-soft);margin:0 6px 6px 0}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:88px}.sw i{display:block;height:62px;border:1px solid var(--line);margin-bottom:6px}
+.sw small{font-size:10px;color:var(--ink-faint);letter-spacing:.04em}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.flow .step{flex:1;min-width:110px;border:1px solid var(--line);padding:12px;background:#fff}
+.flow .step b{font-family:var(--serif);font-size:20px;font-weight:400;display:block;margin-bottom:4px}
+.flow .step span{font-size:11px;color:var(--ink-soft)}
+.figure img{border:1px solid var(--line);width:100%;background:#fff}
+.figure figcaption{font-size:10px;color:var(--ink-faint);margin-top:8px;letter-spacing:.04em}
+.hero{padding:14vh 0 10vh;border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1.15;margin-bottom:16px}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ink-soft);margin-bottom:26px}
+.meta-row{display:flex;gap:36px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft)}
+.meta-row div span{display:block;font-size:10px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:2px}
+.back{display:inline-block;font-size:11px;color:var(--ink-soft);text-decoration:none;letter-spacing:.1em;margin-bottom:20px}
+@media(max-width:768px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}.meta-row{gap:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← 返回作品集</a>
+  <header class="hero">
+    <p class="kicker">Case Study · 品牌视觉系统与交互网页</p>
+    <h1>SCENT CHANT 宣香<br>自然意象系列</h1>
+    <p class="sub">把一天的光，留在瓶子里 · Light, held in a bottle.</p>
+    <div class="meta-row">
+      <div><span>角色</span>视觉系统 / 交互设计 / 前端落地</div>
+      <div><span>周期</span>2026.11</div>
+      <div><span>工具</span>AIGC · OpenCV · Pillow · HTML/CSS/JS</div>
+      <div><span>产出</span>4 款包装 · 4 张插画 · 六幕网页</div>
+    </div>
+  </header>
+
+  <section id="brief">
+    <p class="kicker">01 · Brief</p>
+    <h2>从零建立一个香水品牌的视觉语言</h2>
+    <p>项目从产品本身出发：梯形棱面瓶、黑色宽檐盖、黄青蓝三色液体渐变。命题是围绕这组已有的产品特征，建立一套可复用的品牌视觉系统，并延展到包装物料与一个可交互的展示网页。约束是没有真实产品摄影，全部素材由 AIGC 生成，需要在批量生成中保持风格一致。</p>
+    <div class="grid3" style="margin-top:24px">
+      <div><div class="label">挑战</div><p>生成式素材风格漂移，如何在几十张图里维持同一套色彩、材质与光线语言。</p></div>
+      <div><div class="label">目标</div><p>沉淀可复用的色彩系统、字体层级与组件模板，让包装与网页共享同一套规范。</p></div>
+      <div><div class="label">角色</div><p>独立完成从定位、系统设计、物料生产到网页落地的全链路。</p></div>
+    </div>
+  </section>
+
+  <section id="positioning">
+    <p class="kicker">02 · Positioning</p>
+    <h2>定位与情绪板</h2>
+    <div class="grid2">
+      <div>
+        <div class="label">核心概念</div>
+        <h3>光，被留在瓶子里</h3>
+        <p>"自然意象"系列的命名来自液体的黄青蓝渐变——它像一天里不同时刻的光。梯形棱面让光在瓶内折射，黑色宽檐盖压住轻盈感，由此确立"克制的高级"这一基调：柔焦、低饱和、日系编辑风。</p>
+        <div style="margin-top:16px">
+          <span class="tag">克制</span><span class="tag">晨光</span><span class="tag">日系编辑</span>
+          <span class="tag">柔焦</span><span class="tag">自然意象</span><span class="tag">低饱和</span>
+        </div>
+      </div>
+      <figure class="figure"><img src="assets/kv.webp" alt="主视觉 KV"><figcaption>主视觉 KV · 梯形棱面瓶与黄青蓝液体渐变</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="system">
+    <p class="kicker">03 · Visual system</p>
+    <h2>视觉系统推导</h2>
+    <div class="grid2" style="margin-bottom:28px">
+      <div>
+        <div class="label">色彩逻辑</div>
+        <p>象牙白打底 → 暖砂 / 雾白作幕 → 四款主题色。主题色取自气味意象并控制在相近明度区间，保证四款并置时不互相抢色。正文与辅助文字对底色实测对比度 4.6–16.4:1，满足 WCAG AA 小字 4.5:1 要求。</p>
+      </div>
+      <div>
+        <div class="label">字体层级</div>
+        <p>衬线标题（中文宋体 / 西文 Georgia）+ 纤细无衬线正文，字重只用 400，靠字距（.2em–.42em）建立节奏，英文标签统一大写宽字距。</p>
+      </div>
+    </div>
+    <div class="swatches">
+      <div class="sw"><i style="background:#FAF8F4"></i><small>象牙白 底</small></div>
+      <div class="sw"><i style="background:#F5EBE0"></i><small>暖砂 辅</small></div>
+      <div class="sw"><i style="background:#C98B6B"></i><small>小花</small></div>
+      <div class="sw"><i style="background:#D9A441"></i><small>无花果</small></div>
+      <div class="sw"><i style="background:#4A6455"></i><small>威士忌</small></div>
+      <div class="sw"><i style="background:#4E8C96"></i><small>仲夏夜</small></div>
+    </div>
+    <div class="grid4" style="margin-top:28px">
+      <div><div class="label">Hero 标题</div><p style="font-family:var(--serif);font-size:32px">自然意象系列</p></div>
+      <div><div class="label">章节标题</div><p style="font-family:var(--serif);font-size:22px">把光，装进玻璃里。</p></div>
+      <div><div class="label">正文</div><p style="font-size:13px">克制到只剩材质本身。</p></div>
+      <div><div class="label">Kicker</div><p style="font-size:10px;letter-spacing:.3em">COLLECTION / 04 SCENTS</p></div>
+    </div>
+    <p style="margin-top:22px">液面弧线作为图形符号，从产品液体的水平面抽象而来，用于分隔线与装饰细节，让系统里的图形语言也来自产品本身。完整规范见「视觉规范」一页。</p>
+    <div class="label" style="margin-top:34px">设计资产 · 组件库整理（成品反推）</div>
+    <p style="margin-bottom:14px">将散落在页面里的样式归拢为可复用资产：6 个色彩样式、5 级文字样式、按钮 / 标签 / 输入框 / 卡片 / 香调行 / Tab 栏，每件标注默认、悬停、选中、禁用状态。这一步把「一次性视觉」变成「可交付的设计系统」。</p>
+    <img src="assets/component-library.webp" alt="SCENT CHANT 组件库规范：色彩、字阶与交互组件状态" style="width:100%;border:1px solid var(--line);display:block">
+  </section>
+
+  <section id="ia">
+    <p class="kicker">04 · Information architecture</p>
+    <h2>六幕叙事结构</h2>
+    <div class="flow">
+      <div class="step"><b>01</b><span>首屏<br>氛围建立</span></div>
+      <div class="step"><b>02</b><span>产品亮相<br>主 KV</span></div>
+      <div class="step"><b>03</b><span>棱面特写<br>材质工艺</span></div>
+      <div class="step"><b>04</b><span>系列画廊<br>四款交互</span></div>
+      <div class="step"><b>05</b><span>香调笔记<br>前中后调</span></div>
+      <div class="step"><b>06</b><span>套盒陈列<br>落版</span></div>
+    </div>
+    <p style="margin-top:20px">叙事遵循"氛围 → 产品 → 工艺 → 系列 → 细节 → 拥有"的购买心理路径，每幕只承载一个核心信息。滚动权重上，首屏与系列画廊分配最多（300vh / 320vh），因为前者建立第一印象、后者是交互核心；香调笔记最轻（200vh），避免长时间停留造成疲劳。</p>
+    <p style="margin-top:14px">第四幕的画廊卡片按视觉权重排布：编号（大号衬线）→ 香型名 → 香调简述 → 色条，用户先被编号与名称吸引，再读到细节，色条作为快速识别的记忆锚点。</p>
+  </section>
+
+  <section id="interaction">
+    <p class="kicker">05 · Interaction</p>
+    <h2>交互与状态设计</h2>
+    <div class="grid2">
+      <div>
+        <div class="label">核心状态机</div>
+        <div class="flow" style="flex-direction:column">
+          <div class="step"><b>sharedScent</b><span>用户主动选择 → 写入共享状态 → 第四幕与第五幕香调页同步</span></div>
+          <div class="step"><b>自动轮播</b><span>只更新第四幕视觉，不写共享状态、不带动第五幕</span></div>
+          <div class="step"><b>第五幕导航</b><span>切香调页并反写共享状态，第四幕高亮同步</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="label">交互清单</div>
+        <p style="font-size:13px">点击卡片 · 方向键左右 · 鼠标视差 · 5.2s 自动轮播 · 圆点 / 箭头导航 · 移动端适配 · prefers-reduced-motion 降级</p>
+        <p style="font-size:13px;margin-top:14px">关键决策：自动轮播只作用于第四幕，不联动第五幕。因为第五幕是需要阅读的香调信息页，如果用户正在读前中后调，被轮播自动切走会打断阅读。只有用户主动点击选香，才视为明确意图，两幕同步切换。</p>
+      </div>
+    </div>
+    <figure class="figure" style="margin-top:20px"><img src="assets/s04.webp" alt="第四幕画廊"><figcaption>第四幕 · 编号画廊与香调联动</figcaption></figure>
+  </section>
+
+  <section id="iteration">
+    <p class="kicker">06 · Iteration & decisions</p>
+    <h2>关键迭代与设计决策</h2>
+    <p>生成式素材需要大量筛选校准。以威士忌套盒为例，从 v4 到 v11d 历经 8 轮：字体位置、字重、字号、盒面质感反复调整；最终采用"AI 底图 + 本地精确叠字"解决生成图排字乱码与错位。</p>
+    <div class="grid4" style="margin-top:24px">
+      <figure class="figure"><img src="assets/box-v4.webp" alt="v4 早期"><figcaption>v4 · 早期，字重与位置未定</figcaption></figure>
+      <figure class="figure"><img src="assets/box-v9.webp" alt="v9 中期"><figcaption>v9 · 中期，质感调整</figcaption></figure>
+      <figure class="figure"><img src="assets/box-v11c.webp" alt="v11c 定稿"><figcaption>v11c · 定稿</figcaption></figure>
+      <figure class="figure"><img src="assets/type-compare.webp" alt="字号对比"><figcaption>字号方案对比</figcaption></figure>
+    </div>
+    <div class="grid2" style="margin-top:30px">
+      <div>
+        <div class="label">决策 A：放弃真视频</div>
+        <p>第三幕曾尝试用滚动驱动的视频做"手按瓶盖喷香"的分镜。实测后运镜显得不自然、整体观感不佳，回滚为静态视差。结论是：在这套克制的设计语言里，炫技的动态反而破坏质感，稳定、可预测的视差更合适。这是"克制优于炫技"的判断。</p>
+      </div>
+      <div>
+        <div class="label">决策 B：底色统一</div>
+        <p>四张套盒原图是棕褐灰泥背景，与整站象牙白调性冲突。先用 CSS 径向蒙版淡出边缘，效果不佳——棕褐是图片主体色块，淡出边缘无用。改用 LAB 色彩空间按色度与亮度构造权重，只把棕褐背景选择性映射到浅米色，保留盒子主体、白字与投影，最终与页面自然融合。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="outcome">
+    <p class="kicker">07 · Outcome</p>
+    <h2>最终成果</h2>
+    <div class="grid2">
+      <figure class="figure"><img src="assets/s06.webp" alt="套盒陈列"><figcaption>第六幕 · 四款套盒陈列</figcaption></figure>
+      <figure class="figure"><img src="assets/s05.webp" alt="香调页"><figcaption>第五幕 · 香调笔记页</figcaption></figure>
+    </div>
+    <p style="margin-top:20px"><a href="/work/index.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:4px">查看完整交互网页 →</a></p>
+    <p style="margin-top:14px">技术实现：单文件 HTML 零依赖，sticky + requestAnimationFrame 驱动滚动视差；16 张图转 WebP（首屏 &lt; 300KB、其余 &lt; 150KB）并懒加载；移动端断点适配与 prefers-reduced-motion 静态降级。</p>
+  </section>
+
+  <section id="reflect">
+    <p class="kicker">08 · Reflection</p>
+    <h2>复盘与下一步</h2>
+    <div class="grid2">
+      <div>
+        <div class="label">做得好的</div>
+        <p>把抽象的产品设定转译为可复用的视觉系统；把 AIGC 当作效率工具而非替代品，用本地精确处理补上生成图的短板；设计与前端落地形成闭环，规范能直接对应到实现。</p>
+      </div>
+      <div>
+        <div class="label">复看后已修正</div>
+        <p>终稿复看时揪出三处细节并逐条改回作品：香调诗句原偏口语，重写为更克制的意象表达；第六幕套盒编号与画廊顺序不一致，重排为 01–04；品牌展示页补上「选购香氛」CTA，把浏览路径接到移动端的商品详情与结算。复盘的价值不在列出问题，而在把问题落回作品本身。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:8vh 0;text-align:center;color:var(--ink-faint);font-size:11px;letter-spacing:.2em">
+    SCENT CHANT · CASE STUDY · 2026
+  </footer>
+</div>
+</body>
+</html>

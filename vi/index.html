@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCENT CHANT · 品牌基础系统</title>
+<style>
+:root{
+  --ink:#1A1A1A; --soft:#5C574F; --faint:#70695E;
+  --ivory:#FAF8F4; --sand:#F5EBE0; --mist:#EFF1EE; --line:rgba(26,26,26,.14);
+  --sea:#4E8C96; --after:#C98B6B; --tundra:#4A6455; --fruit:#D9A441;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 6vw}
+section{padding:7vh 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,34px);margin-bottom:10px}
+h3{font-family:var(--serif);font-weight:400;font-size:16px;margin-bottom:6px}
+p{color:var(--soft);max-width:760px}
+.label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.hero{padding:10vh 0 6vh}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,56px);line-height:1.15;margin-bottom:12px}
+.hero p{font-family:var(--serif);font-style:italic;font-size:15px}
+
+.mark{font-family:var(--serif);text-transform:uppercase;letter-spacing:.22em;line-height:1.2}
+.mark-sub{font-family:var(--sans);text-transform:uppercase;letter-spacing:.42em;font-size:10px;color:var(--faint)}
+
+.stage{border:1px solid var(--line);background:#fff;padding:56px 40px;text-align:center;margin-top:30px}
+.stage .mark{font-size:clamp(28px,5vw,52px)}
+.stage .mark-sub{margin-top:14px}
+.stage .cn{margin-top:26px;font-family:var(--serif);font-size:15px;letter-spacing:.5em;color:var(--soft)}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.stack{display:grid;grid-template-columns:1fr;gap:20px;margin-top:30px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.panel{border:1px solid var(--line);background:#fff;padding:26px 24px}
+.panel svg{display:block;width:100%;height:auto}
+.cap{font-size:11px;color:var(--faint);margin-top:12px;line-height:1.6}
+.cap b{font-family:var(--serif);font-weight:400;font-size:13px;color:var(--ink);display:block}
+
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:12px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);border-bottom-color:var(--ink)}
+td.n{font-family:var(--sans);font-variant-numeric:tabular-nums}
+td.sw{width:26px}
+td.sw i{display:block;width:16px;height:16px;border:1px solid var(--line)}
+.ok{color:#0F6E56}
+.mid{color:#8A5C15}
+.no{color:#A32D2D}
+.tag{display:inline-block;font-size:10px;letter-spacing:.08em;padding:1px 7px;border:1px solid currentColor;margin-left:4px}
+
+.misuse{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.misuse figure{margin:0;border:1px solid var(--line);background:#fff;padding:22px 16px;text-align:center}
+.misuse .box{height:92px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.misuse figure figcaption{font-size:11px;color:var(--faint);margin-top:12px}
+.misuse figure figcaption b{display:block;color:var(--ink);font-weight:400;font-size:12px;margin-bottom:2px}
+
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.next a{border:1px solid var(--line);padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .3s}
+.next a:hover{border-color:var(--ink)}
+.next a span{display:block;font-size:10px;letter-spacing:.2em;color:var(--faint);margin-bottom:6px}
+.next a strong{font-family:var(--serif);font-weight:400;font-size:16px}
+@media(max-width:860px){.g2,.g3,.misuse,.next{grid-template-columns:1fr}.stage{padding:36px 20px}th,td{padding:9px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="/" style="display:inline-block;font-size:11px;color:#70695E;text-decoration:none;letter-spacing:.1em;margin:0 0 20px;">← 返回作品集</a>
+
+  <header class="hero">
+    <p class="kicker">Brand Identity · SCENT CHANT</p>
+    <h1>品牌基础系统<br>与使用边界</h1>
+    <p>Wordmark · Clear space · Colour use · Symbol · Misuse · 2026.11</p>
+    <p style="margin-top:22px">这一页不谈灵感，只定规则：标志怎么排、留多少空、哪些颜色能上正文、符号能用在哪、以及六种绝对不能做的改法。物料、网页、App 之所以看起来是同一个品牌，靠的是这些边界。</p>
+  </header>
+
+  <section>
+    <p class="kicker">01 · Wordmark</p>
+    <h2>字组即标志</h2>
+    <p>品牌没有独立的图形标志，识别完全由字组承担：全大写衬线、宽字距、上重下轻的两行结构。这种做法的好处是——它可以在任何尺寸、任何材质上直接用排版还原，不依赖图像文件，也不会有矢量丢失或描边变粗的问题。</p>
+    <div class="stage">
+      <div class="mark" style="font-size:clamp(28px,5vw,52px)">Scent Chant</div>
+      <div class="mark-sub">Nature Imagery Collection</div>
+      <div class="cn">宣香 · 自然意象</div>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <div class="label">构造 / Construction</div>
+        <svg viewBox="0 0 620 210" role="img" aria-label="字组构造：字高 X、字距 0.22em、两行基线距 1.2X">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <g stroke="#1A1A1A" stroke-width="0.5" opacity="0.14">
+            <line x1="70" y1="48" x2="330" y2="48"/>
+            <line x1="70" y1="78" x2="330" y2="78"/>
+            <line x1="70" y1="84" x2="330" y2="84"/>
+            <line x1="70" y1="114" x2="330" y2="114"/>
+            <line x1="70" y1="48" x2="70" y2="114"/>
+            <line x1="150" y1="48" x2="150" y2="114"/>
+            <line x1="230" y1="48" x2="230" y2="114"/>
+            <line x1="310" y1="48" x2="310" y2="114"/>
+          </g>
+          <text x="70" y="78" font-family="Georgia,serif" font-size="30" letter-spacing="11" fill="#1A1A1A">SCENT</text>
+          <text x="70" y="114" font-family="Georgia,serif" font-size="30" letter-spacing="11" fill="#1A1A1A">CHANT</text>
+          <line x1="52" y1="48" x2="52" y2="78" stroke="#C98B6B" stroke-width="1.2" marker-start="url(#a1)" marker-end="url(#a1)"/>
+          <text x="42" y="67" font-family="-apple-system,sans-serif" font-size="10" fill="#993C1D" text-anchor="end">1X</text>
+          <line x1="356" y1="78" x2="356" y2="114" stroke="#4A6455" stroke-width="1.2" marker-start="url(#a1)" marker-end="url(#a1)"/>
+          <text x="366" y="100" font-family="-apple-system,sans-serif" font-size="10" fill="#3B6D11">1.2X</text>
+          <line x1="70" y1="150" x2="102" y2="150" stroke="#1A1A1A" stroke-width="1" marker-start="url(#a1)" marker-end="url(#a1)"/>
+          <text x="112" y="154" font-family="-apple-system,sans-serif" font-size="10" fill="#5C574F">字距 0.22em</text>
+          <text x="70" y="184" font-family="-apple-system,sans-serif" font-size="10" fill="#70695E">X = 字高；基线距 1.2X；缩放只按 X 的倍数走，字距不跟着改</text>
+        </svg>
+        <p class="cap"><b>以 1X 为唯一基准</b>X 取字高。行距、字距、安全距离全部以 X 的倍数定义，缩放时不需要重算。</p>
+      </div>
+      <div class="panel">
+        <div class="label">安全距离 / Clear space</div>
+        <svg viewBox="0 0 620 200" role="img" aria-label="安全距离：字组四周至少留出 1X 空白">
+          <defs>
+            <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <text x="96" y="94" font-family="Georgia,serif" font-size="26" letter-spacing="9" fill="#1A1A1A">SCENT</text>
+          <text x="96" y="128" font-family="Georgia,serif" font-size="26" letter-spacing="9" fill="#1A1A1A">CHANT</text>
+          <rect x="70" y="42" width="178" height="112" fill="none" stroke="#A32D2D" stroke-width="0.8" stroke-dasharray="4 4"/>
+          <text x="70" y="34" font-family="-apple-system,sans-serif" font-size="10" fill="#A32D2D">不可侵入区</text>
+          <line x1="96" y1="158" x2="96" y2="184" stroke="#993C1D" stroke-width="1" marker-start="url(#a2)" marker-end="url(#a2)"/>
+          <text x="104" y="188" font-family="-apple-system,sans-serif" font-size="10" fill="#993C1D">≥ 1X</text>
+          <text x="290" y="94" font-family="-apple-system,sans-serif" font-size="11" fill="#5C574F">四周留白不少于 1× 字高</text>
+          <text x="290" y="116" font-family="-apple-system,sans-serif" font-size="11" fill="#70695E">低 于 此值，衬线笔锋</text>
+          <text x="290" y="134" font-family="-apple-system,sans-serif" font-size="11" fill="#70695E">会 被 其 他 元 素 挤 压</text>
+        </svg>
+        <p class="cap"><b>为什么是 1X</b>低于这个值，字组会和周围版面黏在一起；衬线字的笔锋一旦被其他元素挤压，识别就散了。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">02 · Minimum size</p>
+    <h2>最小尺寸</h2>
+    <p>字组的极限不是“看得见”，是“字距还读得出来”。再小，0.22em 的宽字距会被当成空隙，两行结构糊成一块。</p>
+    <div class="g3">
+      <div class="panel">
+        <div class="label">印刷 / Print · 20mm 宽</div>
+        <div class="box" style="height:86px;display:flex;align-items:center"><div class="mark" style="font-size:17px">SCENT<br>CHANT</div></div>
+        <p class="cap"><b>盒面、香卡、标签</b>成品宽度不低于 20mm</p>
+      </div>
+      <div class="panel">
+        <div class="label">屏幕 / Screen · 120px 宽</div>
+        <div style="height:86px;display:flex;align-items:center"><div class="mark" style="font-size:13px">SCENT CHANT</div></div>
+        <p class="cap"><b>导航、页脚、启动页</b>宽度不低于 120px</p>
+      </div>
+      <div class="panel">
+        <div class="label">低于下限 / Below limit</div>
+        <div style="height:86px;display:flex;align-items:center"><div class="mark" style="font-size:8px;opacity:.5">SCENT CHANT</div></div>
+        <p class="cap" style="color:#A32D2D">字距塌陷，两行结构消失<br><b>改用单独一行 CHANT 缩写，不硬缩</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">03 · Colour use</p>
+    <h2>哪些颜色能上正文</h2>
+    <p>四款主题色是给意象和色块用的，不是给文字用的。下面这组数字是实际测出来的对比度（WCAG 2.1 算法），不是估计值——它决定了每个颜色只能出现在哪一层。</p>
+    <table>
+      <thead>
+        <tr><th></th><th>色值</th><th>象牙白</th><th>暖砂</th><th>雾白</th><th>用途判定</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="sw"><i style="background:#1A1A1A"></i></td><td>墨黑 #1A1A1A</td><td class="n ok">16.41</td><td class="n ok">14.79</td><td class="n ok">15.32</td><td>正文 / 标题，全部通过 <span class="tag ok">AAA</span></td></tr>
+        <tr><td class="sw"><i style="background:#5C574F"></i></td><td>柔墨 #5C574F</td><td class="n ok">6.75</td><td class="n ok">6.09</td><td class="n ok">6.31</td><td>辅助文字、说明 <span class="tag ok">AA</span></td></tr>
+        <tr><td class="sw"><i style="background:#4A6455"></i></td><td>威士忌 #4A6455</td><td class="n ok">6.10</td><td class="n mid">5.50</td><td class="n ok">5.70</td><td>唯一可作小字正文的主题色 <span class="tag ok">AA</span></td></tr>
+        <tr><td class="sw"><i style="background:#4E8C96"></i></td><td>仲夏夜 #4E8C96</td><td class="n mid">3.59</td><td class="n mid">3.23</td><td class="n mid">3.35</td><td>仅 ≥18pt 大字或图标 <span class="tag mid">AA Large</span></td></tr>
+        <tr><td class="sw"><i style="background:#C98B6B"></i></td><td>一朵小花 #C98B6B</td><td class="n no">2.68</td><td class="n no">2.41</td><td class="n no">2.50</td><td>只作色块、下划线、装饰 <span class="tag no">禁用为文字</span></td></tr>
+        <tr><td class="sw"><i style="background:#D9A441"></i></td><td>无花果 #D9A441</td><td class="n no">2.12</td><td class="n no">1.91</td><td class="n no">1.98</td><td>只作色块、强调底 <span class="tag no">禁用为文字</span></td></tr>
+      </tbody>
+    </table>
+    <div class="g2">
+      <div>
+        <div class="label" style="margin-top:26px">这条规则怎么来的</div>
+        <p style="font-size:13px">最初四款主题色是并排上正文的，看起来“统一”。实测之后发现两款的对比度不到 2.7，小字在浅底上几乎读不出来——尤其是一朵小花，肉眼看“还行”，但换成手机屏幕在户外就废了。所以改成：主题色只承担色块与图形，文字统一收到墨黑与柔墨两层，需要彩色标题时用威士忌。</p>
+      </div>
+      <div>
+        <div class="label" style="margin-top:26px">主题色作底色时</div>
+        <p style="font-size:13px">白字压在四款主题色上：威士忌 6.47 通过；仲夏夜 3.81 仅够大字；一朵小花 2.84、无花果 2.25 不通过——这两款必须配墨黑字（6.12 / 7.74）。所以色块里放字，先看它属于哪一档。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">04 · Symbol</p>
+    <h2>液面弧线</h2>
+    <p>从瓶身液面的水平线抽象出来的唯一图形符号。它不是装饰，是品牌里“光”的那一层：只用单根或双根曲线，粗细 0.5–1px，永远水平，永远不闭合。</p>
+    <div class="g3">
+      <div class="panel">
+        <svg viewBox="0 0 300 70" role="img" aria-label="液面弧线作为章节分隔">
+          <path d="M20 40 Q150 22 280 40" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+          <path d="M30 52 Q150 36 270 52" fill="none" stroke="#1A1A1A" stroke-width="0.5" opacity="0.5"/>
+          
+        </svg>
+        <p class="cap"><b>分隔</b>替代分割线，放在章节标题上方</p>
+      </div>
+      <div class="panel">
+        <svg viewBox="0 0 300 70" role="img" aria-label="液面弧线作为卡面装饰">
+          <rect x="30" y="8" width="240" height="54" fill="#F5EBE0"/>
+          <path d="M30 46 Q150 32 270 46" fill="none" stroke="#1A1A1A" stroke-width="0.8" opacity="0.7"/>
+          <text x="46" y="32" font-family="Georgia,serif" font-size="12" letter-spacing="3" fill="#1A1A1A">CHANT</text>
+          
+        </svg>
+        <p class="cap"><b>装饰</b>香卡、色块的分层线</p>
+      </div>
+      <div class="panel">
+        <svg viewBox="0 0 300 70" role="img" aria-label="液面弧线作为水印">
+          <g opacity="0.16">
+            <path d="M10 14 Q150 -2 290 14" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+            <path d="M10 32 Q150 16 290 32" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+            <path d="M10 50 Q150 34 290 50" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+          </g>
+          
+        </svg>
+        <p class="cap"><b>水印</b>大面积背景的唯一允许用法</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">05 · Misuse</p>
+    <h2>六种不能做的改法</h2>
+    <p>下面六种是品牌延展中最常被“顺手改一下”的地方。它们单独看都不难看，但一旦出现，整套识别就开始漂移——因为观者记住的是比例和留白，不是颜色。</p>
+    <div class="misuse">
+      <figure>
+        <div class="box"><div class="mark" style="font-size:19px;transform:scaleX(1.9)">Chant</div></div>
+        <figcaption><b>① 拉伸变形</b>只能等比缩放</figcaption>
+      </figure>
+      <figure>
+        <div class="box"><div class="mark" style="font-size:19px;letter-spacing:0">SCENT CHANT</div></div>
+        <figcaption><b>② 改字距</b>0.22em 是识别的一部分</figcaption>
+      </figure>
+      <figure>
+        <div class="box"><div class="mark" style="font-size:19px;color:#4E8C96">Scent Chant</div></div>
+        <figcaption><b>③ 换色</b>只用墨黑或象牙白</figcaption>
+      </figure>
+      <figure>
+        <div class="box"><div class="mark" style="font-size:19px;text-shadow:4px 4px 5px rgba(0,0,0,.6)">SCENT</div></div>
+        <figcaption><b>④ 加投影 / 描边</b>靠留白解决可读性</figcaption>
+      </figure>
+      <figure>
+        <div class="box"><div class="mark" style="font-size:19px;transform:rotate(-9deg)">CHANT</div></div>
+        <figcaption><b>⑤ 旋转</b>字组永远水平</figcaption>
+      </figure>
+      <figure>
+        <div class="box" style="background:#D9A441;margin:6px 6px 0"><div class="mark" style="font-size:19px;color:#fff">CHANT</div></div>
+        <figcaption><b>⑥ 低对比叠放</b>白字压无花果只有 2.25</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">06 · Where it lands</p>
+    <h2>这套规则落在哪</h2>
+    <p>基础系统不是一份 PDF，它同时约束三个交付面：实物、网页、界面。三处的色值和字阶是同一份定义，改一处就不能只改一处。</p>
+    <div class="next">
+      <a href="/brand/index.html"><span>02</span><strong>品牌应用</strong></a>
+      <a href="/design-system/index.html"><span>05</span><strong>视觉规范</strong></a>
+      <a href="/work/index.html"><span>01</span><strong>交互网页</strong></a>
+    </div>
+  </section>
+
+  <footer style="padding:7vh 0;text-align:center;color:var(--faint);font-size:11px;letter-spacing:.2em">
+    SCENT CHANT · BRAND IDENTITY · 2026
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计令牌 · Figma 变量与 CSS 变量对照 | 郑若曦</title>
+<meta name="description" content="红色档案数字化系统的 107 个 CSS 令牌逐条映射到 Figma：66 个颜色变量、25 个数值变量、8 个阴影样式、4 个渐变样式，以及 4 个不迁移的项。">
+<style>
+:root{--ink:#1A1A1A;--soft:#5C574F;--faint:#70695E;--ivory:#FAF8F4;--line:rgba(26,26,26,.14);--wine:#8C2828;
+--serif:Georgia,"Songti SC","STSong",serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+--mono:"SF Mono",Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 96px}
+.backlink{display:inline-block;margin:28px 0 0;font-size:13px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.backlink:hover{color:var(--ink);border-color:var(--ink)}
+header.hd{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,52px);line-height:1.18;margin:0 0 16px;letter-spacing:-.01em}
+.sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--soft);margin:0;max-width:44em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line);margin-bottom:52px}
+.stat{padding:26px 22px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--serif);font-size:38px;font-weight:400;line-height:1;letter-spacing:-.02em}
+.stat span{display:block;font-size:12px;color:var(--faint);margin-top:8px;letter-spacing:.04em}
+section{margin-bottom:64px}
+h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--faint);font-size:15px;margin-left:10px;letter-spacing:.02em}
+.lede{color:var(--soft);max-width:44em;margin:0 0 26px;font-size:15px}
+p{margin:0 0 14px}
+.note{color:var(--faint);font-size:14.5px;max-width:46em}
+.rule-card{border:1px solid var(--line);background:#fff;padding:24px 26px;margin:0 0 20px}
+.rule-card h3{margin:0 0 10px;font-size:15px;font-weight:600;letter-spacing:.02em}
+.rule-card p{margin:0;color:var(--soft);font-size:14.5px}
+.rule-card p+p{margin-top:10px}
+code.mono,.mono{font-family:var(--mono);font-size:12.5px}
+code.tiny{font-size:11px;color:#8A8377;white-space:nowrap}
+code.tiny{font-size:11px;color:#8A8377;white-space:nowrap}
+code.css{font-family:var(--mono);font-size:12.5px;color:var(--wine);white-space:nowrap}
+code.fig{font-family:var(--mono);font-size:12.5px;color:#2C4A6B;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line)}
+thead th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+font-weight:500;padding:13px 14px;border-bottom:1px solid var(--line);background:#FFFDF9;position:sticky;top:0}
+tbody td{padding:10px 14px;border-bottom:1px solid rgba(26,26,26,.07);vertical-align:middle}
+tbody tr:hover td{background:#FFFCF6}
+tr.grp th{text-align:left;padding:22px 14px 9px;font-size:12px;font-weight:600;letter-spacing:.06em;
+color:var(--ink);border-bottom:1px solid var(--line);background:transparent}
+tr.grp th span{color:var(--faint);font-weight:400;margin-left:6px;font-size:11px}
+.sw{display:inline-block;width:34px;height:16px;border:1px solid rgba(26,26,26,.16);vertical-align:middle}
+.sw--shadow{background:#F6F3EC;box-shadow:none}
+.sw--dash{border:0;text-align:center;color:#C9C2B8;font-style:normal;font-size:12px;line-height:16px}
+.sw--num{width:auto;height:auto;border:0;color:var(--faint);font-style:normal;font-family:var(--mono);font-size:11px}
+td.use{color:var(--soft);font-size:13px}
+td.c-sw{width:56px}
+.tools{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+input.filter{flex:1;max-width:280px;padding:9px 12px;border:1px solid var(--line);background:#fff;
+font-family:var(--sans);font-size:13.5px;color:var(--ink);border-radius:0;outline:none}
+input.filter:focus{border-color:rgba(140,40,40,.5)}
+.count{font-size:12.5px;color:var(--faint)}
+ol.steps{margin:0;padding-left:20px;color:var(--soft);font-size:15px}
+ol.steps li{margin-bottom:10px}
+.bad{border-left:2px solid var(--wine);padding:2px 0 2px 18px;margin:0 0 18px}
+.bad h3{margin:0 0 6px;font-size:14.5px;font-weight:600}
+.bad p{margin:0;font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-top:26px;color:var(--faint);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){
+ .wrap{padding:0 18px 64px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat{border-bottom:1px solid var(--line)}
+ .stat:nth-child(2n){border-right:0}
+ .stat b{font-size:30px}
+ h1{font-size:30px}
+ h2 em{display:block;margin-left:0;font-size:13px;letter-spacing:0;margin-top:2px}
+
+ /* 令牌表在窄屏改为「卡片行」：色块靠左绝对定位，变量名一行，值与 Figma 名一行 */
+ #tbl{border:0;background:transparent;font-size:12px}
+ #tbl thead{display:none}
+ #tbl tbody,#tbl tr,#tbl td{display:block}
+ #tbl tr{padding:11px 0 11px 30px;position:relative;border-bottom:1px solid rgba(26,26,26,.09)}
+ #tbl tbody tr:hover td{background:transparent}
+ #tbl tr.grp{padding:18px 0 7px 0;border-bottom:1px solid var(--line)}
+ #tbl tr.grp th{display:block;padding:0;border:0;background:transparent}
+ #tbl td{border:0;padding:0}
+ #tbl td.c-sw{position:absolute;left:0;top:11px;width:22px}
+ #tbl td:nth-child(2){margin-bottom:4px}
+ #tbl td:nth-child(3){display:inline;margin-right:12px}
+ #tbl td:nth-child(4){display:inline}
+ #tbl td.use{display:none}
+ #tbl .sw{width:22px;height:14px}
+ #tbl code.css{font-size:11px;white-space:normal}
+ #tbl code.fig{font-size:11px;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+ #tbl td:nth-child(3) code{font-size:10.5px;color:var(--faint)}
+
+ section table:not(#tbl) th,section table:not(#tbl) td{padding:9px 7px}
+ section table:not(#tbl) code.fig{white-space:normal;word-break:normal;overflow-wrap:anywhere;font-size:10px}
+ .cols-map th:nth-child(3),.cols-map td:nth-child(3){display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="../index.html">← 返回作品集</a>
+
+<header class="hd">
+  <div class="eyebrow">Design Tokens · 2026</div>
+  <h1>107 个 CSS 令牌，<br>91 个 Figma 变量</h1>
+  <p class="sub">逐条对得上，改动一处两边同改——不是「照着感觉搭一套」。</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>107</b><span>CSS 令牌</span></div>
+  <div class="stat"><b>91</b><span>Figma 变量</span></div>
+  <div class="stat"><b>12</b><span>样式（阴影 8 · 渐变 4）</span></div>
+  <div class="stat"><b>4</b><span>不迁移</span></div>
+</div>
+
+<section>
+  <h2>为什么不是 1:1<em>107 → 91 + 12 + 4</em></h2>
+  <p class="lede">如果只是把变量名抄进 Figma，这张表就没有意义。真正花时间的是三件对不上的事：CSS 存得下、Figma 存不下的；CSS 是原子、Figma 要复合的；以及代码里有、画布里根本没有对应物的。</p>
+
+  <div class="rule-card">
+    <h3>① Figma 变量只有四种类型：颜色、数值、字符串、布尔</h3>
+    <p>阴影（8 个）和渐变（4 个）都不是变量，只能做成 Effect 样式和 Paint 样式。所以 107 里有 12 个走的是「样式」而不是「变量」——这是类型限制，不是我漏了。</p>
+  </div>
+
+  <div class="rule-card">
+    <h3>② CSS 里字号、行高、字间距是三个独立原子，Figma 里必须是合成样式</h3>
+    <p>代码侧 <code class="mono">font-size</code> + <code class="mono">line-height</code> + <code class="mono">letter-spacing</code> 分别写在组件规则里，各有各的令牌；画布里没有这种组合机制，只能固化成 6 个 Text Style。所以这 9 个数值变量在 Figma 里既存在（供尺寸绑定），又被 6 个样式引用一次。</p>
+  </div>
+
+  <div class="rule-card">
+    <h3>③ 字体族变量迁不过去</h3>
+    <p><code class="mono">--font-title</code> 和 <code class="mono">--font-body</code> 是带 4 层回退的字体栈，Figma 的字体是下拉选择的单一字体，没有回退概念。这两个不进变量表，而是写进 Text Style 的字体属性。</p>
+  </div>
+</section>
+
+<section>
+  <h2>两张集合，一个命名规则<em>不做三层</em></h2>
+  <p class="lede">常见做法是 Primitive → Semantic → Component 三层。这里只做两层（一张颜色集合、一张数值集合），理由是：单人维护、只有浅色一个模式，三层会让变量数翻到 200 以上，而收益要等到有第二套主题才兑现。命名用 <code class="mono">组/子组/项</code>，斜杠在 Figma 里会自动折叠成层级。</p>
+  <table class="cols-map">
+    <thead><tr><th>集合</th><th>类型</th><th>数量</th><th>命名示例</th></tr></thead>
+    <tbody>
+      <tr><td>Color</td><td>Color</td><td>66</td><td><code class="fig">color/text/secondary</code>　<code class="fig">color/primary/tint-9</code></td></tr>
+      <tr><td>Size</td><td>Number</td><td>25</td><td><code class="fig">size/font/sm</code>　<code class="fig">space/lg</code>　<code class="fig">size/control/base</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>逐条对照<em>107 行</em></h2>
+  <div class="tools">
+    <input class="filter" id="q" placeholder="搜索变量名或用途，如 text / 字号 / chart">
+    <span class="count" id="n"></span>
+  </div>
+  <table id="tbl">
+    <thead><tr><th></th><th>CSS 变量</th><th>当前值</th><th>Figma 名称</th><th>用途</th></tr></thead>
+    <tbody>
+<tr class="grp"><th colspan="5">主色与派生阶 <span>9</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#8c2828"></i></td><td><code class="css">--color-primary</code></td><td><code class="mono">#8c2828</code></td><td><code class="fig">color/primary/base</code></td><td class="use">主色 · 酒红</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#6e1f1f"></i></td><td><code class="css">--color-primary-dark</code></td><td><code class="mono">#6e1f1f</code></td><td><code class="fig">color/primary/dark</code></td><td class="use">深态</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#b0807e"></i></td><td><code class="css">--color-primary-light</code></td><td><code class="mono">#b0807e</code></td><td><code class="fig">color/primary/soft</code></td><td class="use">浅态</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#f4e3e2"></i></td><td><code class="css">--color-primary-light-9</code></td><td><code class="mono">#f4e3e2</code></td><td><code class="fig">color/primary/wash</code></td><td class="use">占位/空态底</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#ad6d6b"></i></td><td><code class="css">--color-primary-3</code></td><td><code class="mono">#ad6d6b</code></td><td><code class="fig">color/primary/tint-3</code></td><td class="use">Element 派生阶</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#c49695"></i></td><td><code class="css">--color-primary-5</code></td><td><code class="mono">#c49695</code></td><td><code class="fig">color/primary/tint-5</code></td><td class="use">Element 派生阶</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#dcbab9"></i></td><td><code class="css">--color-primary-7</code></td><td><code class="mono">#dcbab9</code></td><td><code class="fig">color/primary/tint-7</code></td><td class="use">Element 派生阶</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#e7cbcb"></i></td><td><code class="css">--color-primary-8</code></td><td><code class="mono">#e7cbcb</code></td><td><code class="fig">color/primary/tint-8</code></td><td class="use">Element 派生阶</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#f3e2e1"></i></td><td><code class="css">--color-primary-9</code></td><td><code class="mono">#f3e2e1</code></td><td><code class="fig">color/primary/tint-9</code></td><td class="use">Element 派生阶</td></tr>
+<tr class="grp"><th colspan="5">辅助金 <span>2</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#c9a227"></i></td><td><code class="css">--color-gold</code></td><td><code class="mono">#c9a227</code></td><td><code class="fig">color/gold/base</code></td><td class="use">辅助金</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#e3cb7a"></i></td><td><code class="css">--color-gold-light</code></td><td><code class="mono">#e3cb7a</code></td><td><code class="fig">color/gold/soft</code></td><td class="use">辅助金浅</td></tr>
+<tr class="grp"><th colspan="5">背景层 <span>8</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#f7f3e9"></i></td><td><code class="css">--color-bg</code></td><td><code class="mono">#f7f3e9</code></td><td><code class="fig">color/bg/page</code></td><td class="use">页面底</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#ffffff"></i></td><td><code class="css">--color-bg-card</code></td><td><code class="mono">#ffffff</code></td><td><code class="fig">color/bg/card</code></td><td class="use">卡片底</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#faf6ee"></i></td><td><code class="css">--color-bg-subtle</code></td><td><code class="mono">#faf6ee</code></td><td><code class="fig">color/bg/subtle</code></td><td class="use">表头/分组条</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#f4ecdf"></i></td><td><code class="css">--color-bg-hover</code></td><td><code class="mono">#f4ecdf</code></td><td><code class="fig">color/bg/hover</code></td><td class="use">行/菜单 hover</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#fffdf8"></i></td><td><code class="css">--color-bg-elevated</code></td><td><code class="mono">#fffdf8</code></td><td><code class="fig">color/bg/elevated</code></td><td class="use">浮层底</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#f0ece4"></i></td><td><code class="css">--color-bg-placeholder</code></td><td><code class="mono">#f0ece4</code></td><td><code class="fig">color/bg/placeholder</code></td><td class="use">图片占位</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(247, 243, 233, 0.96)"></i></td><td><code class="css">--color-bg-glass</code></td><td><code class="mono">rgba(247, 243, 233, 0.96)</code></td><td><code class="fig">color/bg/glass</code></td><td class="use">毛玻璃</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#fdfbf6"></i></td><td><code class="css">--color-bg-stripe</code></td><td><code class="mono">#fdfbf6</code></td><td><code class="fig">color/bg/stripe</code></td><td class="use">斑马纹</td></tr>
+<tr class="grp"><th colspan="5">文字色 <span>7</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#333333"></i></td><td><code class="css">--color-text</code></td><td><code class="mono">#333333</code></td><td><code class="fig">color/text/base</code></td><td class="use">正文</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#666666"></i></td><td><code class="css">--color-text-secondary</code></td><td><code class="mono">#666666</code></td><td><code class="fig">color/text/secondary</code></td><td class="use">辅助字</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#999999"></i></td><td><code class="css">--color-text-muted</code></td><td><code class="mono">#999999</code></td><td><code class="fig">color/text/muted</code></td><td class="use">弱化字</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#c9c2b8"></i></td><td><code class="css">--color-text-disabled</code></td><td><code class="mono">#c9c2b8</code></td><td><code class="fig">color/text/disabled</code></td><td class="use">禁用字</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#ffffff"></i></td><td><code class="css">--color-text-on-primary</code></td><td><code class="mono">#ffffff</code></td><td><code class="fig">color/text/on-primary</code></td><td class="use">主色底反白</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(255, 255, 255, 0.92)"></i></td><td><code class="css">--color-text-on-primary-soft</code></td><td><code class="mono">rgba(255, 255, 255, 0.92)</code></td><td><code class="fig">color/text/on-primary-soft</code></td><td class="use">主色底反白次要</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#9a928a"></i></td><td><code class="css">--color-text-placeholder</code></td><td><code class="mono">#9a928a</code></td><td><code class="fig">color/text/placeholder</code></td><td class="use">占位字</td></tr>
+<tr class="grp"><th colspan="5">边框 <span>3</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#e5dcd1"></i></td><td><code class="css">--color-border</code></td><td><code class="mono">#e5dcd1</code></td><td><code class="fig">color/border/base</code></td><td class="use">基础边</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#efe7da"></i></td><td><code class="css">--color-border-lighter</code></td><td><code class="mono">#efe7da</code></td><td><code class="fig">color/border/lighter</code></td><td class="use">浅边</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#f4eee3"></i></td><td><code class="css">--color-border-extra-light</code></td><td><code class="mono">#f4eee3</code></td><td><code class="fig">color/border/extra-light</code></td><td class="use">极浅边</td></tr>
+<tr class="grp"><th colspan="5">填充 <span>1</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#fbf8f2"></i></td><td><code class="css">--color-fill-lighter</code></td><td><code class="mono">#fbf8f2</code></td><td><code class="fig">color/fill/lighter</code></td><td class="use">浅填充</td></tr>
+<tr class="grp"><th colspan="5">深墨 <span>2</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#241e1b"></i></td><td><code class="css">--color-ink</code></td><td><code class="mono">#241e1b</code></td><td><code class="fig">color/ink/base</code></td><td class="use">深墨</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#3a322d"></i></td><td><code class="css">--color-ink-soft</code></td><td><code class="mono">#3a322d</code></td><td><code class="fig">color/ink/soft</code></td><td class="use">深墨浅</td></tr>
+<tr class="grp"><th colspan="5">深底反白 <span>8</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#f7f1e6"></i></td><td><code class="css">--color-on-dark</code></td><td><code class="mono">#f7f1e6</code></td><td><code class="fig">color/on-dark/base</code></td><td class="use">深底反白</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(247, 241, 230, 0.72)"></i></td><td><code class="css">--color-on-dark-soft</code></td><td><code class="mono">rgba(247, 241, 230, 0.72)</code></td><td><code class="fig">color/on-dark/soft</code></td><td class="use">深底反白次</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(247, 241, 230, 0.5)"></i></td><td><code class="css">--color-on-dark-faint</code></td><td><code class="mono">rgba(247, 241, 230, 0.5)</code></td><td><code class="fig">color/on-dark/faint</code></td><td class="use">深底弱化</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(247, 241, 230, 0.14)"></i></td><td><code class="css">--color-on-dark-line</code></td><td><code class="mono">rgba(247, 241, 230, 0.14)</code></td><td><code class="fig">color/on-dark/line</code></td><td class="use">深底细线</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(247, 241, 230, 0.3)"></i></td><td><code class="css">--color-on-dark-line-strong</code></td><td><code class="mono">rgba(247, 241, 230, 0.3)</code></td><td><code class="fig">color/on-dark/line-strong</code></td><td class="use">深底重线</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(247, 241, 230, 0.1)"></i></td><td><code class="css">--color-on-dark-wash</code></td><td><code class="mono">rgba(247, 241, 230, 0.1)</code></td><td><code class="fig">color/on-dark/wash</code></td><td class="use">深底水洗</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(247, 241, 230, 0.55)"></i></td><td><code class="css">--color-on-dark-line-medium</code></td><td><code class="mono">rgba(247, 241, 230, 0.55)</code></td><td><code class="fig">color/on-dark/line-medium</code></td><td class="use">深底实线</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(255, 255, 255, 0.18)"></i></td><td><code class="css">--color-on-dark-disabled</code></td><td><code class="mono">rgba(255, 255, 255, 0.18)</code></td><td><code class="fig">color/on-dark/disabled</code></td><td class="use">深底禁用</td></tr>
+<tr class="grp"><th colspan="5">蒙层 <span>1</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(38, 9, 9, 0.52)"></i></td><td><code class="css">--color-scrim-bar</code></td><td><code class="mono">rgba(38, 9, 9, 0.52)</code></td><td><code class="fig">color/scrim/bar</code></td><td class="use">检索条蒙层</td></tr>
+<tr class="grp"><th colspan="5">分割线 <span>2</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(140, 40, 40, 0.14)"></i></td><td><code class="css">--color-rule</code></td><td><code class="mono">rgba(140, 40, 40, 0.14)</code></td><td><code class="fig">color/rule/base</code></td><td class="use">分割细红</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(140, 40, 40, 0.32)"></i></td><td><code class="css">--color-rule-strong</code></td><td><code class="mono">rgba(140, 40, 40, 0.32)</code></td><td><code class="fig">color/rule/strong</code></td><td class="use">分割重红</td></tr>
+<tr class="grp"><th colspan="5">纯白 #fff <span>1</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#ffffff"></i></td><td><code class="css">--color-white</code></td><td><code class="mono">#ffffff</code></td><td><code class="fig">color/white</code></td><td class="use">纯白</td></tr>
+<tr class="grp"><th colspan="5">语义 · 成功 <span>3</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#2c6b47"></i></td><td><code class="css">--color-success</code></td><td><code class="mono">#2c6b47</code></td><td><code class="fig">color/success/base</code></td><td class="use">成功</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#edf5ef"></i></td><td><code class="css">--color-success-bg</code></td><td><code class="mono">#edf5ef</code></td><td><code class="fig">color/success/bg</code></td><td class="use">成功底</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(44, 107, 71, 0.4)"></i></td><td><code class="css">--color-success-line</code></td><td><code class="mono">rgba(44, 107, 71, 0.4)</code></td><td><code class="fig">color/success/line</code></td><td class="use">成功边</td></tr>
+<tr class="grp"><th colspan="5">语义 · 警示 <span>3</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#b26a00"></i></td><td><code class="css">--color-warning</code></td><td><code class="mono">#b26a00</code></td><td><code class="fig">color/warning/base</code></td><td class="use">警示</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#8a5300"></i></td><td><code class="css">--color-warning-ink</code></td><td><code class="mono">#8a5300</code></td><td><code class="fig">color/warning/ink</code></td><td class="use">警示字</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#fbf3e4"></i></td><td><code class="css">--color-warning-bg</code></td><td><code class="mono">#fbf3e4</code></td><td><code class="fig">color/warning/bg</code></td><td class="use">警示底</td></tr>
+<tr class="grp"><th colspan="5">语义 · 危险 <span>4</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#a8382f"></i></td><td><code class="css">--color-danger</code></td><td><code class="mono">#a8382f</code></td><td><code class="fig">color/danger/base</code></td><td class="use">危险</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#fbeeed"></i></td><td><code class="css">--color-danger-bg-hover</code></td><td><code class="mono">#fbeeed</code></td><td><code class="fig">color/danger/bg-hover</code></td><td class="use">危险底 hover</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#a02929"></i></td><td><code class="css">--color-danger-ink</code></td><td><code class="mono">#a02929</code></td><td><code class="fig">color/danger/ink</code></td><td class="use">危险字</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#fbecea"></i></td><td><code class="css">--color-danger-bg</code></td><td><code class="mono">#fbecea</code></td><td><code class="fig">color/danger/bg</code></td><td class="use">危险底</td></tr>
+<tr class="grp"><th colspan="5">语义 · 中性 <span>2</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#5a5a5a"></i></td><td><code class="css">--color-info</code></td><td><code class="mono">#5a5a5a</code></td><td><code class="fig">color/info/base</code></td><td class="use">中性信息</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#f1efea"></i></td><td><code class="css">--color-info-bg</code></td><td><code class="mono">#f1efea</code></td><td><code class="fig">color/info/bg</code></td><td class="use">中性信息底</td></tr>
+<tr class="grp"><th colspan="5">图表色板 <span>10</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#8c2828"></i></td><td><code class="css">--chart-1</code></td><td><code class="mono">var(--color-primary)</code></td><td><code class="fig">color/chart/1</code></td><td class="use">图表 · 主色</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#c9a227"></i></td><td><code class="css">--chart-2</code></td><td><code class="mono">var(--color-gold)</code></td><td><code class="fig">color/chart/2</code></td><td class="use">图表 · 金</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#b0807e"></i></td><td><code class="css">--chart-3</code></td><td><code class="mono">var(--color-primary-light)</code></td><td><code class="fig">color/chart/3</code></td><td class="use">图表 · 主色浅</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#6b5f52"></i></td><td><code class="css">--chart-4</code></td><td><code class="mono">#6b5f52</code></td><td><code class="fig">color/chart/4</code></td><td class="use">图表 · 暖棕灰</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#a89b8c"></i></td><td><code class="css">--chart-5</code></td><td><code class="mono">#a89b8c</code></td><td><code class="fig">color/chart/5</code></td><td class="use">图表 · 浅暖灰</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#6e1f1f"></i></td><td><code class="css">--chart-6</code></td><td><code class="mono">var(--color-primary-dark)</code></td><td><code class="fig">color/chart/6</code></td><td class="use">图表 · 主色深</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#999999"></i></td><td><code class="css">--chart-axis-text</code></td><td><code class="mono">var(--color-text-muted)</code></td><td><code class="fig">color/chart/axis-text</code></td><td class="use">坐标轴文字</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:#4a423c"></i></td><td><code class="css">--chart-axis-label</code></td><td><code class="mono">#4a423c</code></td><td><code class="fig">color/chart/axis-label</code></td><td class="use">坐标轴标签</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(140, 40, 40, 0.1)"></i></td><td><code class="css">--chart-split-line</code></td><td><code class="mono">rgba(140, 40, 40, 0.1)</code></td><td><code class="fig">color/chart/split-line</code></td><td class="use">分割线</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:rgba(140, 40, 40, 0.22)"></i></td><td><code class="css">--chart-axis-line</code></td><td><code class="mono">rgba(140, 40, 40, 0.22)</code></td><td><code class="fig">color/chart/axis-line</code></td><td class="use">轴线</td></tr>
+<tr class="grp"><th colspan="5">字号 <span>5</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--num">12px</i></td><td><code class="css">--font-size-xs</code></td><td><code class="mono">12px</code></td><td><code class="fig">size/font/xs</code></td><td class="use">表头/标签</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">13px</i></td><td><code class="css">--font-size-sm</code></td><td><code class="mono">13px</code></td><td><code class="fig">size/font/sm</code></td><td class="use">后台主力</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">14px</i></td><td><code class="css">--font-size-base</code></td><td><code class="mono">14px</code></td><td><code class="fig">size/font/base</code></td><td class="use">正文段落</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">16px</i></td><td><code class="css">--font-size-lg</code></td><td><code class="mono">16px</code></td><td><code class="fig">size/font/lg</code></td><td class="use">区块标题</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">20px</i></td><td><code class="css">--font-size-xl</code></td><td><code class="mono">20px</code></td><td><code class="fig">size/font/xl</code></td><td class="use">页面标题</td></tr>
+<tr class="grp"><th colspan="5">行高 <span>2</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--num">1.3</i></td><td><code class="css">--line-height-tight</code></td><td><code class="mono">1.3</code></td><td><code class="fig">size/line/tight</code></td><td class="use">标题/表头</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">1.5</i></td><td><code class="css">--line-height-cell</code></td><td><code class="mono">1.5</code></td><td><code class="fig">size/line/cell</code></td><td class="use">单元格</td></tr>
+<tr class="grp"><th colspan="5">字间距 <span>2</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--num">0.4px</i></td><td><code class="css">--tracking-label</code></td><td><code class="mono">0.4px</code></td><td><code class="fig">size/tracking/label</code></td><td class="use">表头/标签</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">0.2px</i></td><td><code class="css">--tracking-title</code></td><td><code class="mono">0.2px</code></td><td><code class="fig">size/tracking/title</code></td><td class="use">标题</td></tr>
+<tr class="grp"><th colspan="5">控件尺寸 <span>2</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--num">32px</i></td><td><code class="css">--control-h</code></td><td><code class="mono">32px</code></td><td><code class="fig">size/control/base</code></td><td class="use">控件高度</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">26px</i></td><td><code class="css">--control-h-sm</code></td><td><code class="mono">26px</code></td><td><code class="fig">size/control/sm</code></td><td class="use">行内小控件</td></tr>
+<tr class="grp"><th colspan="5">表格密度 <span>3</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--num">44px</i></td><td><code class="css">--density-row</code></td><td><code class="mono">44px</code></td><td><code class="fig">size/table/row</code></td><td class="use">表格行高</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">14px</i></td><td><code class="css">--density-cell-x</code></td><td><code class="mono">14px</code></td><td><code class="fig">size/table/cell-x</code></td><td class="use">单元格内边距</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">42px</i></td><td><code class="css">--table-header-h</code></td><td><code class="mono">42px</code></td><td><code class="fig">size/table/header</code></td><td class="use">表头高</td></tr>
+<tr class="grp"><th colspan="5">间距 <span>5</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--num">78px</i></td><td><code class="css">--space-section</code></td><td><code class="mono">78px</code></td><td><code class="fig">space/section</code></td><td class="use">首页区块留白</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">8px</i></td><td><code class="css">--gap-sm</code></td><td><code class="mono">8px</code></td><td><code class="fig">space/sm</code></td><td class="use">行内间距</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">16px</i></td><td><code class="css">--gap-base</code></td><td><code class="mono">16px</code></td><td><code class="fig">space/base</code></td><td class="use">块间距</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">24px</i></td><td><code class="css">--gap-lg</code></td><td><code class="mono">24px</code></td><td><code class="fig">space/lg</code></td><td class="use">组间距</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">40px</i></td><td><code class="css">--gap-xl</code></td><td><code class="mono">40px</code></td><td><code class="fig">space/xl</code></td><td class="use">节间距</td></tr>
+<tr class="grp"><th colspan="5">圆角 <span>1</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--num">2px</i></td><td><code class="css">--radius-base</code></td><td><code class="mono">2px</code></td><td><code class="fig">radius/base</code></td><td class="use">唯一圆角</td></tr>
+<tr class="grp"><th colspan="5">布局宽度 <span>5</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--num">1440px</i></td><td><code class="css">--page-max-width</code></td><td><code class="mono">1440px</code></td><td><code class="fig">layout/page</code></td><td class="use">页面最大宽</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">1200px</i></td><td><code class="css">--portal-width</code></td><td><code class="mono">1200px</code></td><td><code class="fig">layout/portal</code></td><td class="use">前台容器宽</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">64px</i></td><td><code class="css">--header-height</code></td><td><code class="mono">64px</code></td><td><code class="fig">layout/header</code></td><td class="use">页头高</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">232px</i></td><td><code class="css">--sidebar-width</code></td><td><code class="mono">232px</code></td><td><code class="fig">layout/sidebar</code></td><td class="use">侧栏宽</td></tr>
+<tr><td class="c-sw"><i class="sw sw--num">64px</i></td><td><code class="css">--sidebar-width-collapsed</code></td><td><code class="mono">64px</code></td><td><code class="fig">layout/sidebar-collapsed</code></td><td class="use">侧栏收起宽</td></tr>
+<tr class="grp"><th colspan="5">阴影（效果样式） <span>8</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--shadow" style="box-shadow:0 2px 12px rgba(0, 0, 0, 0.06)"></i></td><td><code class="css">--shadow-card</code></td><td><code class="mono">0 2px 12px rgba(0, 0, 0, 0.06)</code></td><td><code class="fig">shadow/card</code></td><td class="use">卡片</td></tr>
+<tr><td class="c-sw"><i class="sw sw--shadow" style="box-shadow:0 8px 40px rgba(0, 0, 0, 0.16)"></i></td><td><code class="css">--shadow-card-lg</code></td><td><code class="mono">0 8px 40px rgba(0, 0, 0, 0.16)</code></td><td><code class="fig">shadow/card-lg</code></td><td class="use">大卡片</td></tr>
+<tr><td class="c-sw"><i class="sw sw--shadow" style="box-shadow:0 10px 26px rgba(70, 40, 32, 0.14)"></i></td><td><code class="css">--shadow-hover</code></td><td><code class="mono">0 10px 26px rgba(70, 40, 32, 0.14)</code></td><td><code class="fig">shadow/hover</code></td><td class="use">hover 上浮</td></tr>
+<tr><td class="c-sw"><i class="sw sw--shadow" style="box-shadow:0 14px 32px rgba(70, 40, 32, 0.18)"></i></td><td><code class="css">--shadow-pop</code></td><td><code class="mono">0 14px 32px rgba(70, 40, 32, 0.18)</code></td><td><code class="fig">shadow/pop</code></td><td class="use">浮窗</td></tr>
+<tr><td class="c-sw"><i class="sw sw--shadow" style="box-shadow:0 1px 12px rgba(40, 8, 8, 0.35)"></i></td><td><code class="css">--shadow-text-on-veil</code></td><td><code class="mono">0 1px 12px rgba(40, 8, 8, 0.35)</code></td><td><code class="fig">shadow/text-on-veil</code></td><td class="use">蒙版上大字</td></tr>
+<tr><td class="c-sw"><i class="sw sw--shadow" style="box-shadow:0 16px 38px rgba(28, 6, 6, 0.4)"></i></td><td><code class="css">--shadow-float-on-veil</code></td><td><code class="mono">0 16px 38px rgba(28, 6, 6, 0.4)</code></td><td><code class="fig">shadow/float-on-veil</code></td><td class="use">蒙版上浮条</td></tr>
+<tr><td class="c-sw"><i class="sw sw--shadow" style="box-shadow:0 4px 18px rgba(70, 40, 32, 0.07)"></i></td><td><code class="css">--shadow-header</code></td><td><code class="mono">0 4px 18px rgba(70, 40, 32, 0.07)</code></td><td><code class="fig">shadow/header</code></td><td class="use">吸顶导航</td></tr>
+<tr><td class="c-sw"><i class="sw sw--shadow" style="box-shadow:0 4px 18px rgba(60, 40, 30, 0.16)"></i></td><td><code class="css">--shadow-media</code></td><td><code class="mono">0 4px 18px rgba(60, 40, 30, 0.16)</code></td><td><code class="fig">shadow/media</code></td><td class="use">图片卡</td></tr>
+<tr class="grp"><th colspan="5">渐变（填充样式） <span>4</span></th></tr>
+<tr><td class="c-sw"><i class="sw" style="background:linear-gradient( 100deg, rgba(62, 13, 13, 0.93) 0%, rgba(68, 16, 16, 0.88) 40%, rgba(84, 22, 22, 0.8) 72%, rgba(108, 30, 30, 0.76) 100% )"></i></td><td><code class="css">--veil-hero</code></td><td><code class="mono tiny">linear-gradient( 100deg, rgba(62, …</code></td><td><code class="fig">gradient/veil-hero</code></td><td class="use">Hero 主蒙版</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:linear-gradient( 180deg, rgba(48, 10, 10, 0.34) 0%, rgba(48, 10, 10, 0) 44%, rgba(38, 8, 8, 0.5) 100% )"></i></td><td><code class="css">--veil-vignette</code></td><td><code class="mono tiny">linear-gradient( 180deg, rgba(48, …</code></td><td><code class="fig">gradient/veil-vignette</code></td><td class="use">上下压角</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:radial-gradient( 118% 96% at 0% 50%, rgba(46, 9, 9, 0.6) 0%, rgba(46, 9, 9, 0.34) 54%, rgba(46, 9, 9, 0) 80% )"></i></td><td><code class="css">--veil-focus</code></td><td><code class="mono tiny">radial-gradient( 118% 96% at 0% 50…</code></td><td><code class="fig">gradient/veil-focus</code></td><td class="use">文案区柔光</td></tr>
+<tr><td class="c-sw"><i class="sw" style="background:linear-gradient( to top, rgba(36, 30, 27, 0.94), rgba(36, 30, 27, 0.72) )"></i></td><td><code class="css">--scrim-media-bottom</code></td><td><code class="mono tiny">linear-gradient( to top, rgba(36, …</code></td><td><code class="fig">gradient/scrim-media-bottom</code></td><td class="use">图片底部压暗</td></tr>
+<tr class="grp"><th colspan="5">不迁移 <span>4</span></th></tr>
+<tr><td class="c-sw"><i class="sw sw--dash">—</i></td><td><code class="css">--font-title</code></td><td><code class="mono tiny">&quot;Source Han Serif SC&quot;, &quot;Noto Serif…</code></td><td><code class="fig">—</code></td><td class="use">Figma 变量存不了字体族，写进 Text Style</td></tr>
+<tr><td class="c-sw"><i class="sw sw--dash">—</i></td><td><code class="css">--font-body</code></td><td><code class="mono tiny">&quot;Source Han Sans SC&quot;, &quot;Noto Sans S…</code></td><td><code class="fig">—</code></td><td class="use">同上</td></tr>
+<tr><td class="c-sw"><i class="sw sw--dash">—</i></td><td><code class="css">--z-header</code></td><td><code class="mono tiny">100</code></td><td><code class="fig">—</code></td><td class="use">层级是 DOM 概念，画布里没有对应物</td></tr>
+<tr><td class="c-sw"><i class="sw sw--dash">—</i></td><td><code class="css">--z-dropdown</code></td><td><code class="mono tiny">1000</code></td><td><code class="fig">—</code></td><td class="use">同上</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>文字样式：6 个<em>由上面的数值变量合成</em></h2>
+  <p class="lede">代码里没有「标题样式」这种复合令牌，只有原子；这 6 个是把实际规则读出来之后合成的，尺寸列直接引用对应的数值变量。</p>
+  <table>
+    <thead><tr><th>Text Style</th><th>字体</th><th>字号 / 行高</th><th>字距</th><th>用在哪</th></tr></thead>
+    <tbody>
+<tr><td><code class="fig">type/page-title</code></td><td>宋体 600</td><td class="mono">20 / 28</td><td class="mono">+0.2</td><td class="use">页面标题（审核台详情标题）</td></tr>
+<tr><td><code class="fig">type/section-title</code></td><td>宋体 600</td><td class="mono">16 / 21</td><td class="mono">+0.2</td><td class="use">区块标题</td></tr>
+<tr><td><code class="fig">type/card-title</code></td><td>宋体 600</td><td class="mono">14 / 18</td><td class="mono">+0.2</td><td class="use">卡片头（.el-card__header）</td></tr>
+<tr><td><code class="fig">type/table-header</code></td><td>黑体 500</td><td class="mono">12 / 16</td><td class="mono">+0.4</td><td class="use">表头 th</td></tr>
+<tr><td><code class="fig">type/table-cell</code></td><td>黑体 400</td><td class="mono">13 / 20</td><td class="mono">0</td><td class="use">单元格正文</td></tr>
+<tr><td><code class="fig">type/caption</code></td><td>黑体 400</td><td class="mono">12 / 16</td><td class="mono">+0.4</td><td class="use">档号 / 口径说明 / 页脚</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>建的时候按这三步<em>顺序不能反</em></h2>
+  <ol class="steps">
+    <li><b>先建两张集合，只填值</b>，不建任何组件。变量建完，色板和尺寸就固定了。</li>
+    <li><b>再用变量搭 6 个文字样式、8 个阴影、4 个渐变</b>。样式必须绑定变量，否则改主色时样式不会跟着变——这一步是整套东西成不成立的分界。</li>
+    <li><b>最后才画组件</b>。组件里所有填充、圆角、间距、字号一律绑变量；画完拿「选中全部 → 检查是否有无绑定的原始值」自查一遍。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>三个已知瑕疵<em>没藏</em></h2>
+  <p class="note">清单是我自己扫出来的。写出来是因为它们能在 30 秒内被审出来，与其被问，不如先说。</p>
+  <div class="bad"><h3>1. 三个变量同值 #FFFFFF</h3><p><code class="mono">--color-bg-card</code>、<code class="mono">--color-white</code>、<code class="mono">--color-text-on-primary</code> 都是纯白。语义不同（卡片底 / 纯白 / 主色底上的字），值相同。Figma 侧保留三条，不合并——合并省一个变量，但会丢掉「这处白是卡片还是反白字」的信息。</p></div>
+  <div class="bad"><h3>2. 两个 9 级浅色几乎重复</h3><p><code class="mono">--color-primary-light-9</code> 是 #F4E3E2（占位/空态底），<code class="mono">--color-primary-9</code> 是 #F3E2E1（Element 派生阶）。差 1 个色阶通道值，肉眼不可辨。成因是前者手调、后者按公式算。已经收进 Figma 两条，后续应合并成一条。</p></div>
+  <div class="bad"><h3>3. Element 的 89 个变量不进表</h3><p>组件库那层 <code class="mono">--el-*</code> 全是派生：<code class="mono">--el-color-primary</code> 指向 <code class="mono">--color-primary</code>，自己在 Figma 里没有独立取值。Figma 侧只要主色一条，组件库里的按钮、表格、分页都绑它。</p></div>
+</section>
+
+<footer>
+  <span>红色档案数字化系统 · 设计令牌</span>
+  <span>数据源 frontend/src/styles/variables.css（107 条全量，无抽样）</span>
+</footer>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'),n=document.getElementById('n'),tb=document.getElementById('tbl').tBodies[0];
+  var rows=[].slice.call(tb.rows), total=rows.filter(function(r){return !r.classList.contains('grp')}).length;
+  function apply(){
+    var v=q.value.trim().toLowerCase(), shown=0;
+    // 分组标题：只有当组内至少一行可见时才显示
+    var grp=null, grpVisible=0;
+    rows.forEach(function(r){
+      if(r.classList.contains('grp')){
+        if(grp) grp.style.display = grpVisible? '' : 'none';
+        grp=r; grpVisible=0; r.style.display='none';
+        return;
+      }
+      var hit = !v || r.textContent.toLowerCase().indexOf(v)>-1;
+      r.style.display = hit? '' : 'none';
+      if(hit){ shown++; grpVisible++; }
+    });
+    if(grp) grp.style.display = grpVisible? '' : 'none';
+    n.textContent = v ? ('筛出 '+shown+' / '+total) : (total+' 条');
+  }
+  q.addEventListener('input', apply); apply();
+})();
+</script>
+</body>
+</html>
