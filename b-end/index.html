@@ -55,7 +55,8 @@
   .row { display: grid; grid-template-columns: 1fr 250px; gap: 10px 36px;
           grid-template-areas: "head result" "shots shots";
           padding: 26px 0 24px; border-bottom: 1px solid var(--border); }
-  .row__head { grid-area: head; display: grid; grid-template-columns: 176px 1fr 1fr; gap: 26px; }
+  .row__head { grid-area: head; display: grid; grid-template-columns: 176px 1fr; gap: 26px; }
+  .row__story { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 26px; align-content: start; }
   .row__no { font-family: var(--font-title); font-size: 30px; color: var(--primary);
               opacity: .3; line-height: 1; display: block; }
   .row__title { font-family: var(--font-title); font-size: 21px; margin: 2px 0 0; letter-spacing: .5px; }
@@ -63,6 +64,11 @@
   .row__text { margin: 0; font-size: 13px; color: #433d33; }
   .row__text b { display: block; font-size: 10.5px; letter-spacing: 2px;
                   color: #9a9081; font-weight: 400; margin-bottom: 2px; }
+  /* 约束＝当时动不了的条件；取舍＝为了达标主动放弃的东西。两者都有明确视觉标记，避免被当成套话 */
+  .row__text--constraint { padding-left: 12px; border-left: 2px dashed var(--border); }
+  .row__text--tradeoff { padding-left: 12px; border-left: 2px solid var(--primary); }
+  .row__text--constraint b { color: #8a8377; }
+  .row__text--tradeoff b { color: var(--primary); }
   .row__result { grid-area: result; align-self: start; padding-left: 18px;
                   border-left: 2px solid var(--gold); }
   .row__result b { display: block; font-family: var(--font-title); font-size: 24px;
@@ -120,6 +126,7 @@
     .layer:last-child { border-bottom: 0; }
     .row { grid-template-columns: 1fr; grid-template-areas: "head" "result" "shots"; }
     .row__head { grid-template-columns: 1fr; gap: 12px; }
+    .row__story { grid-template-columns: 1fr; gap: 10px; }
     .row__result { border-left: 0; padding-left: 0; margin-top: 4px; }
     .foot__grid { grid-template-columns: repeat(3, 1fr); }
     .foot__lines { grid-template-columns: 1fr; }
@@ -150,7 +157,8 @@
       <h1>红色档案数字化展示系统</h1>
       <p class="sub">后台的问题从来不是「不好看」。这份案例记录三层改造：<b>令牌层</b>把颜色从组件里抽出来，
         <b>结构层</b>把按数据库字段平铺的表格改回按阅读顺序，<b>数据层</b>把演示数据补成能自洽的样本 ——
-        每层都留了同一页面、同一份数据的改前 / 改后对照。</p>
+        每层都留了同一页面、同一份数据的改前 / 改后对照。
+        每组都写清两件容易被跳过的事：<b>当时的约束</b>是什么，以及为了达标<b>主动放弃了什么</b>。</p>
       <div class="meta">
         <span>角色：前端 + 后端字段链路</span>
         <span>栈：Vue3 / Element Plus / SpringBoot / MySQL</span>
@@ -163,7 +171,7 @@
   <div class="layers">
     <div class="layer">
       <h3>层一 · 令牌</h3>
-      <p>108 个令牌替换 91 处硬编码。改主色从「全站搜索」变成「改一行」。</p>
+      <p>107 个令牌替换 91 处硬编码。改主色从「全站搜索」变成「改一行」。</p>
     </div>
     <div class="layer">
       <h3>层二 · 结构</h3>
@@ -182,8 +190,12 @@
           <h2 class="row__title">令牌层</h2>
           <p class="row__tag">改的是样式，不是组件</p>
         </div>
-        <p class="row__text"><b>问题</b>30 多个组件散着 91 处硬编码色值，改一次主色要全站搜替换；表格里每行 4–5 个实心按钮，色块把数据本身挤成了背景。</p>
-        <p class="row__text"><b>动作</b>抽出 108 个令牌（字号阶梯 / 行高 / 行密度 / 语义色 / 主色浅阶），组件只引用令牌；行内操作统一降为文字按钮。ECharts 不读 CSS 变量，另写 8 行 chartTheme() 在运行时取令牌。</p>
+        <div class="row__story">
+          <p class="row__text"><b>问题</b>30 多个组件散着 91 处硬编码色值，改一次主色要全站搜替换；表格里每行 4–5 个实心按钮，色块把数据本身挤成了背景。</p>
+          <p class="row__text row__text--constraint"><b>约束</b>边界只到外观层：列顺序、筛选位置、按钮分组属结构层，接口 / 权限 / 属逻辑层，一概不动；改动只能落在 styles/ 下两个 CSS 文件，一个 .vue 都不碰。ECharts 不读 CSS 变量，是令牌体系唯一的漏点。</p>
+          <p class="row__text"><b>动作</b>抽出 107 个令牌（字号阶梯 / 行高 / 行密度 / 语义色 / 主色浅阶），组件只引用令牌；行内操作统一降为文字按钮。ECharts 另写 chart-theme.js 在运行时 getComputedStyle 取令牌值。</p>
+          <p class="row__text row__text--tradeoff"><b>取舍</b>清色值时发现三套绿、两套红。没有让手调值迁就令牌默认值，反而把令牌改成手调值（--color-success #2c6b47、--color-danger #a8382f），代价是 Element 的 success/danger 标签略变深。剩 3 处 #000 不换——那是 mask-image 的遮罩通道值，不是颜色，换了遮罩就坏。</p>
+        </div>
       </div>
       <div class="row__result"><b>91 → 3</b><span>剩余 3 处是遮罩的 alpha 通道值，改则坏，已注释说明</span></div>
       <div class="row__shots">
@@ -205,8 +217,12 @@
           <h2 class="row__title">结构层</h2>
           <p class="row__tag">把数据库字段还原成阅读顺序</p>
         </div>
-        <p class="row__text"><b>问题</b>审核台按数据表平铺 10 列、最小宽 1520px，可视区只有 1286px；右侧固定列压掉「录入时间」，表头「最近审核意见」被挤成「最近」。</p>
-        <p class="row__text"><b>动作</b>「密级 / 状态 / 能否审核」合成一列，副行只在不可审时出现；责任者与录入时间降为题名下副行；操作 5 个按钮收成「通过 / 驳回 / 更多」。</p>
+        <div class="row__story">
+          <p class="row__text"><b>问题</b>审核台按数据表平铺 10 列、最小宽 1520px，可视区只有 1286px；右侧固定列压掉「录入时间」，表头「最近审核意见」被挤成「最近」。</p>
+          <p class="row__text row__text--constraint"><b>约束</b>不改接口、不动权限；责任者与录入时间是追溯依据，不能删，密级 / 状态 / 能否审三层语义也不能丢。审核要逐条看数字化副本，不能靠批量快速流过。</p>
+          <p class="row__text"><b>动作</b>「密级 / 状态 / 能否审核」合成一列，副行只在不可审时出现；责任者与录入时间降为题名下副行；操作 5 个按钮收成「通过 / 驳回 / 更多」。</p>
+          <p class="row__text row__text--tradeoff"><b>取舍</b>责任者与录入时间降级到副行——主行扫读更快，但追溯时信息层级降了一档；三个次要操作收进「更多▾」，多一次点击。过程中还发现全站行内禁用按钮被覆盖层染成主色（特异性压过 .is-disabled），顺手补 :not(.is-disabled) 修掉。</p>
+        </div>
       </div>
       <div class="row__result"><b>1520 → 1286</b><span>横向滚动归零，7 列全部可见，主操作不再和次要操作抢同一行</span></div>
       <div class="row__shots">
@@ -228,8 +244,12 @@
           <h2 class="row__title">列的价值</h2>
           <p class="row__tag">先问这一列有没有信息，再谈美化</p>
         </div>
-        <p class="row__text"><b>问题</b>331 行里 320 行的「封面」都是「无」，整列 97% 在说同一句话；全宗列 12 字名称必然截断；操作列 4 个按钮占 320px，把「形成时间」挤出屏幕。</p>
-        <p class="row__text"><b>动作</b>删掉封面列；给全宗补 short_name 字段（迁移 SQL → 实体 → 3 个列表 VO），列表显简称、悬停出全称，著录与前台仍用全称；操作收成「详情 / 编辑 / 更多」。</p>
+        <div class="row__story">
+          <p class="row__text"><b>问题</b>331 行里 320 行的「封面」都是「无」，整列 97% 在说同一句话；全宗列 12 字名称必然截断；操作列 4 个按钮占 320px，把「形成时间」挤出屏幕。</p>
+          <p class="row__text row__text--constraint"><b>约束</b>应用账号没有 DDL 权限，加字段要走 root 执行迁移 SQL；详情抽屉里的「封面（是 / -）」是数字化副本的凭证，不能跟着列表一起删；前台与著录页必须用全称，不能为了列表省宽度牺牲业务可读性。</p>
+          <p class="row__text"><b>动作</b>删掉列表的封面列；给全宗补 short_name 字段（迁移 SQL → 实体 → 3 个列表 VO），列表显简称、悬停出全称；操作收成「详情 / 编辑 / 更多」。</p>
+          <p class="row__text row__text--tradeoff"><b>取舍</b>删的是列表封面列，详情抽屉里的封面列保留——列表要扫读，详情才承载凭证。简称不是偷懒：档案行业本就有全宗简称惯例，列表用简称、著录与前台仍用全称。三处改动叠加才把 1428 收到 1286：单删封面列只省出 142px，还得靠全宗列 140→108、操作列 290→140 才归零。</p>
+        </div>
       </div>
       <div class="row__result"><b>1428 → 1286</b><span>横向滚动 142px → 0；被遮住的「形成时间」回到视野</span></div>
       <div class="row__shots">
@@ -251,8 +271,12 @@
           <h2 class="row__title">信息的去处</h2>
           <p class="row__tag">空白不是留白，是缺内容</p>
         </div>
-        <p class="row__text"><b>问题</b>工作台 5 张 KPI + 4 张待办卡之后，1000 高视口里还剩 512px 空白（占 51%）—— 最该出现在这里的「我该干什么」缺席。</p>
-        <p class="row__text"><b>动作</b>补「待我审核」前 6 条，复用审核台分页接口，不新增后端；按权限守卫：录入员没有 archive:audit:list，不渲染也不发请求，避免一进工作台就 403。</p>
+        <div class="row__story">
+          <p class="row__text"><b>问题</b>工作台 5 张 KPI + 4 张待办卡之后，1000 高视口里还剩 512px 空白（占 51%）—— 最该出现在这里的「我该干什么」缺席。</p>
+          <p class="row__text row__text--constraint"><b>约束</b>不新增后端接口，复用审核台分页；按权限守卫——录入员没有 archive:audit:list，既不能渲染也不能发请求，否则一进工作台就 403。首屏必须回答「现在点哪里」，不是再堆一张图表。</p>
+          <p class="row__text"><b>动作</b>补「待我审核」前 6 条，复用审核台分页接口；按权限守卫控制渲染与请求；可点行直达审核台对应条目。</p>
+          <p class="row__text row__text--tradeoff"><b>取舍</b>只放 6 条，不做完整待审列表——工作台回答「点哪里」，完整队列是审核台的职责；复用接口意味着口径跟着审核台走，不为工作台单开一套。录入员看不到这一块是刻意的信息隐藏，不是漏做。</p>
+        </div>
       </div>
       <div class="row__result"><b>512 → 131</b><span>同一视口里页尾空白从 51% 降到 13%；6 条待审可点行直达审核台</span></div>
       <div class="row__shots">
@@ -270,9 +294,11 @@
 
   <footer class="foot">
     <h3>改动总量</h3>
-    <div class="foot__grid"><div class="foot__num"><b>34</b><span>改动文件</span></div><div class="foot__num"><b>1214+ / 248−</b><span>新增 / 删除行</span></div><div class="foot__num"><b>108</b><span>设计令牌</span></div><div class="foot__num"><b>3</b><span>剩余硬编码</span></div><div class="foot__num"><b>0</b><span>三张表的横向溢出</span></div><div class="foot__num"><b>0</b><span>12 页截图里的明显破绽</span></div></div>
+    <div class="foot__grid"><div class="foot__num"><b>34</b><span>改动文件</span></div><div class="foot__num"><b>1214+ / 248−</b><span>新增 / 删除行</span></div><div class="foot__num"><b>107</b><span>设计令牌</span></div><div class="foot__num"><b>3</b><span>剩余硬编码</span></div><div class="foot__num"><b>0</b><span>三张表的横向溢出</span></div><div class="foot__num"><b>0</b><span>12 页截图里的明显破绽</span></div></div>
     <h3 style="margin-top:18px">带走的三句话</h3>
     <ul class="foot__lines"><li><b>关于密度</b>后台的密度不靠缩小字号，靠列的信息分层 —— 把两个字段并进一列，比把 10 列压到 11px 有用。</li><li><b>关于取舍</b>331 行里有 320 行是空的一列，删掉它比美化它更能提高可读性。</li><li><b>关于建模</b>全宗名在列表里必然溢出，所以补了简称模型：列表用简称，著录用全称 —— 这是档案行业的既有惯例。</li></ul>
+    <h3 style="margin-top:18px">当时没做的三件</h3>
+    <ul class="foot__lines"><li><b>排序与列配置</b>5 / 6 份 JD 会问，但系统里没有实现。我写了规则，没有画假界面冒充已有功能——见「列表页与界面状态」页。</li><li><b>全宗号折行</b>FondsList 的 120px 列在 16 字全宗号下折两行，已改 150px 并加 tooltip；32 位上限的长号未来仍可能折行，属已知边界。</li><li><b>待审档案的副本</b>35 条待审原本没有数字化副本，右栏恒为 0；补的 25 张是按门类语义配的演示样本，张数与 extent 对齐，不冒充真实馆藏。</li></ul>
     <div class="sign">
       <span>数据与截图均来自本机实跑（MySQL 3307 / Redis 6379 / 8080 / 5173），未做视觉美化。</span>
       <span>审核台已改成左队列 / 右详情：左边扫队列，右边看数字化副本与留痕，审核从「点按钮」变成一条工作流。</span>
