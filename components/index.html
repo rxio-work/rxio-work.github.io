@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>组件目录 · 命名规范与用法 | 郑若曦</title>
+<meta name="description" content="红色档案数字化系统的组件目录：16 类 Element Plus 覆盖层与 9 个自有组件，按表单/数据/反馈/导航分类，附变体矩阵、组件-变体-令牌命名表和用法规则。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#1A1A1A;--soft:#5C574F;--faint:#70695E;--ivory:#FAF8F4;--line:rgba(26,26,26,.14);--wine:#8C2828;
+--serif:Georgia,"Songti SC","STSong",serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+--mono:"SF Mono",Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 100px}
+a.backlink{display:inline-block;margin:28px 0 0;font-size:13px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+a.backlink:hover{color:var(--ink);border-color:var(--ink)}
+.hd{padding:60px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:20px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,52px);line-height:1.18;margin:0 0 16px;letter-spacing:-.01em}
+.sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--soft);margin:0;max-width:46em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);margin-bottom:52px}
+.stat{padding:22px 18px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--serif);font-size:32px;font-weight:400;line-height:1;letter-spacing:-.02em}
+.stat span{display:block;font-size:11.5px;color:var(--faint);margin-top:7px;letter-spacing:.03em}
+section{margin-bottom:66px}
+h2{font-family:var(--serif);font-weight:400;font-size:27px;margin:0 0 6px;letter-spacing:-.01em}
+h2 .num{color:var(--faint);font-size:16px;margin-right:12px;font-family:var(--mono)}
+.lede{color:var(--soft);max-width:46em;margin:0 0 28px;font-size:14.5px}
+.mono{font-family:var(--mono);font-size:12px;color:var(--wine)}
+.note{font-size:12px;color:var(--faint);border-left:2px solid var(--wine);padding-left:12px;margin:14px 0 0}
+
+/* ---------- 分类 ---------- */
+.cat{margin-bottom:38px}
+.cat>h3{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--ink);margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+.cat>h3 .en{font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+.cat>h3 .cnt{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint)}
+.cat>.catdesc{font-size:12.5px;color:var(--faint);margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.comp{border:1px solid var(--line);background:#fff}
+.comp-hd{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.comp-hd b{font-size:13.5px;font-weight:600}
+.comp-hd .kind{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.02em}
+.comp-hd .kind.own{color:var(--wine)}
+.comp-bd{padding:18px 14px;min-height:86px;display:flex;align-items:center;justify-content:center;overflow:auto}
+.comp-ft{padding:9px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--soft);line-height:1.6}
+.comp-ft .t{font-family:var(--mono);font-size:10.5px;color:var(--faint);display:block;margin-top:2px;word-break:break-all}
+
+/* ---------- 生产同值组件示例（值取自 element-override.css / variables.css） ---------- */
+.demo{--p:#8c2828;--pd:#6e1f1f;--pl5:#c49695;--bg:#f7f3e9;--card:#fff;--subtle:#faf6ee;--hover:#f4ecdf;
+--tx:#333;--tx2:#666;--mut:#999;--ph:#9a928a;--bd:#e5dcd1;--r:2px;--fs-xs:12px;--fs-sm:13px;--fs-base:14px;
+font-family:var(--sans);font-size:13px;color:#333}
+.demo button{font-family:inherit;cursor:pointer}
+.d-btn{height:32px;padding:0 15px;border-radius:2px;font-size:13px;font-weight:400;border:1px solid transparent;line-height:30px}
+.d-btn.primary{background:#8c2828;color:#fff;border-color:#8c2828}
+.d-btn.default{background:#fff;color:#666;border-color:#e5dcd1}
+.d-btn.danger{background:#fff;color:#a02929;border-color:#a8382f}
+.d-btn.disabled{background:#f1efea;color:#c9c2b8;border-color:#e5dcd1;cursor:not-allowed}
+.d-btn.sm{height:26px;line-height:24px;padding:0 6px}
+.d-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.d-input{height:32px;border:1px solid #e5dcd1;border-radius:2px;background:#fff;display:flex;align-items:center;padding:0 11px;font-size:13px;min-width:170px}
+.d-input.ph{color:#9a928a}
+.d-input.focus{border-color:#8c2828;box-shadow:0 0 0 1px #8c2828 inset}
+.d-input.dis{background:#f1efea;color:#c9c2b8}
+.selrow{display:flex;flex-direction:column;gap:5px;min-width:170px}
+.d-sel{height:32px;border:1px solid #e5dcd1;border-radius:2px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 11px;font-size:13px}
+.d-sel .arw{color:#999;font-size:10px}
+.d-selopts{border:1px solid #e5dcd1;border-radius:2px;background:#fff;font-size:12px}
+.d-selopts div{padding:5px 11px;color:#666}
+.d-selopts div.on{background:#f4ecdf;color:#8c2828}
+.d-area{border:1px solid #e5dcd1;border-radius:2px;background:#fff;padding:9px 11px;font-size:13px;color:#9a928a;min-width:200px;min-height:74px}
+.d-label{font-size:13px;color:#666;letter-spacing:.2px}
+.d-tag{display:inline-block;height:22px;line-height:22px;padding:0 8px;border-radius:2px;font-size:12px;font-weight:500;letter-spacing:.4px;border:0}
+.d-tag.success{background:#edf5ef;color:#2c6b47}
+.d-tag.warning{background:#fbf3e4;color:#8a5300}
+.d-tag.info{background:#f1efea;color:#5a5a5a}
+.d-tag.danger{background:#fbecea;color:#a02929}
+.d-table{width:100%;font-size:13px;border-collapse:collapse}
+.d-table th{background:#faf6ee;color:#333;font-size:12px;font-weight:500;letter-spacing:.4px;height:42px;padding:0 12px;text-align:left;border-bottom:1px solid #e5dcd1}
+.d-table td{padding:10px 12px;border-bottom:1px solid #efe7da;font-variant-numeric:tabular-nums}
+.d-table tr.striped td{background:#fdfbf6}
+.d-table .lk{color:#8c2828}
+.d-table .lk.dis{color:#999}
+.d-card{border:1px solid #e5dcd1;border-radius:2px;background:#fff;box-shadow:none;min-width:210px}
+.d-card .ch{padding:14px 20px;border-bottom:1px solid #efe7da;font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.2px}
+.d-card .cb{padding:20px;font-size:13px;color:#666}
+.d-pager{display:flex;gap:5px;align-items:center;font-size:13px}
+.d-pager i{display:inline-flex;min-width:28px;height:28px;align-items:center;justify-content:center;border:1px solid #e5dcd1;border-radius:2px;font-style:normal;color:#666;font-variant-numeric:tabular-nums}
+.d-pager i.on{background:#8c2828;color:#fff;border-color:#8c2828}
+.d-menu{min-width:190px;font-size:13px}
+.d-menu .mi{height:44px;line-height:44px;padding-left:18px;color:#666;letter-spacing:.2px;display:flex;align-items:center}
+.d-menu .mi.on{color:#8c2828;background:#f4e3e2;border-right:3px solid #8c2828;font-weight:500}
+.d-crumb{font-size:12px;color:#666;letter-spacing:.2px}
+.d-crumb a{color:#666;text-decoration:none}
+.d-crumb a:hover{color:#8c2828}
+.d-crumb span{margin:0 7px;color:#999}
+.d-msg{display:flex;align-items:center;gap:8px;border-radius:2px;padding:11px 15px;font-size:13px;background:#edf5ef;color:#2c6b47;min-width:220px}
+.d-msg.warn{background:#fbf3e4;color:#8a5300}
+.d-msg.err{background:#fbecea;color:#a02929}
+.d-dlg{border:1px solid #e5dcd1;border-radius:2px;background:#fff;min-width:230px;box-shadow:0 8px 40px rgba(0,0,0,.16)}
+.d-dlg .dh{padding:18px 24px;border-bottom:1px solid #efe7da;font-family:var(--serif);font-size:16px;font-weight:600}
+.d-dlg .db{padding:24px;font-size:13px;color:#666}
+.d-dlg .df{padding:14px 24px;border-top:1px solid #efe7da;display:flex;justify-content:flex-end;gap:8px}
+.d-empty{text-align:center;color:#999;font-size:12.5px;padding:14px}
+.d-empty .ic{width:38px;height:38px;border:1px dashed #e5dcd1;border-radius:2px;margin:0 auto 8px}
+.d-spin{width:22px;height:22px;border:2px solid #e5dcd1;border-top-color:#8c2828;border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.d-sk{background:#f1efea;border-radius:2px;height:11px;margin:6px 0;animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{opacity:.45}}
+.d-err{text-align:center;color:#a02929;font-size:12.5px;padding:12px}
+.d-hl{font-size:13px;color:#666}
+.d-hl mark{background:#f4e3e2;color:#8c2828;padding:1px 2px;border-radius:2px}
+.d-tl{border-left:1px solid #e5dcd1;padding-left:16px;font-size:12.5px;color:#666}
+.d-tl div{padding:6px 0;position:relative}
+.d-tl div::before{content:"";position:absolute;left:-20px;top:12px;width:7px;height:7px;border-radius:50%;background:#8c2828}
+.d-drop{border:1px solid #e5dcd1;border-radius:2px;background:#fff;min-width:108px;font-size:13px}
+.d-drop div{padding:7px 12px;color:#666}
+.d-drop div.on{background:#f4ecdf;color:#8c2828}
+
+/* ---------- 命名表 ---------- */
+table.name{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line)}
+table.name thead th{text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:500;padding:12px 13px;border-bottom:1px solid var(--line);background:#FFFDF9}
+table.name td{padding:9px 13px;border-bottom:1px solid rgba(26,26,26,.07);vertical-align:top;color:var(--soft)}
+table.name tr:last-child td{border-bottom:0}
+table.name code{font-family:var(--mono);font-size:11.5px;color:var(--wine);word-break:break-all}
+table.name td.v code{color:#2C4A6B}
+table.name td.c{white-space:nowrap}
+table.name tr.grp td{background:transparent;font-weight:600;color:var(--ink);font-size:12px;letter-spacing:.06em;padding:18px 13px 7px;border-bottom:1px solid var(--line)}
+
+/* ---------- 用法规则 ---------- */
+.rule{border:1px solid var(--line);background:#fff;padding:18px 20px;margin-bottom:12px}
+.rule h4{margin:0 0 8px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:baseline}
+.rule h4 .k{font-family:var(--mono);font-size:10px;color:#fff;background:var(--wine);padding:2px 6px;border-radius:2px;letter-spacing:.04em}
+.rule p{margin:0;color:var(--soft);font-size:13.5px}
+.rule p+p{margin-top:8px}
+.rule .why{color:var(--faint);font-size:12.5px}
+.bad{border-left:2px solid var(--wine);padding:2px 0 2px 16px;margin:0 0 16px}
+.bad h4{margin:0 0 5px;font-size:13.5px;font-weight:600}
+.bad p{margin:0;font-size:13px;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;font-size:11.5px;color:var(--faint);line-height:1.8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){
+ .wrap{padding:0 18px 70px}
+ .hd{padding:44px 0 30px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat{border-bottom:1px solid var(--line)}
+ .stat:nth-child(2n){border-right:0}
+ .grid2{grid-template-columns:1fr}
+ table.name thead{display:none}
+ table.name,table.name tbody,table.name tr,table.name td{display:block}
+ table.name tr{padding:10px 0;border-bottom:1px solid rgba(26,26,26,.08)}
+ table.name tr.grp{padding:16px 0 6px;border-bottom:1px solid var(--line)}
+ table.name td{border:0;padding:2px 0}
+ table.name td:nth-child(1){font-weight:600;color:var(--ink)}
+ table.name td.c{white-space:normal}
+ footer{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="/">← 返回作品集</a>
+<header class="hd">
+  <p class="eyebrow">红色档案数字化系统 · 组件层</p>
+  <h1>组件不是一堆控件，<br>是一套可复用的约束</h1>
+  <p class="sub">16 类基于 Element Plus 的重皮层，9 个业务自有组件。示例全部用生产 CSS 的同一组数值实时渲染，不是另画的一套。</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>25</b><span>组件（16 覆盖 + 9 自有）</span></div>
+  <div class="stat"><b>4</b><span>功能分类</span></div>
+  <div class="stat"><b>107</b><span>令牌支撑（见令牌页）</span></div>
+  <div class="stat"><b>2px</b><span>全站唯一的圆角值</span></div>
+</div>
+
+<section>
+  <h2><span class="num">A</span>组件目录</h2>
+  <p class="lede">按用途分四类。每个组件标注来源：<span class="mono">覆盖</span>表示在 Element Plus 上改变量与选择器、不动模板；<span class="mono">自有</span>表示项目内独立封装。示例可悬停、可交互，直接看状态变化。</p>
+
+  <div class="cat">
+    <h3>表单 <span class="en">Form</span><span class="cnt">6</span></h3>
+    <p class="catdesc">录入类控件。统一 32px 高、2px 圆角、13px 字；下拉与日期框特别钉回 13px（Element 内部把它们写死为 14px，只改根变量管不到）。</p>
+    <div class="grid2">
+      <div class="comp">
+        <div class="comp-hd"><b>Button 按钮</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-row">
+          <button class="d-btn primary">主要</button><button class="d-btn default">次要</button><button class="d-btn">文字</button><button class="d-btn disabled" disabled>禁用</button>
+        </div></div></div>
+        <div class="comp-ft">主 / 次 / 文字 / 禁用；行内小尺寸 26px<span class="t">.el-button --el-component-size --radius-base</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Input 输入框</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-row" style="flex-direction:column">
+          <div class="d-input ph">请输入关键词</div><div class="d-input focus">检索条件</div>
+        </div></div></div>
+        <div class="comp-ft">默认 / 占位 / 聚焦（1px 主色内描边）<span class="t">.el-input__wrapper --control-h --color-border</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Select 下拉选择</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="selrow">
+          <div class="d-sel"><span>全部门类</span><span class="arw">▼</span></div>
+          <div class="d-selopts"><div class="on">全部门类</div><div>文书档案</div><div>照片档案</div></div>
+        </div></div></div>
+        <div class="comp-ft">选项可检索；菜单最小宽 108px 防四字项溢出<span class="t">.el-select__wrapper .el-dropdown-menu</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>DatePicker 日期</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-input" style="min-width:225px;justify-content:space-between">2026-01-01　至　2026-12-31 <span style="color:#999">▦</span></div></div></div>
+        <div class="comp-ft">单日期 / 区间；区间取 240px 容纳两端<span class="t">.el-date-editor --font-size-sm</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Textarea 文本域</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-area">填写著录说明…</div></div></div>
+        <div class="comp-ft">边框、圆角与输入框同源<span class="t">.el-textarea__inner --radius-base</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>FormLabel 表单标签</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-row" style="justify-content:flex-start;gap:24px">
+          <span class="d-label">档案题名</span><span class="d-label">门类</span><span class="d-label">年代</span>
+        </div></div></div>
+        <div class="comp-ft">13px 辅助字色，字距 0.2px<span class="t">.el-form-item__label --color-text-secondary</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat">
+    <h3>数据 <span class="en">Data</span><span class="cnt">8</span></h3>
+    <p class="catdesc">承载与展示数据。表格是后台最关键的一块：表头 12px + 字距、单元格 13px + 行高 1.5，数字档号用等宽数字自然对齐。</p>
+    <div class="grid2">
+      <div class="comp">
+        <div class="comp-hd"><b>Table 表格</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><table class="d-table">
+          <thead><tr><th>档号</th><th>题名</th><th>状态</th></tr></thead>
+          <tbody><tr><td>A01-1949-0001</td><td>建市批复</td><td class="lk">查看</td></tr>
+          <tr class="striped"><td>A01-1949-0002</td><td>规划图</td><td class="lk dis">审核中</td></tr></tbody>
+        </table></div></div>
+        <div class="comp-ft">默认 / 斑马纹 / 行内文字按钮；行高由 padding 撑出<span class="t">.el-table --density-row --table-header-h</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Tag 状态标签</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-row">
+          <span class="d-tag success">已发布</span><span class="d-tag warning">待审核</span><span class="d-tag info">草稿</span><span class="d-tag danger">已下线</span>
+        </div></div></div>
+        <div class="comp-ft">四状态固定色相：绿 / 琥珀 / 灰 / 暗红；方角像「戳」<span class="t">.el-tag--* --radius-base 22px</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Card 卡片</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-card"><div class="ch">档案统计</div><div class="cb">白底 + 1px 边框，不投影。</div></div></div></div>
+        <div class="comp-ft">一屏 4–6 个卡片靠边线分区，不用阴影<span class="t">.el-card --color-border box-shadow:none</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Pagination 分页</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-pager"><i>‹</i><i class="on">1</i><i>2</i><i>3</i><i>›</i></div></div></div>
+        <div class="comp-ft">当前页实心主色，其余描边；页码等宽数字<span class="t">.el-pagination --font-size-sm</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>AppPagination 分页封装</b><span class="kind own">自有</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-row">共 331 条　<div class="d-pager"><i class="on">1</i><i>2</i><i>…</i><i>34</i></div></div></div>
+        <div class="comp-ft">在分页之上统一总数口径与页码逻辑<span class="t">components/AppPagination.vue</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>ArchiveCard 档案卡</b><span class="kind own">自有</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-card" style="min-width:230px"><div class="ch">A01-1949-WS-0001</div><div class="cb">关于建市请示的批复 · 1949</div></div></div></div>
+        <div class="comp-ft">复用卡片的头/体结构，承载一条档案摘要<span class="t">components/ArchiveCard.vue</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>HighlightText 高亮文本</b><span class="kind own">自有</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-hl">检索「<mark>建市批复</mark>」共命中 12 条</div></div></div>
+        <div class="comp-ft">命中词用主色浅底标记，不用纯黄<span class="t">components/HighlightText.vue</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>MediaViewer 媒体查看</b><span class="kind own">自有</span></div>
+        <div class="comp-bd"><div class="demo"><div style="border:1px solid #e5dcd1;border-radius:2px;background:#f0ece4;width:130px;height:64px;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px">原图占位</div></div></div>
+        <div class="comp-ft">图片 / 扫描件预览容器，占位底比页面深一档<span class="t">components/MediaViewer.vue</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat">
+    <h3>反馈 <span class="en">Feedback</span><span class="cnt">6</span></h3>
+    <p class="catdesc">告诉用户「现在是什么状态」。空 / 加载 / 错误三态做成通用组件，所有列表页复用同一套，不各写一版。</p>
+    <div class="grid2">
+      <div class="comp">
+        <div class="comp-hd"><b>EmptyState 空态</b><span class="kind own">自有</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-empty"><div class="ic"></div>暂无符合条件的档案</div></div></div>
+        <div class="comp-ft">无结果时给出原因与下一步，不只留白<span class="t">components/EmptyState.vue</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>LoadingState 加载</b><span class="kind own">自有</span></div>
+        <div class="comp-bd"><div class="demo"><div style="text-align:center"><div class="d-spin"></div><div style="font-size:12px;color:#999">正在载入档案…</div></div></div></div>
+        <div class="comp-ft">列表请求挂起时停留在真实 spinner<span class="t">components/LoadingState.vue</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>ErrorState 错误</b><span class="kind own">自有</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-err">载入失败，请重试</div></div></div>
+        <div class="comp-ft">请求失败时给出可操作的重试入口<span class="t">components/ErrorState.vue</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Message 消息提示</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-row" style="flex-direction:column">
+          <div class="d-msg">✓　操作成功</div><div class="d-msg warn">!　请检查填写内容</div><div class="d-msg err">×　保存失败</div>
+        </div></div></div>
+        <div class="comp-ft">成功 / 警示 / 错误三态，语义色与主色体系统一<span class="t">.el-message --radius-base</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Dialog 对话框</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-dlg"><div class="dh">分配角色</div><div class="db">确认将该档案分配给指定角色？</div><div class="df"><button class="d-btn default sm">取消</button><button class="d-btn primary sm">确定</button></div></div></div></div>
+        <div class="comp-ft">头 / 体 / 脚三段，标题用宋体 16px<span class="t">.el-dialog__header/body/footer</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>CommentSection 审核意见</b><span class="kind own">自有</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-area" style="min-height:70px">填写审核意见（驳回时必填）</div></div></div>
+        <div class="comp-ft">审核台的意见录入区，与批量通过 / 驳回联动<span class="t">components/CommentSection.vue</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat">
+    <h3>导航 <span class="en">Navigation</span><span class="cnt">5</span></h3>
+    <p class="catdesc">去哪里、在哪里。菜单选中态用左侧 3px 竖条 + 浅底，不用整块反白，避免侧栏出现一大块深色压过内容。</p>
+    <div class="grid2">
+      <div class="comp">
+        <div class="comp-hd"><b>Menu 侧栏菜单</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-menu"><div class="mi">档案著录</div><div class="mi on">审核工作台</div><div class="mi">统计概览</div></div></div></div>
+        <div class="comp-ft">项高 44px；选中态左侧 3px 竖条<span class="t">.el-menu-item.is-active</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Breadcrumb 面包屑</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-crumb"><a>档案管理</a><span>/</span><a>审核工作台</a><span>/</span>待审列表</div></div></div>
+        <div class="comp-ft">12px 弱化字，悬浮变主色<span class="t">.el-breadcrumb --font-size-xs</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Dropdown 下拉菜单</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-drop"><div>查看详情</div><div class="on">分配角色</div><div>删除</div></div></div></div>
+        <div class="comp-ft">表格「更多」列用；最小宽 108px<span class="t">.el-dropdown-menu min-width:108px</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>Drawer 抽屉</b><span class="kind">覆盖</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-card" style="min-width:200px;border-left:3px solid #8c2828"><div class="ch">档案详情</div><div class="cb">右侧滑出，圆角与全局一致。</div></div></div></div>
+        <div class="comp-ft">详情侧滑，代替跳转丢失列表上下文<span class="t">.el-drawer --radius-base</span></div>
+      </div>
+      <div class="comp">
+        <div class="comp-hd"><b>PortalTimeline 时间轴</b><span class="kind own">自有</span></div>
+        <div class="comp-bd"><div class="demo"><div class="d-tl"><div>1949 · 建市</div><div>1978 · 收录</div><div>2026 · 数字化</div></div></div></div>
+        <div class="comp-ft">前台大事年表，节点用主色圆点<span class="t">components/PortalTimeline.vue</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">计数口径：覆盖 16（Button / Input / Select / DatePicker / Textarea / FormLabel / Table / Tag / Card / Pagination / Message / Dialog / Menu / Breadcrumb / Dropdown / Drawer）+ 自有 9（AppPagination / ArchiveCard / CommentSection / EmptyState / ErrorState / HighlightText / LoadingState / MediaViewer / PortalTimeline）= 25。不含仅在变量层跟随主色的组件（如 Checkbox、Tree）——它们没有单独的选择器规则，不算「定制」。</p>
+</section>
+
+<section>
+  <h2><span class="num">B</span>命名表：组件 / 变体 / 令牌</h2>
+  <p class="lede">命名用 <span class="mono">组件/变体</span> 与 <span class="mono">类别-级</span> 两套：组件侧表达「这是什么」，令牌侧表达「这个值属于哪一类」。这张表是代码与 Figma 之间的一一对应依据。</p>
+  <table class="name">
+    <thead><tr><th>组件</th><th>变体</th><th>令牌</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">表单类</td></tr>
+      <tr><td>Button</td><td class="v"><code>primary / default / danger / text / disabled</code></td><td><code>--color-primary</code> <code>--color-border</code> <code>--control-h</code></td></tr>
+      <tr><td>Input</td><td class="v"><code>default / placeholder / focus / disabled</code></td><td><code>--color-border</code> <code>--radius-base</code> <code>--color-text-placeholder</code></td></tr>
+      <tr><td>Select</td><td class="v"><code>default / filterable</code></td><td><code>--font-size-sm</code> <code>--control-h</code></td></tr>
+      <tr><td>DatePicker</td><td class="v"><code>single / range</code></td><td><code>--font-size-sm</code> <code>--control-h</code></td></tr>
+      <tr><td>Textarea</td><td class="v"><code>default</code></td><td><code>--radius-base</code> <code>--color-border</code></td></tr>
+      <tr><td>FormLabel</td><td class="v"><code>default</code></td><td><code>--color-text-secondary</code> <code>--font-size-sm</code></td></tr>
+      <tr class="grp"><td colspan="3">数据类</td></tr>
+      <tr><td>Table</td><td class="v"><code>default / striped / hover / row-button</code></td><td><code>--density-row</code> <code>--table-header-h</code> <code>--color-bg-stripe</code></td></tr>
+      <tr><td>Tag</td><td class="v"><code>success / warning / info / danger</code></td><td><code>--color-success-bg</code> <code>--color-warning-bg</code> 等</td></tr>
+      <tr><td>Card</td><td class="v"><code>with-header / plain</code></td><td><code>--color-border</code> <code>--radius-base</code> <code>--font-size-base</code></td></tr>
+      <tr><td>Pagination</td><td class="v"><code>default / background / active</code></td><td><code>--font-size-sm</code> <code>--color-primary</code></td></tr>
+      <tr><td>ArchiveCard</td><td class="v"><code>default</code></td><td>复用 Card 令牌</td></tr>
+      <tr><td>HighlightText</td><td class="v"><code>mark</code></td><td><code>--color-primary-light-9</code></td></tr>
+      <tr><td>MediaViewer</td><td class="v"><code>image / placeholder</code></td><td><code>--color-bg-stripe</code></td></tr>
+      <tr class="grp"><td colspan="3">反馈类</td></tr>
+      <tr><td>Empty / Loading / Error</td><td class="v"><code>default</code></td><td><code>--color-text-muted</code> <code>--color-border</code></td></tr>
+      <tr><td>Message</td><td class="v"><code>success / warning / error</code></td><td><code>--color-success-bg</code> <code>--color-warning-bg</code> <code>--color-danger-bg</code></td></tr>
+      <tr><td>Dialog</td><td class="v"><code>header / body / footer</code></td><td><code>--font-size-lg</code> <code>--radius-base</code></td></tr>
+      <tr><td>CommentSection</td><td class="v"><code>default</code></td><td>复用 Textarea 令牌</td></tr>
+      <tr class="grp"><td colspan="3">导航类</td></tr>
+      <tr><td>Menu</td><td class="v"><code>default / active / sub-menu</code></td><td><code>--color-primary-light-9</code> <code>--control-h</code></td></tr>
+      <tr><td>Breadcrumb</td><td class="v"><code>link / current</code></td><td><code>--font-size-xs</code></td></tr>
+      <tr><td>Dropdown</td><td class="v"><code>item / hover</code></td><td><code>--font-size-sm</code> <code>--color-bg-hover</code></td></tr>
+      <tr><td>Drawer</td><td class="v"><code>right</code></td><td><code>--radius-base</code> <code>--shadow-pop</code></td></tr>
+      <tr><td>PortalTimeline</td><td class="v"><code>node</code></td><td><code>--color-primary</code></td></tr>
+    </tbody>
+  </table>
+  <p class="note">变体列只列「真正有不同取值」的分支。AppPagination 与 Table 的取舍见上一节说明；令牌完整 107 条与 Figma 一一映射见<a href="/tokens/index.html" style="color:var(--wine)">令牌对照页</a>。</p>
+</section>
+
+<section>
+  <h2><span class="num">C</span>用法规则：什么时候用、禁止什么</h2>
+  <p class="lede">这些不是通用最佳实践，是这套系统里真实写进样式注释的决策。每条都能对应到 element-override.css 的具体位置。</p>
+
+  <div class="rule"><h4><span class="k">字号</span>后台主力 13px，表头降到 12px</h4>
+    <p>Element 默认 14px 是给浏览型界面的。后台一次要扫 300 行、11 列，14px 会让眼睛在同一行反复跳。</p>
+    <p class="why">取舍：降到 13px 后，档号 A01-1949-WS-0001 在 160px 列宽内可单行完整显示，省下的横向宽度比视觉变大更值。</p></div>
+
+  <div class="rule"><h4><span class="k">按钮</span>行内操作一律文字按钮，不用实心</h4>
+    <p>一行常有 3–4 个操作，若都用实心按钮，一屏就是 30 多个色块，把数据挤成背景色。</p>
+    <p class="why">细节：选择器里必须排除 <span class="mono">.is-disabled</span>，否则禁用按钮会跟着染成主色，用户看不出「这行点不动」。</p></div>
+
+  <div class="rule"><h4><span class="k">标签</span>方角 2px，不加边框</h4>
+    <p>浅底 + 深字已经足够区分，加框显笨重；圆角 4px 在密排表格里会显轻，与全局 2px 不一致。</p>
+    <p class="why">四状态固定色相：已发布绿、待审核琥珀、草稿灰、已下线暗红，跨页面一致。</p></div>
+
+  <div class="rule"><h4><span class="k">卡片</span>白底 + 1px 边框，不投影</h4>
+    <p>一屏 4–6 个卡片若都带阴影会互相打架、边界发灰，靠边线划区更干净。</p></div>
+
+  <div class="rule"><h4><span class="k">表格</span>行高用 padding 撑，不写死 height</h4>
+    <p>写死 height 会在长文本折行时裁字；padding 不会。数值由令牌反推：<span class="mono">padding = (行高 − 字号 × 行高倍数) / 2</span>，改一个密度令牌就能整体调疏密。</p></div>
+
+  <div class="rule"><h4><span class="k">对齐</span>数字与档号用等宽数字</h4>
+    <p>日期、计数、档号统一 <span class="mono">tabular-nums</span>，同一列自然对齐，不靠右对齐硬凑。</p></div>
+
+  <div class="rule"><h4><span class="k">弹层</span>遮罩用深墨黑，不用纯黑</h4>
+    <p><span class="mono">rgba(36,30,27,.45)</span> 比纯黑暖一档，弹层不显脏；下拉菜单给最小宽 108px，防「分配角色」这种四字项溢出浮动层。</p></div>
+
+  <div class="rule"><h4><span class="k">圆角</span>全站只有 2px</h4>
+    <p>按钮、输入框、标签、卡片、分页、弹窗、消息一律 <span class="mono">--radius-base: 2px</span>，没有第二种圆角值。这是「学术气质、接近直角」的整体判断，不是逐个控件随手定的。</p></div>
+</section>
+
+<section>
+  <h2><span class="num">D</span>三个已知边界<span style="font-size:15px;color:var(--faint);margin-left:8px">没藏</span></h2>
+  <div class="bad"><h4>1. 这是「覆盖层 + 业务封装」，不是从零手写的组件库</h4>
+    <p>16 个组件是改 Element Plus 的变量与选择器，9 个是自有封装。面试官若问「为什么不自己写」，答案是：这套系统要的是与既有 59 个页面视觉统一，重写一套组件库会破坏这个前提。</p></div>
+  <div class="bad"><h4>2. 示例是实时渲染，不是生产环境截图</h4>
+    <p>上面的组件用生产 CSS 的同一组数值渲染，可直接交互看状态；真实运行画面见<a href="/list-details/index.html" style="color:var(--wine)">列表页与界面状态</a>页，那里是系统实拍。两者用途不同，不混用。</p></div>
+  <div class="bad"><h4>3. 只在变量层跟随主色的组件不计入 25</h4>
+    <p>Checkbox、Radio、Tree、Tabs 等只通过根变量统一了颜色，没有单独选择器规则，控件高度、边框、圆角可能与主力组件有细微差异。它们没有被算作「已定制」，也没有配图冒充一致。</p></div>
+</section>
+
+<footer>
+  <span>红色档案数字化系统 · 组件层</span>
+  <span>数据源 frontend/src/styles/element-override.css（54 条选择器规则）+ components/（9 个 .vue）+ variables.css（107 条令牌）</span>
+</footer>
+</div>
+</body>
+</html>
