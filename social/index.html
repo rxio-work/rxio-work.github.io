@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郑若曦 · 社媒物料矩阵 Social Materials</title>
+<meta name="description" content="同一套品牌视觉系统延展至公众号长图、小红书封面、EDM 邮件与雇主品牌招聘海报，含规格管理与套版规则。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#1A1A1A; --soft:#5C574F; --faint:#70695E;
+  --ivory:#FAF8F4; --line:rgba(26,26,26,.14);
+  --gold:#D9A441; --clay:#C98B6B; --teal:#4E8C96; --moss:#4A6455;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.8}
+.wrap{max-width:1120px;margin:0 auto;padding:0 5vw}
+section{padding:7vh 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,3vw,36px);line-height:1.35;margin-bottom:18px}
+h3{font-family:var(--serif);font-weight:400;font-size:18px;margin-bottom:8px}
+p{color:var(--soft);max-width:820px}
+.hero{padding:12vh 0 8vh;border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,56px);line-height:1.16;margin-bottom:16px}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--soft);margin-bottom:22px}
+.back{display:inline-block;font-size:11px;color:var(--soft);text-decoration:none;letter-spacing:.1em;margin-bottom:20px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:10px;letter-spacing:.1em;color:var(--soft);margin:0 6px 6px 0}
+.spec{font-size:10px;letter-spacing:.16em;color:var(--faint);margin-bottom:14px}
+.spec b{font-weight:400;color:var(--ink)}
+.stage{background:#EFECE5;border:1px solid var(--line);padding:38px 24px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.note{border-left:3px solid var(--clay);background:rgba(201,139,107,.09);padding:12px 16px;font-size:12px;color:var(--soft);margin-top:18px}
+.note b{font-weight:600;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:18px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:400;font-size:10px;letter-spacing:.16em;color:var(--faint);border-bottom:1px solid rgba(26,26,26,.28)}
+td b{font-weight:600}
+
+/* ===== 物料画布通用 ===== */
+.material{background:var(--ivory);box-shadow:0 1px 0 rgba(26,26,26,.06),0 14px 34px -18px rgba(26,26,26,.28);position:relative;overflow:hidden}
+
+/* 公众号长图 750×1180 */
+.mp{width:750px;max-width:100%;font-family:var(--sans)}
+.mp-top{display:flex;justify-content:space-between;align-items:flex-end;padding:26px 40px 0;font-size:10px;letter-spacing:.22em;color:var(--faint)}
+.mp-top .brand{font-family:var(--serif);letter-spacing:.28em;font-size:12px;color:var(--ink)}
+.mp-vis{margin:22px 40px 0;height:360px;background:
+  radial-gradient(120% 90% at 20% 15%, rgba(217,164,65,.34) 0%, rgba(217,164,65,0) 55%),
+  linear-gradient(168deg,#E6E2D6 0%,#CFD5CC 46%,#8E9A8C 100%);
+  position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding:26px}
+.mp-vis .glyph{font-family:var(--serif);font-size:76px;letter-spacing:.3em;color:rgba(250,248,244,.92);line-height:1;writing-mode:vertical-rl;text-orientation:upright;height:100%;display:flex;align-items:flex-start}
+.mp-vis .num{font-family:var(--serif);font-size:13px;color:rgba(250,248,244,.86);letter-spacing:.2em}
+.mp-body{padding:34px 40px 0}
+.mp-body .eyebrow{font-size:10px;letter-spacing:.3em;color:var(--clay);margin-bottom:16px}
+.mp-body h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.28;letter-spacing:.02em;margin-bottom:20px}
+.mp-body .lead{font-size:14px;line-height:2.05;color:var(--soft);max-width:none}
+.mp-body .lead::first-letter{font-family:var(--serif);font-size:34px;float:left;line-height:1;margin:6px 8px 0 0;color:var(--ink)}
+.mp-notes{margin:30px 40px 0;border-top:1px solid var(--line)}
+.mp-notes .row{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.mp-notes .k{font-size:10px;letter-spacing:.2em;color:var(--faint)}
+.mp-notes .v{font-size:13px;color:var(--ink)}
+.mp-cta{margin-top:34px;background:#22201E;color:#F3EFE7;padding:30px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.mp-cta .t{font-family:var(--serif);font-size:22px;line-height:1.5}
+.mp-cta .t span{display:block;font-size:11px;letter-spacing:.22em;color:rgba(243,239,231,.6);margin-top:8px;font-family:var(--sans)}
+.mp-qr{width:78px;height:78px;background:
+  repeating-linear-gradient(90deg,#F3EFE7 0 3px,transparent 3px 6px),
+  repeating-linear-gradient(0deg,#F3EFE7 0 3px,transparent 3px 6px),#22201E;
+  border:3px solid #F3EFE7;flex:0 0 auto}
+.mp-foot{padding:14px 40px 22px;font-size:9px;letter-spacing:.18em;color:var(--faint);display:flex;justify-content:space-between}
+
+/* 小红书封面 340×453 */
+.xhs{width:300px;height:400px;display:flex;flex-direction:column;justify-content:space-between;padding:22px 20px 19px}
+.xhs .top{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.2em}
+.xhs .ttl{font-family:var(--serif);font-size:29px;line-height:1.34;letter-spacing:.01em}
+.xhs .ttl em{font-style:normal;display:inline-block;padding:0 4px}
+.xhs .bot{display:flex;justify-content:space-between;align-items:flex-end;font-size:9px;letter-spacing:.18em}
+.xhs .dot{width:5px;height:5px;border-radius:50%;display:inline-block;margin-right:6px}
+.xhs.a{background:linear-gradient(160deg,#FBF3E2 0%,#F4E3C2 60%,#E8CB94 100%);color:#3F3116}
+.xhs.a .ttl em{background:var(--gold);color:#FFF8E9}
+.xhs.a .dot{background:#3F3116}
+.xhs.b{background:linear-gradient(160deg,#FBF1EC 0%,#F0DCD1 60%,#DDB39E 100%);color:#4A2E23}
+.xhs.b .ttl em{background:var(--clay);color:#FFF6F2}
+.xhs.b .dot{background:#4A2E23}
+.xhs.c{background:linear-gradient(160deg,#EEF4F3 0%,#D8E4E2 60%,#A9C1BF 100%);color:#1F3A3D}
+.xhs.c .ttl em{background:var(--teal);color:#F2FAF9}
+.xhs.c .dot{background:#1F3A3D}
+
+/* EDM 600 */
+.edm{width:600px;max-width:100%;background:#FFFFFF;font-size:13px;color:#3A352F}
+.edm-pre{font-size:9px;color:#9C9488;padding:10px 0 8px;text-align:center;background:#F4F1EC;letter-spacing:.06em}
+.edm-head{background:#22201E;color:#F3EFE7;padding:20px 30px;display:flex;justify-content:space-between;align-items:center}
+.edm-head .b{font-family:var(--serif);letter-spacing:.28em;font-size:12px}
+.edm-head .n{font-size:9px;letter-spacing:.2em;color:rgba(243,239,231,.58)}
+.edm-vis{height:200px;background:
+  radial-gradient(110% 80% at 78% 20%, rgba(78,140,150,.4) 0%, rgba(78,140,150,0) 60%),
+  linear-gradient(150deg,#E7E9E3,#B9C4BA 70%,#7E8C80);position:relative}
+.edm-vis span{position:absolute;left:30px;bottom:22px;font-family:var(--serif);font-size:30px;color:rgba(255,255,255,.94);letter-spacing:.24em}
+.edm-body{padding:26px 30px 8px}
+.edm-body h1{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.5;margin-bottom:12px;color:#22201E}
+.edm-body p{font-size:12px;line-height:1.95;color:#5C574F;max-width:none}
+.edm-btn{display:inline-block;margin:20px 0 6px;background:var(--moss);color:#F7F5F0;font-size:11px;letter-spacing:.16em;padding:12px 26px;text-decoration:none}
+.edm-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 30px 26px}
+.edm-col{border:1px solid #E4DED3;padding:14px;font-size:11px;line-height:1.8;color:#5C574F}
+.edm-col .k{font-family:var(--serif);font-size:15px;color:#22201E;margin-bottom:6px}
+.edm-foot{background:#F4F1EC;padding:18px 30px;font-size:9px;line-height:1.9;color:#8A8276;letter-spacing:.02em}
+.edm-foot a{color:#8A8276}
+
+/* 招聘海报 340×453 */
+.job{width:340px;height:453px;background:#22201E;color:#F3EFE7;padding:28px 24px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.job .top{font-size:9px;letter-spacing:.24em;color:rgba(243,239,231,.6);display:flex;justify-content:space-between}
+.job .mid h3{font-family:var(--serif);font-size:26px;line-height:1.45;font-weight:400;color:#F3EFE7}
+.job .mid h3 em{font-style:normal;color:var(--gold)}
+.job .mid p{font-size:10px;line-height:1.9;color:rgba(243,239,231,.66);margin-top:14px}
+.job .roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.job .roles span{font-size:9px;letter-spacing:.1em;border:1px solid rgba(243,239,231,.28);padding:4px 9px;border-radius:99px;color:rgba(243,239,231,.8)}
+.job .bot{border-top:1px solid rgba(243,239,231,.2);padding-top:14px;font-size:9px;letter-spacing:.14em;color:rgba(243,239,231,.62);display:flex;justify-content:space-between;align-items:flex-end}
+.job .bot b{display:block;font-weight:400;color:#F3EFE7;font-size:11px;letter-spacing:.1em;margin-bottom:4px}
+
+footer{padding:7vh 0;text-align:center;font-size:10px;letter-spacing:.2em;color:var(--faint)}
+@media(max-width:820px){
+  .grid3{grid-template-columns:1fr}
+  .mp-top,.mp-body,.mp-notes{padding-left:22px;padding-right:22px;margin-left:0;margin-right:0}
+  .mp-body h1{font-size:32px}
+  .mp-cta{padding:22px}
+  .mp-cta .t{font-size:17px}
+  .edm-cols{grid-template-columns:1fr}
+  .stage{padding:22px 12px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="/">← 返回作品集</a>
+
+  <header class="hero">
+    <p class="kicker">Social Materials · 社媒物料矩阵</p>
+    <h1>一套视觉系统，<br>延展到四种媒介</h1>
+    <p class="sub">物料不是每张重画，是从令牌和版式模板里长出来的。</p>
+    <p>公众号长图、小红书封面、EDM 邮件、招聘海报，四类媒介的尺寸、阅读距离、信息密度完全不同：长图可以铺陈叙事，封面只有半秒抓眼球的窗口，邮件要在 600px 内兼容各家邮箱客户端，海报则要在拥挤的信息流里站住。下面四组物料同源于 SCENT CHANT 宣香的品牌系统（米白底、宋体标题、金／陶土／青／苔绿四色），但各自按媒介的规矩重新组织层级与节奏。</p>
+    <div style="margin-top:22px"><span class="tag">公众号长图</span><span class="tag">小红书封面</span><span class="tag">EDM 邮件</span><span class="tag">雇主品牌海报</span><span class="tag">规格管理</span><span class="tag">套版规则</span></div>
+  </header>
+
+  <!-- 01 公众号长图 -->
+  <section>
+    <p class="kicker">01 · 公众号长图</p>
+    <h2>推送封面的第一屏，要能在缩略图里认出品牌</h2>
+    <p>公众号的阅读漏斗有两层：消息列表里的小图（约 200×200 裁切）决定是否点开，正文第一屏决定是否往下滑。所以长图顶部 400px 内必须完成「品牌识别 + 一句话说清这是什么」，往下才是铺陈。</p>
+
+    <div class="stage" style="margin-top:26px">
+      <div class="material mp">
+        <div class="mp-top">
+          <span class="brand">SCENT CHANT</span>
+          <span>自然意象系列 · NO.03</span>
+        </div>
+        <div class="mp-vis">
+          <div class="glyph">雾林</div>
+          <div class="num">2026 · AUTUMN</div>
+        </div>
+        <div class="mp-body">
+          <p class="eyebrow">雨 后 · 针 叶 林</p>
+          <h1>雨停之后，<br>针叶林开始呼吸</h1>
+          <p class="lead">雾还没散，松针上挂着水。前调的佛手柑像被雨水洗过的第一口空气——凉、亮、略带青涩；中调的雪松与苔藓慢慢浮上来，是树皮和湿土的味道；最后留下琥珀与麝香，像走下山时外套上沾的那点温度。</p>
+        </div>
+        <div class="mp-notes">
+          <div class="row"><span class="k">前 调</span><span class="v">佛手柑 · 雨露 · 黑胡椒</span></div>
+          <div class="row"><span class="k">中 调</span><span class="v">雪松 · 苔藓 · 鼠尾草</span></div>
+          <div class="row"><span class="k">后 调</span><span class="v">琥珀 · 白麝香 · 檀木</span></div>
+        </div>
+        <div class="mp-cta">
+          <div class="t">点开下方菜单，闻一场山雨<span>限时体验装 · 三支 2ml</span></div>
+          <div class="mp-qr"></div>
+        </div>
+        <div class="mp-foot"><span>750 × 1180 PX</span><span>SCENT CHANT · 2026</span></div>
+      </div>
+    </div>
+
+    <p class="spec" style="margin-top:20px">规格 <b>750 × 1180 px</b> · 首屏安全区 <b>0–400 px</b>（列表缩略裁切区）· 导出 <b>JPG q92 / 长图切片 3 段</b></p>
+    <div class="note"><b>为什么是 750px：</b>微信正文容器宽度按 750px 设计可在绝大多数手机上满宽显示且不被二次压缩；标题落在 400px 以内，保证列表缩略裁切后仍能看到主标题的第一个字。</div>
+  </section>
+
+  <!-- 02 小红书封面 -->
+  <section>
+    <p class="kicker">02 · 小红书封面</p>
+    <h2>三张封面，三种语气，同一套视觉</h2>
+    <p>同一条内容在不同账号定位下需要不同的切口：官方号讲产品、干货号讲选择、人设号讲幕后。三张封面共用同一版式骨架（顶部品牌条／中部大字／底部签名），只换底色与措辞，因此在信息流里成组出现时仍是一家人。</p>
+
+    <div class="stage" style="margin-top:26px">
+      <div class="material xhs a">
+        <div class="top"><span>SCENT CHANT</span><span>01 / 新品</span></div>
+        <div class="ttl">闻起来像<br>下过雨的<br><em>森林</em></div>
+        <div class="bot"><span><i class="dot"></i>宣香 · 雾林</span><span>NEW</span></div>
+      </div>
+      <div class="material xhs b">
+        <div class="top"><span>SCENT CHANT</span><span>02 / 干货</span></div>
+        <div class="ttl">三支小样<br>到底<br><em>怎么选</em></div>
+        <div class="bot"><span><i class="dot"></i>按场合挑</span><span>SAVE ↗</span></div>
+      </div>
+      <div class="material xhs c">
+        <div class="top"><span>SCENT CHANT</span><span>03 / 幕后</span></div>
+        <div class="ttl">调香师<br>在工作室的<br><em>一天</em></div>
+        <div class="bot"><span><i class="dot"></i>共 6 小时</span><span>VLOG</span></div>
+      </div>
+    </div>
+
+    <p class="spec" style="margin-top:20px">规格 <b>1242 × 1656 px（3:4）</b> · 缩略安全区 <b>中心 60%</b> · 文字最小 <b>24 px</b> · 导出 <b>JPG q95</b></p>
+    <div class="note"><b>「网感」不是撒表情包：</b>小红书信息流里封面会被压到拇指大小，所以标题只写 4–7 个字、字号占画面高度 20% 以上、主色块整片铺底——靠的是层级与色块，而不是贴纸和花字。</div>
+  </section>
+
+  <!-- 03 EDM -->
+  <section>
+    <p class="kicker">03 · EDM 邮件</p>
+    <h2>600px 的窄画布里，把兼容性先想完</h2>
+    <p>邮件不能依赖外部样式和网页字体，图片默认不加载，Outlook 对 CSS 的支持还停在十几年前。所以这版 EDM 用表格化的两栏布局、系统字体、内联色值，并把「图片不加载时也能读懂」作为验收标准——所有关键信息都有文字版本。</p>
+
+    <div class="stage" style="margin-top:26px">
+      <div class="material edm">
+        <div class="edm-pre">雾林上市 · 三支体验装限时开放 · 若无法查看请点击网页版</div>
+        <div class="edm-head"><span class="b">SCENT CHANT</span><span class="n">AUTUMN LETTER · 03</span></div>
+        <div class="edm-vis"><span>雾林</span></div>
+        <div class="edm-body">
+          <h1>这个秋天，<br>我们想请你闻一场山雨</h1>
+          <p>雾林是自然意象系列的第三支。它不甜、不暖，前调是雨水洗过的佛手柑，中调落在雪松与苔藓上。三支 2ml 体验装本周开放，随信附上试香笔记与产地说明。</p>
+          <a class="edm-btn" href="/product/index.html">领取体验装 →</a>
+        </div>
+        <div class="edm-cols">
+          <div class="edm-col"><div class="k">试香笔记</div>三支对应三种场合：通勤、雨天、独处。每支标了留香时长与扩散范围。</div>
+          <div class="edm-col"><div class="k">产地说明</div>雪松来自云南香格里拉，苔藓调为合成香料，不涉及野生采集。</div>
+        </div>
+        <div class="edm-foot">
+          你收到这封邮件是因为曾在本站订阅香讯。<a href="#">退订</a> · <a href="#">更新偏好</a><br>
+          SCENT CHANT · 深圳市南山区 · 本邮件为品牌内容，非广告推销
+        </div>
+      </div>
+    </div>
+
+    <p class="spec" style="margin-top:20px">规格 <b>600 px 定宽</b> · 兼容 <b>Outlook 2016+ / Gmail / Apple Mail</b> · 图片关闭可读 · 含退订与地址</p>
+    <div class="note"><b>三个容易被忽略的细节：</b>① 顶部 preheader 预读文案（列表里显示的那行摘要）；② 主视觉配同义文字标题，图挂了也不丢信息；③ 底部退订链接与实体地址——这是合规要求，也是专业度的分水岭。</div>
+  </section>
+
+  <!-- 04 招聘海报 -->
+  <section>
+    <p class="kicker">04 · 雇主品牌海报</p>
+    <h2>招聘物料也是品牌物料</h2>
+    <p>雇主品牌物料常被当成 HR 的活，随手套个模板就发出去。但它面向的是最挑剔的一群读者——同行设计师。这版海报刻意不做「招人啦」的活泼语气，而是用一句话把团队的做事方式说清楚。</p>
+
+    <div class="stage" style="margin-top:26px">
+      <div class="material job">
+        <div class="top"><span>SCENT CHANT · DESIGN</span><span>2026</span></div>
+        <div class="mid">
+          <h3>找一个能读规范，<br>也能<em>写规范</em>的人</h3>
+          <p>我们不缺出图的手，缺把视觉决策变成可复用规则、再落地成代码的人。</p>
+          <div class="roles"><span>UI / 交互设计</span><span>设计系统</span><span>前端落地</span><span>视觉设计</span></div>
+        </div>
+        <div class="bot">
+          <div><b>简历 + 作品集</b>3132688433@qq.com</div>
+          <div>深圳 · 南山</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="spec" style="margin-top:20px">规格 <b>1080 × 1440 px（3:4）</b> · 朋友圈 <b>1:1 裁切版本另出</b> · 印刷 <b>300 dpi A3</b></p>
+  </section>
+
+  <!-- 05 套版规则 -->
+  <section>
+    <p class="kicker">05 · 套版规则</p>
+    <h2>让第二十张物料和第一个人做的一样</h2>
+    <p>社媒物料的高频特性决定了它不能靠「每次重新设计」来保证质量。下面这张表是这套物料的实际控制方式——把不可控的手工判断，换成可检查的规则。</p>
+
+    <table>
+      <thead><tr><th style="width:22%">控制项</th><th style="width:38%">规则</th><th>为什么</th></tr></thead>
+      <tbody>
+        <tr><td><b>色彩</b></td><td>底色只用令牌里的 5 个（米白／暖米／金／陶土／青），单张物料最多 2 个主色</td><td>信息流里并置不打架，账号主页九宫格能成组</td></tr>
+        <tr><td><b>字体</b></td><td>标题宋体、正文黑体；标题字号 ≥ 画面高度 10%，正文 ≥ 12 px</td><td>缩略后仍可读，避免「放大才看清」的物料</td></tr>
+        <tr><td><b>版式</b></td><td>顶部品牌条 + 中部主信息 + 底部签名区，三段固定；留白 ≥ 安全区 8%</td><td>四类媒介共用骨架，用户跨平台仍认得出同品牌</td></tr>
+        <tr><td><b>安全区</b></td><td>每类媒介标注裁切区与遮挡区（列表缩略、圆角、进度条）</td><td>避免主标题被平台裁掉——这是返工的第一大原因</td></tr>
+        <tr><td><b>导出</b></td><td>JPG q92–95、sRGB、长图分段 ≤ 2MB；文件命名「媒介_主题_日期_版本」</td><td>上传不被二次压缩、版本可追溯</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note"><b>一句话：</b>物料做得好看靠审美，做得稳靠规则。这套规则让非设计同事也能套出可用的第七张、第八张——设计师的价值不在于多画一张图，而在于让不需要设计师也能保持水准。</div>
+  </section>
+
+  <footer>SCENT CHANT · ZHENG RUOXI · 2026</footer>
+</div>
+
+</body>
+</html>

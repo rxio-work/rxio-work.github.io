@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郑若曦 · 数据驱动的界面迭代</title>
+<meta name="description" content="用可视区数据、对比度实测与同页同数据对照驱动界面迭代的方法与证据。">
+<style>
+:root{
+  --ink:#1A1A1A; --ink-soft:#5C574F; --ink-faint:#70695E;
+  --ivory:#FAF8F4; --line:rgba(26,26,26,.14);
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.8}
+.wrap{max-width:1080px;margin:0 auto;padding:0 6vw}
+section{padding:8vh 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,3vw,36px);line-height:1.35;margin-bottom:18px}
+h3{font-family:var(--serif);font-weight:400;font-size:18px;margin-bottom:8px}
+p{color:var(--ink-soft);max-width:800px}
+.hero{padding:13vh 0 9vh;border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.15;margin-bottom:16px}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ink-soft);margin-bottom:24px}
+.back{display:inline-block;font-size:11px;color:var(--ink-soft);text-decoration:none;letter-spacing:.1em;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:#fff;padding:20px}
+.card .num{font-family:var(--serif);font-size:32px;color:var(--ink);line-height:1.2;margin-bottom:6px}
+.card .num span{font-size:15px;color:var(--ink-faint)}
+.card .cap{font-size:11px;color:var(--ink-faint);letter-spacing:.08em;margin-bottom:10px}
+.card p{font-size:13px}
+.ba{display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:stretch;margin:18px 0}
+.ba .side{border:1px solid var(--line);background:#fff;padding:16px}
+.ba .side.bad{border-top:3px solid #B4784F}
+.ba .side.good{border-top:3px solid #4A6455}
+.ba .arrow{display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:20px}
+.ba .side .label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px}
+.ba .side p{font-size:12px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:10px;letter-spacing:.1em;color:var(--ink-soft);margin:0 6px 6px 0}
+.note{border-left:3px solid #B4784F;background:rgba(197,139,107,.08);padding:12px 16px;font-size:12px;color:var(--ink-soft);margin-top:16px}
+footer{padding:7vh 0;text-align:center;font-size:10px;letter-spacing:.2em;color:var(--ink-faint)}
+@media(max-width:768px){.grid2,.grid3{grid-template-columns:1fr}.ba{grid-template-columns:1fr;gap:10px}.ba .arrow{transform:rotate(90deg);height:30px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="/">← 返回作品集</a>
+  <header class="hero">
+    <p class="kicker">Data-driven Iteration · 数据驱动的界面迭代</p>
+    <h1>用可量化指标<br>驱动界面决策</h1>
+    <p class="sub">先定验收标准再动手，不靠「看起来对」。</p>
+    <div class="grid3" style="margin-top:24px">
+      <div class="card"><div class="cap">首屏空白占视口</div><div class="num">51% <span>→ 13%</span></div><p>工作台首屏 512→131px，用可视区数据定位问题。</p></div>
+      <div class="card"><div class="cap">审核台横向滚动</div><div class="num">1520 <span>→ 1286px</span></div><p>10→7 列、操作列 320→176px，横向滚动归零。</p></div>
+      <div class="card"><div class="cap">正文对比度</div><div class="num">4.6–16.4<span>:1</span></div><p>实测达 WCAG AA 小字 4.5:1 要求。</p></div>
+    </div>
+  </header>
+
+  <section>
+    <p class="kicker">01 · 问题定位</p>
+    <h2>把「感觉不对」翻译成可测量的指标</h2>
+    <p>后台系统改造没有从「好不好看」切入，而是先找到能用数字描述的问题：首屏有多少比例是空白、表格是否产生横向滚动、文字对比度是否达标。这些指标能被重复测量，因此改前改后可以放在同一把尺子上比较。</p>
+    <div class="grid3" style="margin-top:22px">
+      <div><h3>空白率</h3><p>首屏空白区高度 ÷ 可视区高度。改前 51%，说明用户第一眼看到的近一半是无内容区域。</p></div>
+      <div><h3>横向滚动</h3><p>审核台最小宽 1520px 超过可视区 1286px，操作必须横向拖动才能触达。</p></div>
+      <div><h3>对比度</h3><p>正文与底色实测比值，直接对照 WCAG AA 门槛，而非凭肉眼判断深浅。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">02 · 改前 / 改后</p>
+    <h2>同一页面、同一份数据的四组对照</h2>
+    <div class="ba">
+      <div class="side bad"><div class="label">改前</div><p>审核台按数据表平铺 10 列，最小宽 1520px；首屏空白 512px，占视口 51%；录入员进入工作台即触发 403。</p></div>
+      <div class="arrow">→</div>
+      <div class="side good"><div class="label">改后</div><p>密级/状态/能否审核合成一列，操作收为「通过/驳回/更多」，10→7 列、滚动归零；首屏空白 131px、占视口 13%；权限守卫不渲染不发请求。</p></div>
+    </div>
+    <div class="ba">
+      <div class="side bad"><div class="label">改前</div><p>30 多个组件散着 91 处硬编码色值，改主色需要全站搜索替换，协作时改一处漏三处。</p></div>
+      <div class="arrow">→</div>
+      <div class="side good"><div class="label">改后</div><p>抽出 107 个令牌，组件只引用令牌；ECharts 另写 8 行 chartTheme() 运行时取令牌；剩 3 处遮罩 alpha 因改则坏而保留并注释。</p></div>
+    </div>
+    <p style="font-size:12px;color:var(--ink-faint)">全部对照均为同一页面、同一份数据的改前 / 改后截图，非演示样例。</p>
+  </section>
+
+  <section>
+    <p class="kicker">03 · 验收方法</p>
+    <h2>先定标准，再动手</h2>
+    <div class="grid2">
+      <div><h3>对比度实测</h3><p>每个主题色与底色组合逐一计算比值，正文全部达 WCAG AA；四款主题色的明度控制在相近区间，保证并置时不抢色。</p></div>
+      <div><h3>状态穷举</h3><p>按钮/标签/输入框/卡片/香调行/Tab 栏 6 类组件，各标默认、悬停、选中、禁用四态，避免交付后状态缺失。</p></div>
+      <div><h3>断点回归</h3><p>交互页在多个断点复测，编号画廊经状态机同步编号/香调/色条/大图，900ms 锁定解决连滚误切。</p></div>
+      <div><h3>同页同数据对照</h3><p>每层改造保留同一页面、同一份数据的改前改后，让判断可复核，而非用挑选过的截图证明。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">04 · 数据能力边界</p>
+    <h2>我测过什么，没接过什么</h2>
+    <p>上面所有数字来自我在项目中实际测量与计算：视口占比、列宽、滚动、对比度、状态覆盖。热力图与访问数据属于线上运营阶段的分析工具，我目前的作品尚未接入真实埋点，因此没有把它写成既有成果。</p>
+    <div class="note">方法论准备：若接入热力图，我会用点击密度验证「待我审核」置顶与操作列收拢是否真的减少点击路径；用访问数据判断哪些状态需要优先补全。这是迭代方法，不是已完成的案例——我更愿意说清楚边界，而不是放一张无法解释来源的图。</div>
+    <div class="tags" style="margin-top:18px"><span class="tag">可视区数据</span><span class="tag">WCAG 对比度</span><span class="tag">状态覆盖</span><span class="tag">可用性评估</span><span class="tag">数据驱动迭代</span></div>
+  </section>
+
+  <footer>DATA-DRIVEN ITERATION · ZHENG RUOXI · 2026</footer>
+</div>
+
+</body>
+</html>

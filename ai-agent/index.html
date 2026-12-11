@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郑若曦 · AI 智能体体验框架 Agent Experience</title>
+<meta name="description" content="把 AI 能力转化为可感知、可管控、高可用体验的交互框架：思考中、生成中、结果呈现、失败态、历史回溯五态设计。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#1A1A1A; --soft:#5C574F; --faint:#70695E;
+  --ivory:#FAF8F4; --line:rgba(26,26,26,.14);
+  --gold:#D9A441; --clay:#B4553F; --teal:#4E8C96; --moss:#4A6455;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.8}
+.wrap{max-width:1080px;margin:0 auto;padding:0 5vw}
+section{padding:7vh 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,3vw,36px);line-height:1.35;margin-bottom:18px}
+h3{font-family:var(--serif);font-weight:400;font-size:18px;margin-bottom:8px}
+p{color:var(--soft);max-width:820px}
+.hero{padding:12vh 0 8vh;border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,56px);line-height:1.16;margin-bottom:16px}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--soft);margin-bottom:22px}
+.back{display:inline-block;font-size:11px;color:var(--soft);text-decoration:none;letter-spacing:.1em;margin-bottom:20px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:10px;letter-spacing:.1em;color:var(--soft);margin:0 6px 6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:#fff;padding:20px}
+.card p{font-size:13px}
+.card .cap{font-size:10px;letter-spacing:.18em;color:var(--faint);margin-bottom:10px}
+.note{border-left:3px solid var(--clay);background:rgba(180,85,63,.07);padding:12px 16px;font-size:12px;color:var(--soft);margin-top:18px}
+.note b{font-weight:600;color:var(--ink)}
+.spec{font-size:10px;letter-spacing:.14em;color:var(--faint);margin:14px 0 0}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:18px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:400;font-size:10px;letter-spacing:.16em;color:var(--faint);border-bottom:1px solid rgba(26,26,26,.28)}
+td b{font-weight:600}
+td .bad{color:var(--clay)}
+td .good{color:var(--moss)}
+
+/* ===== 界面 mockup ===== */
+.panel{background:#FFFFFF;border:1px solid var(--line);box-shadow:0 16px 34px -22px rgba(26,26,26,.3);overflow:hidden;font-size:12px}
+.p-hd{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FCFBF8}
+.p-hd .t{font-size:12px;color:var(--ink);letter-spacing:.02em}
+.p-hd .t span{display:block;font-size:9px;letter-spacing:.16em;color:var(--faint);margin-top:3px}
+.st{font-size:9px;letter-spacing:.12em;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.st.think{background:rgba(217,164,65,.16);color:#8A6413}
+.st.run{background:rgba(78,140,150,.15);color:#2F6069}
+.st.done{background:rgba(74,100,85,.14);color:#33513F}
+.st.err{background:rgba(180,85,63,.13);color:#8E3A28}
+.p-bd{padding:16px}
+.q{border-left:2px solid rgba(26,26,26,.2);padding-left:11px;font-size:12px;color:var(--soft);line-height:1.75;margin-bottom:14px}
+.q b{display:block;font-size:9px;letter-spacing:.16em;color:var(--faint);font-weight:400;margin-bottom:3px}
+
+.steps{margin:2px 0 14px}
+.step{display:grid;grid-template-columns:15px 1fr auto;gap:9px;align-items:baseline;padding:7px 0;border-bottom:1px dashed rgba(26,26,26,.09)}
+.step:last-child{border-bottom:0}
+.step .i{font-size:10px;line-height:1}
+.step .i.ok{color:var(--moss)}
+.step .i.now{color:var(--gold)}
+.step .i.wait{color:rgba(26,26,26,.26)}
+.step .n{font-size:12px;color:var(--ink)}
+.step.wait .n{color:rgba(26,26,26,.4)}
+.step .m{font-size:9px;letter-spacing:.1em;color:var(--faint);white-space:nowrap}
+.dots{display:inline-flex;gap:3px;margin-left:5px}
+.dots i{width:3px;height:3px;border-radius:50%;background:var(--gold);display:inline-block}
+.dots i:nth-child(2){opacity:.65}
+.dots i:nth-child(3){opacity:.35}
+
+.p-ft{padding:11px 16px;border-top:1px solid var(--line);background:#FCFBF8;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{font-size:10px;letter-spacing:.1em;border:1px solid rgba(26,26,26,.24);background:#fff;padding:6px 13px;color:var(--ink);cursor:default;border-radius:2px}
+.btn.pri{background:#22201E;border-color:#22201E;color:#F5F1E9}
+.btn.ghost{border-color:transparent;color:var(--soft)}
+.p-ft .txt{font-size:9px;color:var(--faint);letter-spacing:.04em}
+
+.stream{font-size:12px;line-height:1.95;color:var(--ink);margin-bottom:12px}
+.stream p{max-width:none;margin-bottom:8px}
+.caret{display:inline-block;width:5px;height:12px;background:var(--teal);vertical-align:-1px;margin-left:2px;animation:bl 1.1s steps(1) infinite}
+@keyframes bl{0%,50%{opacity:1}51%,100%{opacity:0}}
+.keep{font-size:10px;color:var(--faint);background:rgba(78,140,150,.07);border-left:2px solid var(--teal);padding:8px 10px;margin-top:4px}
+.keep b{font-weight:600;color:var(--ink)}
+
+.ans{font-size:13px;line-height:1.9;color:var(--ink);margin-bottom:12px}
+.ans b{font-weight:600}
+.conf{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.06em;color:var(--faint);margin-bottom:12px}
+.conf .bar{display:inline-flex;gap:2px}
+.conf .bar i{width:12px;height:4px;background:rgba(26,26,26,.12);display:inline-block}
+.conf .bar i.on{background:var(--moss)}
+.src{border:1px solid var(--line);border-radius:2px;padding:10px 11px;font-size:11px;line-height:1.7;color:var(--soft);margin-bottom:12px}
+.src .sh{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.12em;color:var(--faint);margin-bottom:6px}
+.src ol{margin:0;padding-left:16px}
+.limit{font-size:10px;line-height:1.75;color:#8E3A28;background:rgba(180,85,63,.07);border-left:2px solid var(--clay);padding:8px 10px}
+.limit b{font-weight:600}
+
+.err-box{border:1px solid rgba(180,85,63,.3);background:rgba(180,85,63,.05);padding:12px;margin-bottom:12px}
+.err-box .r{font-size:11px;color:var(--ink);margin-bottom:4px}
+.err-box .r b{color:#8E3A28;font-weight:600}
+.err-box .d{font-size:10px;line-height:1.7;color:var(--soft)}
+
+.tl{padding-left:2px}
+.tl .it{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:8px 0;position:relative}
+.tl .it::before{content:"";position:absolute;left:49px;top:22px;bottom:-6px;width:1px;background:rgba(26,26,26,.12)}
+.tl .it:last-child::before{display:none}
+.tl .tm{font-size:10px;color:var(--faint);letter-spacing:.04em}
+.tl .ev{font-size:11px;color:var(--ink);position:relative;padding-left:12px}
+.tl .ev::before{content:"";position:absolute;left:-1px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--moss)}
+.tl .ev.alt::before{background:var(--gold)}
+.tl .ev span{display:block;font-size:9px;color:var(--faint);margin-top:2px}
+.roll{font-size:10px;color:var(--soft);border-top:1px dashed rgba(26,26,26,.14);padding-top:10px;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+
+footer{padding:7vh 0;text-align:center;font-size:10px;letter-spacing:.2em;color:var(--faint)}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.p-hd,.p-bd,.p-ft{padding-left:13px;padding-right:13px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="/">← 返回作品集</a>
+
+  <header class="hero">
+    <p class="kicker">Agent Experience · AI 智能体体验框架</p>
+    <h1>AI 不透明的地方，<br>就是设计要出现的地方</h1>
+    <p class="sub">概念设计——把「它在干什么、能不能停、可不可信、错了怎么办」变成看得见的界面。</p>
+    <p>生成式能力进入产品后，交互设计的难点从「怎么让人点得动」变成「怎么让人敢用」。用户在等结果时最焦虑的不是慢，而是不知道还要等多久；最怕的不是出错，而是出错了没人告诉他。这个框架把一次 AI 任务拆成五个可见的状态，每个状态都给出明确的机制：进度可读、过程可中断、结果标可信度、失败讲原因、历史可回滚。</p>
+    <div style="margin-top:22px"><span class="tag">可感知</span><span class="tag">可管控</span><span class="tag">高可用</span><span class="tag">状态穷举</span><span class="tag">信任校准</span></div>
+    <p class="spec">说明：本页为概念设计，界面内容与数据均为示意，非线上产品；设计依据来自对现有 AI 产品交互的观察与后台系统改造中的状态穷举经验。</p>
+  </header>
+
+  <!-- 01 问题 -->
+  <section>
+    <p class="kicker">01 · 问题拆解</p>
+    <h2>AI 交互的四个不确定性</h2>
+    <p>传统界面里，用户点击后系统要么给结果、要么给报错，路径是确定的。AI 介入后多出一层「过程黑箱」：它可能在思考、可能在编、可能跑偏、也可能只是慢。设计要做的不是让 AI 更聪明，而是把这四件事变得可判断。</p>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card"><div class="cap">UNCERTAINTY 01</div><h3>不知道在不在动</h3><p>点击后界面只有转圈，用户无法判断是「正在处理」还是「已经卡死」，往往在 8 秒内重复点击或直接离开。</p></div>
+      <div class="card"><div class="cap">UNCERTAINTY 02</div><h3>不知道能不能停</h3><p>生成到一半发现方向不对，没有中止入口，只能等它把整段错误内容输出完，再从头来过。</p></div>
+      <div class="card"><div class="cap">UNCERTAINTY 03</div><h3>不知道可不可信</h3><p>结果语气笃定、格式漂亮，但依据不透明。用户要么全信，要么全不信——两种都是失败。</p></div>
+      <div class="card"><div class="cap">UNCERTAINTY 04</div><h3>不知道错了怎么办</h3><p>失败时只给「服务异常」，不说是输入问题还是系统问题，用户唯一能做的就是重试同一个错误。</p></div>
+    </div>
+  </section>
+
+  <!-- 02 五态 -->
+  <section>
+    <p class="kicker">02 · 五个状态</p>
+    <h2>把黑箱拆成可读的五态</h2>
+    <p>下面五张是同一任务（续期建议）在不同阶段的界面状态。每个状态只解决一件事，并且都留了下一步的出口——没有死路。</p>
+
+    <div class="grid2" style="margin-top:26px">
+
+      <!-- 状态1 思考中 -->
+      <div>
+        <div class="panel">
+          <div class="p-hd">
+            <div class="t">保单助手<span>续期前风险核对</span></div>
+            <span class="st think">处理中 · 3.2s</span>
+          </div>
+          <div class="p-bd">
+            <div class="q"><b>你的问题</b>这份保单续期前，我该注意什么？</div>
+            <div class="steps">
+              <div class="step"><span class="i ok">✓</span><span class="n">解析问题意图</span><span class="m">0.3s</span></div>
+              <div class="step"><span class="i ok">✓</span><span class="n">检索保单条款 · 3 份</span><span class="m">1.1s</span></div>
+              <div class="step"><span class="i now">●</span><span class="n">核对保障缺口与既往理赔<span class="dots"><i></i><i></i><i></i></span></span><span class="m">进行中</span></div>
+              <div class="step wait"><span class="i wait">○</span><span class="n">生成建议</span><span class="m">待开始</span></div>
+            </div>
+          </div>
+          <div class="p-ft"><span class="btn ghost">中止</span><span class="txt">预计还需 4s · 已检索 3 份文件</span></div>
+        </div>
+        <p class="spec">STATE 01 · 思考中：步骤链 + 单项耗时 + 剩余预估</p>
+      </div>
+
+      <!-- 状态2 生成中 -->
+      <div>
+        <div class="panel">
+          <div class="p-hd">
+            <div class="t">保单助手<span>续期前风险核对</span></div>
+            <span class="st run">生成中 · 第 2 段 / 约 4 段</span>
+          </div>
+          <div class="p-bd">
+            <div class="stream">
+              <p>你的住院医疗保额为 20 万，与近三年同类产品的市场中位数（约 45 万）存在明显差距。</p>
+              <p>另外注意到你的保单未附加门诊责任，而既往理赔记录中门诊占比 62%——这部分目前不在保障范围内<span class="caret"></span></p>
+            </div>
+            <div class="keep"><b>已生成内容会保留。</b>中止后可以基于这 2 段继续修改，不必从头重跑。</div>
+          </div>
+          <div class="p-ft"><span class="btn pri">停止生成</span><span class="txt">Esc 也可停止 · 已用 6.4s</span></div>
+        </div>
+        <p class="spec">STATE 02 · 生成中：流式输出 + 中止 + 保留已生成</p>
+      </div>
+
+      <!-- 状态3 结果 -->
+      <div>
+        <div class="panel">
+          <div class="p-hd">
+            <div class="t">保单助手<span>续期前风险核对</span></div>
+            <span class="st done">已完成 · 8.9s</span>
+          </div>
+          <div class="p-bd">
+            <div class="ans">建议续期时<b>优先补足住院医疗保额</b>，门诊责任可作为次优先项。</div>
+            <div class="conf"><span>可信度</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>高 · 依据 3 条</span></div>
+            <div class="src">
+              <div class="sh"><span>依据来源</span><span>可展开原文</span></div>
+              <ol>
+                <li>保单条款 4.2「住院医疗责任」</li>
+                <li>近三年理赔记录（门诊 62% / 住院 38%）</li>
+                <li>同类产品保额区间对比</li>
+              </ol>
+            </div>
+            <div class="limit"><b>能力边界：</b>本次判断基于你上传的 3 份材料，未包含体检报告；若存在既往症，结论可能不适用。</div>
+          </div>
+          <div class="p-ft"><span class="btn pri">采纳建议</span><span class="btn">调整条件重跑</span><span class="txt">可追溯</span></div>
+        </div>
+        <p class="spec">STATE 03 · 结果：结论 + 可信度分级 + 依据 + 边界声明</p>
+      </div>
+
+      <!-- 状态4 失败 -->
+      <div>
+        <div class="panel">
+          <div class="p-hd">
+            <div class="t">保单助手<span>续期前风险核对</span></div>
+            <span class="st err">未完成</span>
+          </div>
+          <div class="p-bd">
+            <div class="err-box">
+              <div class="r"><b>这份文件没能读出来。</b></div>
+              <div class="d">你上传的「2024 保单.pdf」是加密文档，需要密码才能解析，本次 0 页可读。这不是网络问题，重试同一份文件不会有不同结果。</div>
+            </div>
+            <div class="q"><b>换个方式</b>你可以去掉密码后重新上传，或直接手动填写保额、责任、既往理赔三项——手动输入的结论同样会标注依据来源。</div>
+          </div>
+          <div class="p-ft"><span class="btn pri">重新上传</span><span class="btn">手动填写</span><span class="btn ghost">转人工客服</span></div>
+        </div>
+        <p class="spec">STATE 04 · 失败：讲原因 + 说清重试无用 + 给三条替代路径</p>
+      </div>
+
+    </div>
+
+    <!-- 状态5 历史 单独一行 -->
+    <div class="grid2" style="margin-top:22px">
+      <div>
+        <div class="panel">
+          <div class="p-hd">
+            <div class="t">保单助手<span>任务历史 · 本次会话</span></div>
+            <span class="st done">可回滚</span>
+          </div>
+          <div class="p-bd">
+            <div class="tl">
+              <div class="it"><span class="tm">10:24</span><span class="ev">初次生成建议<span>基于 3 份材料 · 8.9s</span></span></div>
+              <div class="it"><span class="tm">10:31</span><span class="ev">采纳建议<span>已记录为决策依据</span></span></div>
+              <div class="it"><span class="tm">10:38</span><span class="ev alt">手动修改第 2 段<span>补充「不加门诊」的原因</span></span></div>
+            </div>
+            <div class="roll"><span>任一版本可查看原文与当时的依据</span><span class="btn">回滚至 10:24</span></div>
+          </div>
+        </div>
+        <p class="spec">STATE 05 · 历史：时间线 + 每次生成留档 + 可回滚</p>
+      </div>
+      <div style="align-self:center">
+        <h3>为什么第五态必须有</h3>
+        <p style="font-size:13px">AI 输出不是一次性消费品。当用户采纳了一条建议，几个月后回头追问「当时为什么这么判」，系统必须能还原那一次的输入、依据和版本。没有留档的 AI 产品，等于把决策变成了不可审计的口头承诺。</p>
+        <p style="font-size:13px;margin-top:12px">所以历史不只是聊天记录，而是<b>带依据的快照</b>：每条记录都存下当时的材料、模型版本与引用条款，才谈得上「可追溯」。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 原则映射 -->
+  <section>
+    <p class="kicker">03 · 原则映射</p>
+    <h2>三条要求，落到具体机制</h2>
+    <p>「可感知、可管控、高可用」是抽象口号，落到界面上必须能对应到某个控件或某条规则，否则就是自我感动。下面把每条要求拆成可检查的机制，并列出没做到时的典型失败。</p>
+
+    <table>
+      <thead><tr><th style="width:14%">要求</th><th style="width:30%">对应机制</th><th style="width:26%">判断标准</th><th>没做到的样子</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>可感知</b></td>
+          <td>步骤链而非转圈；显示当前步骤与已耗时；给出剩余预估</td>
+          <td>用户在任意时刻能说出「它正在做什么」</td>
+          <td class="bad">只有 loading 动画，超过 5 秒用户开始重复点击</td>
+        </tr>
+        <tr>
+          <td><b>可管控</b></td>
+          <td>随时中止且保留已生成；可调整条件重跑；参数改动可见</td>
+          <td>用户能在结果跑偏的第 2 秒就刹车，成本不超过一次点击</td>
+          <td class="bad">只能等整段输出完；中止即清空，等于惩罚用户</td>
+        </tr>
+        <tr>
+          <td><b>可管控</b></td>
+          <td>可信度分级 + 依据可展开 + 边界声明常驻</td>
+          <td>用户能区分「有依据的结论」与「模型推测」</td>
+          <td class="bad">统一笃定语气、无来源，用户要么全信要么全弃</td>
+        </tr>
+        <tr>
+          <td><b>高可用</b></td>
+          <td>失败讲原因、明确重试是否有效、提供降级路径</td>
+          <td>失败后用户知道下一步做什么，而不是重复同一操作</td>
+          <td class="bad">「服务异常，请稍后再试」——把系统问题转嫁给用户</td>
+        </tr>
+        <tr>
+          <td><b>高可用</b></td>
+          <td>每次生成留档、可按版本回滚、依据随记录保存</td>
+          <td>三个月后仍能还原某条建议的原始依据</td>
+          <td class="bad">只存对话文本，依据与版本丢失，无法审计</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 04 边界 -->
+  <section>
+    <p class="kicker">04 · 边界声明</p>
+    <h2>这份设计做了什么、没做什么</h2>
+    <div class="grid3">
+      <div><h3>做了</h3><p style="font-size:12px">五态穷举与状态间转移逻辑、界面层级与信息优先级、失败与降级的文案结构、可信度与依据的呈现方式。</p></div>
+      <div><h3>没做</h3><p style="font-size:12px">模型能力本身（不涉及训练与调优）、真实埋点与可用性测试数据、视觉稿的全量交付（仅关键状态）。</p></div>
+      <div><h3>下一步</h3><p style="font-size:12px">用 5 人可用性测试验证「用户能否在 3 秒内判断当前状态」，重点测失败态的替代路径发现率。</p></div>
+    </div>
+    <div class="note"><b>一句实话：</b>这是概念稿，没有真实用户测试数据。如果面试被问到「你怎么知道这样更好」，我会答：不知道，所以下一步是测——但这五态不是拍脑袋，是从「用户在等 AI 时到底在焦虑什么」倒推出来的。</div>
+  </section>
+
+  <footer>SCENT CHANT STUDIO · ZHENG RUOXI · 2026</footer>
+</div>
+
+</body>
+</html>
