@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>列表页与状态 · 界面细节 | 郑若曦</title>
+<meta name="description" content="红色档案数字化系统的列表页细节：筛选、批量、分页的真实运行截图，以及排序、列配置、六类界面状态的设计规格。">
+<style>
+:root{--ink:#1A1A1A;--soft:#5C574F;--faint:#70695E;--ivory:#FAF8F4;--line:rgba(26,26,26,.14);--wine:#8C2828;
+--serif:Georgia,"Songti SC","STSong",serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+--mono:"SF Mono",Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 100px}
+a.backlink{display:inline-block;margin:28px 0 0;font-size:13px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+a.backlink:hover{color:var(--ink);border-color:var(--ink)}
+.hd{padding:60px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:20px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,52px);line-height:1.18;margin:0 0 16px;letter-spacing:-.01em}
+.sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--soft);margin:0;max-width:46em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);margin-bottom:52px}
+.stat{padding:22px 18px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--serif);font-size:32px;font-weight:400;line-height:1;letter-spacing:-.02em}
+.stat span{display:block;font-size:11.5px;color:var(--faint);margin-top:7px;letter-spacing:.03em}
+section{margin-bottom:62px}
+h2{font-family:var(--serif);font-weight:400;font-size:27px;margin:0 0 6px;letter-spacing:-.01em}
+h2 .num{color:var(--faint);font-size:16px;margin-right:12px;font-family:var(--mono)}
+.lede{color:var(--soft);max-width:46em;margin:0 0 28px;font-size:14.5px}
+.block{margin-bottom:34px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.block:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.block h3{font-size:16px;font-weight:600;margin:0 0 4px;letter-spacing:.01em}
+.block h3 .tag-real,.block h3 .tag-spec{font-size:10px;font-weight:400;letter-spacing:.08em;border-radius:2px;padding:2px 7px;margin-left:10px;vertical-align:2px}
+.tag-real{color:#fff;background:var(--wine)}
+.tag-spec{color:var(--soft);border:1px solid var(--line)}
+.desc{font-size:14px;color:var(--soft);max-width:48em;margin:0 0 16px}
+figure{margin:0 0 14px}
+figure img{display:block;width:100%;border:1px solid var(--line);background:#fff}
+figcaption{font-size:11.5px;color:var(--faint);margin-top:7px;line-height:1.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.spec{border:1px solid var(--line);background:#fff;padding:18px 20px;font-size:13.5px;color:var(--soft)}
+.spec h4{font-size:12px;color:var(--ink);margin:0 0 10px;letter-spacing:.06em;text-transform:uppercase}
+.spec dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:7px 12px;line-height:1.6}
+.spec dt{color:var(--faint)}
+.spec dd{margin:0}
+.mono{font-family:var(--mono);font-size:12px;color:var(--wine)}
+.note{font-size:12px;color:var(--faint);border-left:2px solid var(--wine);padding-left:12px;margin:14px 0 0}
+.states{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 18px}
+.state h4{font-size:14px;margin:0 0 8px}
+.state img{display:block;width:100%;border:1px solid var(--line);background:#fff}
+.state figcaption{font-size:11px;color:var(--faint);margin-top:6px}
+.state--spec .missing{border:1px dashed var(--line);background:rgba(255,255,255,.6);padding:22px 20px;min-height:120px}
+.state--spec .missing b{font-size:14px;color:var(--ink);display:block;margin-bottom:8px}
+.state--spec .missing span{font-size:12.5px;color:var(--soft)}
+table.rules{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.rules th,table.rules td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+table.rules th{color:var(--faint);font-weight:400;width:150px;background:rgba(140,40,40,.03)}
+table.rules td{color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;font-size:11.5px;color:var(--faint);line-height:1.8}
+@media(max-width:760px){
+ .wrap{padding:0 18px 70px}
+ .hd{padding:44px 0 30px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat{border-bottom:1px solid var(--line)}
+ .stat:nth-child(2){border-right:0}
+ .stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
+ .grid2,.states{grid-template-columns:1fr}
+ table.rules th{width:auto;display:block;border-bottom:0}
+ table.rules td{display:block;border-top:0}
+ .spec dl{grid-template-columns:1fr;gap:3px}
+ .spec dt{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="/">← 返回作品集</a>
+<header class="hd">
+  <p class="eyebrow">红色档案数字化系统 · 界面细节</p>
+  <h1>列表页与状态：<br>把细节做成规则</h1>
+  <p class="sub">筛选、批量、分页不是功能清单，而是一组可以复用的约束。下面每一张图，都是运行中的系统截下来的。</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>6</b><span>一行内的查询条件</span></div>
+  <div class="stat"><b>3</b><span>批量操作（通过 / 驳回 / 删除）</span></div>
+  <div class="stat"><b>6</b><span>界面状态，共用 3 个组件</span></div>
+  <div class="stat"><b>2px</b><span>全站唯一的圆角值</span></div>
+</div>
+
+<section>
+  <h2><span class="num">A</span>列表页三件套</h2>
+  <p class="lede">列表页是这套系统里使用频率最高的一屏。我把它的筛选、批量、分页拆开讲，并明确区分「系统里真实存在的实现」和「我归纳出的设计约定」——后者没有配示意图，因为它还没做出来。</p>
+
+  <div class="block">
+    <h3>筛选<span class="tag-real">系统实拍</span></h3>
+    <p class="desc">关键词、门类、全宗、载体、状态、年代六个条件排在同一行。宽度按语义分级：关键词给到 220px 承载长文本输入，年代选择器 240px 容纳起止两日期，其余下拉各按内容长度分配。查询与重置成对出现，操作后保留条件，便于反复收窄结果。</p>
+    <figure><img src="10-filterzoom.jpg" alt="档案列表页筛选区，六个查询条件一行排布" loading="lazy"><figcaption>档案著录页筛选区。控件高度统一 32px，输入框圆角 2px，下拉选项可检索。</figcaption></figure>
+  </div>
+
+  <div class="block">
+    <h3>排序<span class="tag-spec">设计约定 · 系统未实现</span></h3>
+    <p class="desc">系统当前没有列排序。按 5/6 份 JD 对列表页的要求，我把规则定下来，但没有画一张假界面来冒充已有功能。</p>
+    <div class="spec">
+      <h4>排序规则</h4>
+      <dl>
+        <dt>触发</dt><dd>点击表头，升 / 降序三态循环（升 → 降 → 取消）</dd>
+        <dt>实现</dt><dd>服务端排序，参数随 pageNum / pageSize 一起提交</dd>
+        <dt>状态</dt><dd>排序字段与方向与筛选条件一起持久化，返回列表时不丢失</dd>
+        <dt>理由</dt><dd>分页场景下前端本地排序只作用于当前页，会造成跨页错序</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>批量操作<span class="tag-real">系统实拍</span></h3>
+    <p class="desc">利用申请页提供批量通过、批量驳回、批量删除三个操作。选中行之前按钮禁用，选中之后立即启用，并保留当前选择数量。风险申请在表格内用红色标签直接标出，避免批量通过时误放。</p>
+    <div class="grid2">
+      <figure><img src="05-batch-off.jpg" alt="批量按钮未选中时禁用" loading="lazy"><figcaption>未选中任何行：三个批量按钮均为禁用态。</figcaption></figure>
+      <figure><img src="06-batch-on.jpg" alt="勾选三行后批量按钮启用" loading="lazy"><figcaption>勾选 3 行后：按钮启用，操作对象即时可见。</figcaption></figure>
+    </div>
+    <p class="note">批量删除与批量驳回都需要二次确认并填写理由；理由会写回申请记录，申请人可见。</p>
+  </div>
+
+  <div class="block">
+    <h3>列配置<span class="tag-spec">设计约定 · 系统未实现</span></h3>
+    <p class="desc">系统当前没有列显隐配置，但操作列已经固定右侧——这是列策略的一半。剩下的一半同样只写规格，不配图。</p>
+    <div class="spec">
+      <h4>列策略</h4>
+      <dl>
+        <dt>固定列</dt><dd>操作列 <span class="mono">fixed="right"</span>，宽 176px，滚动时始终可见</dd>
+        <dt>可配置</dt><dd>业务列可勾选显隐、拖动调整顺序，配置写入本地存储</dd>
+        <dt>约束</dt><dd>至少保留一个业务列；恢复默认提供一键入口</dd>
+        <dt>依据</dt><dd>审核台原来 10 列时出现横向滚动，收敛到 7 列后最小宽度从 1520px 降到 1286px</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>分页<span class="tag-real">系统实拍</span></h3>
+    <p class="desc">分页条放在表格右下，包含总条数、每页条数切换、页码按钮与跳页输入。当前页用酒红实心标记，是整页唯一的强色块——它承担「我在第几页」的快速定位。</p>
+    <figure><img src="09-pager.jpg" alt="分页器，显示共331条、每页10条、页码与跳页输入" loading="lazy"><figcaption>共 331 条档案，每页 10 条，34 页；页码与第一页的酒红实心块。</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">B</span>六类状态</h2>
+  <p class="lede">列表页最容易漏掉的是「没有数据的时候长什么样」。这六种状态里，五种来自真实运行画面，一种如实说明未实现。空、错、加载三种共用同一套组件，因此视觉语言完全一致。</p>
+  <div class="states">
+    <div class="state">
+      <h4>01 · 默认</h4>
+      <figure><img src="01-filter.jpg" alt="有数据时的默认列表状态" loading="lazy"><figcaption>有数据：表格、标签、分页齐备。</figcaption></figure>
+    </div>
+    <div class="state">
+      <h4>02 · 空态</h4>
+      <figure><img src="02-empty.jpg" alt="搜索无结果时的空状态" loading="lazy"><figcaption>搜索无结果：图标 + 标题 + 下一步引导。</figcaption></figure>
+    </div>
+    <div class="state">
+      <h4>03 · 加载</h4>
+      <figure><img src="03-loading.jpg" alt="列表数据加载中的转圈状态" loading="lazy"><figcaption>接口挂起时居中 spinner 与「加载中…」。</figcaption></figure>
+    </div>
+    <div class="state">
+      <h4>04 · 错误</h4>
+      <figure><img src="04-error.jpg" alt="列表接口返回500时的错误状态" loading="lazy"><figcaption>故障注入：接口返回 500，组件显示重试入口。</figcaption></figure>
+    </div>
+    <div class="state state--spec">
+      <h4>05 · 无权限</h4>
+      <div class="missing">
+        <b>按功能点授权，不按页面授权</b>
+        <span>按钮由 <span class="mono">v-permission</span> 指令控制，例如 <span class="mono">archive:item:add</span>、<span class="mono">archive:useApply:audit</span>。无权限时按钮不渲染，而不是进页面后弹 403。当前未取得低权限账号的真实画面，故不配图。</span>
+      </div>
+    </div>
+    <div class="state">
+      <h4>06 · 超长内容</h4>
+      <figure><img src="07-tooltip.jpg" alt="长题名省略并在悬停时显示完整内容" loading="lazy"><figcaption>21 字题名在 200px 列宽内省略，悬停显示全文。</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">C</span>背后的一组约束</h2>
+  <p class="lede">这些画面之所以看起来一致，不是因为逐个调过，而是因为它们都读同一份令牌。下表是从生产代码里核出来的实际值。</p>
+  <table class="rules">
+    <tr><th>控件高度</th><td>默认 32px；表格行内小按钮 26px，两种尺寸，没有中间值</td></tr>
+    <tr><th>间距</th><td>8 / 16 / 24 / 40 四档，来自 <span class="mono">--gap-*</span> 令牌</td></tr>
+    <tr><th>圆角</th><td>全站唯一值 2px，标签、按钮、卡片、输入框共用</td></tr>
+    <tr><th>字号</th><td>后台主力 13px，表头 12px；正文段落 14px，标题按 16 / 20px 两级</td></tr>
+    <tr><th>状态组件</th><td><span class="mono">LoadingState</span> / <span class="mono">ErrorState</span> / <span class="mono">EmptyState</span> 三个通用组件，所有列表页复用</td></tr>
+  </table>
+</section>
+
+<footer>
+  本页所有界面截图均来自本机运行的红档系统实时截取，未使用示意图或生成图像。标注为「设计约定 · 系统未实现」的条目是归纳出的规范建议，当前系统不具备该功能，因此只给文字规则，不配图。<br>
+  <a class="backlink" href="/" style="margin:14px 0 0">← 返回作品集</a>
+</footer>
+</div>
+</body>
+</html>
