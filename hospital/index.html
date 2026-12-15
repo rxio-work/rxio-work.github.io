@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>医院数据动态监测看板</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#F2F5F7;
+    --card:#FFFFFF;
+    --line:#E4E9ED;
+    --line-soft:#EEF2F5;
+    --ink:#131C26;
+    --ink-2:#5A6875;
+    --ink-3:#93A1AE;
+    --brand:#0B6E63;
+    --accent:#D9663A;
+    --blue:#2F5D8C;
+  }
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-feature-settings:"tnum" 1;
+    overflow:hidden;
+  }
+  .board{
+    width:100%;max-width:1680px;margin:0 auto;height:100vh;
+    display:flex;flex-direction:column;
+    padding:22px 30px 16px;gap:13px;overflow:hidden;
+  }
+
+  /* ---------- header ---------- */
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex:0 0 auto}
+  .top h1{font-size:20px;font-weight:650;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  .top h1 .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px #E3F1EE;flex:0 0 auto}
+  .sub{margin-top:5px;font-size:12px;color:var(--ink-2);line-height:1.5}
+  .sub b{color:var(--ink);font-weight:600}
+  .meta{display:flex;gap:8px;align-items:center;flex:0 0 auto;padding-top:2px}
+  .pill{
+    font-size:11.5px;color:var(--ink-2);background:var(--card);
+    border:1px solid var(--line);border-radius:7px;padding:6px 11px;
+    display:flex;align-items:center;gap:6px;white-space:nowrap;
+  }
+  .pill.live{color:var(--brand);border-color:#CFE5E0;background:#F4FAF8;font-weight:600}
+  .pulse{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:p 2.4s ease-in-out infinite}
+  @keyframes p{0%,100%{opacity:1}50%{opacity:.28}}
+
+  /* ---------- KPI ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;flex:0 0 auto}
+  .kpi{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:11px 14px 12px;position:relative;overflow:hidden;
+  }
+  .kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+  .kpi.hi::after{background:var(--brand)}
+  .kpi .lb{font-size:11px;color:var(--ink-2)}
+  .kpi .vl{font-size:clamp(23px,1.75vw,31px);font-weight:660;letter-spacing:-.02em;margin-top:2px;line-height:1.12}
+  .kpi .vl small{font-size:12px;font-weight:500;color:var(--ink-3);margin-left:2px}
+  .kpi .ft{font-size:10.5px;color:var(--ink-3);margin-top:4px;display:flex;align-items:center;gap:4px}
+  .up{color:var(--brand);font-weight:600}
+  .down{color:var(--accent);font-weight:600}
+
+  /* ---------- grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(12,1fr);
+    grid-template-rows:minmax(0,0.93fr) minmax(0,1.07fr);
+    gap:11px;flex:1 1 auto;min-height:0;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:13px 16px 11px;display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  }
+  .c8{grid-column:span 8}
+  .c4{grid-column:span 4}
+  .ch{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;flex:0 0 auto}
+  .ct{font-size:12.5px;font-weight:620;letter-spacing:-.005em}
+  .ct em{font-style:normal;font-size:10.5px;color:var(--ink-3);font-weight:400;margin-left:6px}
+  .legend{display:flex;gap:11px;font-size:10.5px;color:var(--ink-2);flex-wrap:wrap;white-space:nowrap}
+  .legend i{width:7px;height:7px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:1px}
+  .body{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
+  svg{display:block;overflow:visible}
+
+  .rows{display:flex;flex-direction:column}
+
+  .foot{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;flex:0 0 auto;
+    font-size:10.5px;color:var(--ink-3);line-height:1.55;
+  }
+  .foot b{color:var(--ink-2);font-weight:600}
+  .foot .tags{display:flex;gap:5px;flex-wrap:wrap}
+  .tag{background:#E9EEF2;color:#5A6875;border-radius:4px;padding:2px 7px;font-size:10px}
+  .backlink{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted #B9C4CD;white-space:nowrap;font-size:10.5px}
+  .backlink:hover{color:var(--brand);border-color:var(--brand)}
+
+  /* ---------- 洞察条 ---------- */
+  .insight{
+    flex:0 0 auto;display:flex;align-items:center;gap:0;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:9px 4px;min-height:0;
+  }
+  .ins-item{
+    display:flex;align-items:center;gap:8px;padding:0 16px;min-width:0;
+    border-right:1px solid var(--line-soft);
+  }
+  .ins-item:last-child{border-right:none;margin-left:auto}
+  .ins-ico{
+    width:19px;height:19px;border-radius:5px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;line-height:1;
+  }
+  .ins-ico.warn{background:#FBEBE4;color:#D9663A}
+  .ins-ico.ok{background:#E3F1EE;color:#0B6E63}
+  .ins-txt{font-size:11px;color:var(--ink-2);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ins-txt b{color:var(--ink);font-weight:620}
+  .ins-txt em{font-style:normal;color:#D9663A;font-weight:600;font-variant-numeric:tabular-nums}
+  .ins-cap{font-size:9.5px;color:var(--ink-3);margin-right:2px}
+
+  /* ---------- 窄屏：改为流式滚动 ---------- */
+  @media(max-width:900px){
+    body{overflow:auto}
+    .board{height:auto;min-height:0;max-width:100%;padding:16px 14px 22px;gap:11px;overflow:visible}
+    .top{flex-direction:column;gap:9px}
+    .top h1{font-size:17px}
+    .sub{font-size:11.5px}
+    .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+    .kpi:first-child{grid-column:span 2}
+    .kpi .vl{font-size:22px}
+    .grid{grid-template-columns:1fr;grid-template-rows:none;gap:9px;height:auto}
+    .c8,.c4{grid-column:span 1}
+    .card{padding:12px 13px}
+    .body{min-height:200px}
+    .insight{flex-direction:column;align-items:stretch;padding:4px 2px;gap:0}
+    .ins-item{padding:7px 14px;border-right:none;border-bottom:1px solid #EEF2F5;white-space:normal}
+    .ins-item:last-child{border-bottom:none;margin-left:0}
+    .ins-txt{white-space:normal}
+    .foot{flex-direction:column;gap:7px}
+  }
+  @media(max-width:359px){
+    .kpis{grid-template-columns:1fr}
+    .kpi:first-child{grid-column:span 1}
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header class="top">
+    <div>
+      <h1><span class="dot"></span>医院数据动态监测看板</h1>
+      <p class="sub">
+        基于好大夫在线的<b>多轮周采集</b>快照数据 · 覆盖 <b>3</b> 家三甲医院、<b>60</b> 位执业医师、
+        <b>36</b> 个科室 · 监测周期 2026-06-01 → 06-15
+      </p>
+    </div>
+    <div class="meta">
+      <span class="pill live"><span class="pulse"></span>数据已同步</span>
+      <span class="pill">第 4 批次 · 06-15 11:30</span>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+
+    <div class="card c8">
+      <div class="ch">
+        <div class="ct">患者投票总量趋势 <em>累计票数 / 采集批次</em></div>
+        <div class="legend">
+          <span><i style="background:#0B6E63"></i>累计投票</span>
+          <span><i style="background:#D9663A;opacity:.45"></i>周增量</span>
+        </div>
+      </div>
+      <div class="body" id="chart-trend"></div>
+    </div>
+
+    <div class="card c4">
+      <div class="ch"><div class="ct">三甲医院横向对比 <em>最新批次</em></div></div>
+      <div class="body" id="chart-hosp"></div>
+    </div>
+
+    <div class="card c8">
+      <div class="ch">
+        <div class="ct">医生患者投票 TOP 10 <em>票数 / 周环比</em></div>
+        <div class="legend"><span>条形长度 = 累计票数</span></div>
+      </div>
+      <div class="body" id="chart-doc"></div>
+    </div>
+
+    <div class="card c4">
+      <div class="ch"><div class="ct">科室医生分布 <em>共 36 个科室</em></div></div>
+      <div class="body" id="chart-dept" style="display:flex;align-items:center"></div>
+    </div>
+
+  </section>
+
+  <!-- 洞察条 -->
+  <section class="insight" id="insight"></section>
+
+  <footer class="foot">
+    <div>
+      <b>数据口径</b> · 票数、推荐评分、疗效/态度满意度取自医生主页公开字段；4 个批次为同一批 60 位医师的重复快照，空值按缺失处理、不计入均值。
+    </div>
+    <div class="tags">
+      <span class="tag">Python 爬虫</span>
+      <span class="tag">SQLite 快照表</span>
+      <span class="tag">SQL 聚合</span>
+      <span class="tag">Z-Score 异常检测</span>
+    </div>
+    <a class="backlink" href="../index.html">← 返回作品集</a>
+  </footer>
+
+</div>
+
+<script>
+const D = {
+ trend: [
+  {full:'初始采集', votes:6364, avg:4.49},
+  {full:'第 1 周',  votes:6850, avg:4.45},
+  {full:'第 2 周',  votes:7547, avg:4.45},
+  {full:'第 3 周',  votes:7887, avg:4.46}
+ ],
+ vote_growth: 23.9,
+ vote_added: 1523,
+ kpi: {hospitals:3, doctors:60, departments:36, votes:7887, batches:4, avg_score:4.46},
+ hospitals: [
+  {name:'北京协和医院', votes:3264, avg_score:4.58, doctors:20, growth:23.3},
+  {name:'北京朝阳医院', votes:2376, avg_score:4.37, doctors:20, growth:21.6},
+  {name:'北京安贞医院', votes:2247, avg_score:4.43, doctors:20, growth:27.5}
+ ],
+ top_doctors: [
+  {name:'马东来', dept:'皮肤科', votes:1009, delta:-78, rate:-7.2},
+  {name:'储诚兵', dept:'疝和腹壁外科', votes:426, delta:25, rate:6.2},
+  {name:'张铭',   dept:'冠心病中心', votes:357, delta:2,  rate:0.6},
+  {name:'张鸿',   dept:'呼吸与危重症医学科', votes:296, delta:14, rate:5.0},
+  {name:'任彤',   dept:'妇科肿瘤中心', votes:256, delta:39, rate:18.0},
+  {name:'潘博',   dept:'乳腺外科', votes:248, delta:50, rate:25.3},
+  {name:'黄久佐', dept:'整形美容外科', votes:232, delta:47, rate:25.4},
+  {name:'张涛',   dept:'冠心病中心', votes:211, delta:37, rate:21.3},
+  {name:'李单青', dept:'胸外科', votes:196, delta:12, rate:6.5},
+  {name:'田白羽', dept:'瓣膜与房颤外科中心', votes:191, delta:-21, rate:-9.9}
+ ],
+ depts: [
+  {name:'妇科肿瘤中心', n:4}, {name:'疝和腹壁外科', n:4}, {name:'血管外科', n:4},
+  {name:'乳腺外科', n:3}, {name:'骨科', n:3}, {name:'主动脉外科中心', n:2},
+  {name:'儿科', n:2}, {name:'冠心病中心', n:2}, {name:'其他 28 个科室', n:36}
+ ],
+ declining: [
+  {name:'马东来', hosp:'协和', dept:'皮肤科', votes:1009, delta:-78, rate:-7.2},
+  {name:'王振威', hosp:'朝阳', dept:'骨科', votes:148, delta:-27, rate:-15.4},
+  {name:'田白羽', hosp:'安贞', dept:'瓣膜与房颤外科中心', votes:191, delta:-21, rate:-9.9},
+  {name:'俞梅',   hosp:'协和', dept:'妇科肿瘤中心', votes:116, delta:-13, rate:-10.1},
+  {name:'王云龙', hosp:'安贞', dept:'冠心病中心', votes:147, delta:-11, rate:-7.0}
+ ],
+ crawl_log: [
+  {label:'初始', d:60}, {label:'06-01', d:60}, {label:'06-08', d:60}, {label:'06-15', d:60}
+ ]
+};
+
+const C = {brand:'#0B6E63', accent:'#D9663A', blue:'#2F5D8C', ink:'#131C26', ink2:'#5A6875', ink3:'#93A1AE', line:'#E4E9ED', grid:'#EFF3F6'};
+const fmt = n => n.toLocaleString('en-US');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function txt(parent, x, y, s, attrs){
+  const t = el('text', Object.assign({x:x, y:y}, attrs||{}), parent);
+  t.textContent = s;
+  return t;
+}
+
+/* ============ 渲染调度：等布局稳定再量尺寸 ============ */
+function renderAll(){
+/* ================= KPI ================= */
+(function(){
+  const items = [
+    {lb:'累计患者投票', vl:fmt(D.kpi.votes), ft:`<span class="up">▲ ${D.vote_growth}%</span> 较初始批次`, cls:'hi'},
+    {lb:'覆盖三甲医院', vl:D.kpi.hospitals, unit:'家', ft:'均 20 位医师在监'},
+    {lb:'在监执业医师', vl:D.kpi.doctors, unit:'位', ft:`分布于 ${D.kpi.departments} 个科室`},
+    {lb:'采集批次', vl:D.kpi.batches, unit:'轮', ft:'周频采集 · 失败 0 次'},
+    {lb:'平均推荐评分', vl:D.kpi.avg_score.toFixed(2), unit:'/ 5.0', ft:'<span class="down">▼ 0.03</span> 三周内基本持平'}
+  ];
+  document.getElementById('kpis').innerHTML = items.map(i=>`
+    <div class="kpi ${i.cls||''}">
+      <div class="lb">${i.lb}</div>
+      <div class="vl">${i.vl}${i.unit?`<small>${i.unit}</small>`:''}</div>
+      <div class="ft">${i.ft}</div>
+    </div>`).join('');
+})();
+
+/* ================= 趋势面积图 ================= */
+(function(){
+  const host = document.getElementById('chart-trend');
+  host.innerHTML='';
+  const W = host.clientWidth, H = host.clientHeight;
+  const pad = {l:42, r:14, t:20, b:24};
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const vals = D.trend.map(t=>t.votes);
+  const min = 5900, max = 8300;
+  const x = i => pad.l + iw * i / (vals.length - 1);
+  const y = v => pad.t + ih - (v - min) / (max - min) * ih;
+  const svg = el('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`}, host);
+
+  // 网格
+  for (let g = 6000; g <= 8000; g += 1000){
+    const yy = y(g);
+    el('line', {x1:pad.l, y1:yy, x2:W-pad.r, y2:yy, stroke:C.grid, 'stroke-width':1}, svg);
+    txt(svg, pad.l-8, yy+3.5, fmt(g), {'text-anchor':'end','font-size':9.5, fill:C.ink3});
+  }
+
+  // 周增量柱（贴基线，柱高即增量，不标数字避免与徽标打架）
+  const baseY = pad.t + ih;
+  D.trend.forEach((t,i)=>{
+    if (i===0) return;
+    const inc = t.votes - D.trend[i-1].votes;
+    const bh = inc / 760 * (ih * 0.30);
+    const isLast = i === D.trend.length - 1;
+    const bx = isLast ? x(i)-32 : x(i)-15;
+    el('rect', {x:bx, y:baseY-bh, width:30, height:bh, fill:C.accent, opacity:.22, rx:2}, svg);
+  });
+
+  // 面积
+  const pts = vals.map((v,i)=>[x(i), y(v)]);
+  const defs = el('defs', {}, svg);
+  const lg = el('linearGradient', {id:'gT', x1:0, y1:0, x2:0, y2:1}, defs);
+  el('stop', {offset:'0%', 'stop-color':C.brand, 'stop-opacity':.15}, lg);
+  el('stop', {offset:'100%', 'stop-color':C.brand, 'stop-opacity':.01}, lg);
+  const areaD = `M ${pts[0][0]} ${baseY} ` + pts.map(p=>`L ${p[0]} ${p[1]}`).join(' ') + ` L ${pts[pts.length-1][0]} ${baseY} Z`;
+  el('path', {d:areaD, fill:'url(#gT)'}, svg);
+
+  // 折线
+  el('path', {d:'M '+pts.map(p=>`${p[0]} ${p[1]}`).join(' L '), fill:'none', stroke:C.brand,
+              'stroke-width':2.2, 'stroke-linecap':'round', 'stroke-linejoin':'round'}, svg);
+
+  // 基准虚线
+  el('line', {x1:pad.l, y1:y(vals[0]), x2:x(vals.length-1), y2:y(vals[0]), stroke:C.ink3,
+              'stroke-width':1, 'stroke-dasharray':'3 3', opacity:.45}, svg);
+
+  // 点与标注
+  D.trend.forEach((t,i)=>{
+    el('circle', {cx:x(i), cy:y(t.votes), r:3.8, fill:'#fff', stroke:C.brand, 'stroke-width':2.2}, svg);
+    const anchor = i===0 ? 'start' : (i===vals.length-1 ? 'end' : 'middle');
+    const dx = i===0 ? 6 : (i===vals.length-1 ? -6 : 0);
+    txt(svg, x(i)+dx, y(t.votes)-10, fmt(t.votes),
+        {'text-anchor':anchor, 'font-size':11, 'font-weight':600, fill:C.ink});
+    txt(svg, x(i), H-6, t.full, {'text-anchor':'middle','font-size':10, fill:C.ink3});
+  });
+
+  // 增长徽标（放在最后一点右下，避开增量柱）
+  const bw = 82;
+  const bx = Math.min(x(vals.length-1) - bw, W - pad.r - bw);
+  const by = y(vals[0]) + 8;
+  el('rect', {x:bx, y:by, width:bw, height:19, rx:5, fill:'#F4FAF8', stroke:'#CFE5E0'}, svg);
+  txt(svg, bx+bw/2, by+13.2, `+${D.vote_growth}% / 3 周`,
+      {'text-anchor':'middle','font-size':10, 'font-weight':600, fill:C.brand});
+})();
+
+/* ================= 医院对比 ================= */
+(function(){
+  const host = document.getElementById('chart-hosp');
+  host.innerHTML='';
+  const W = host.clientWidth, H = host.clientHeight;
+  const svg = el('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`}, host);
+  const maxV = Math.max(...D.hospitals.map(h=>h.votes));
+  const rowH = H / D.hospitals.length;
+  const colors = [C.brand, C.blue, '#7FA3C6'];
+
+  D.hospitals.forEach((h,i)=>{
+    const y0 = i * rowH + (rowH - 46)/2;
+    txt(svg, 0, y0+9, h.name, {'font-size':11.5, 'font-weight':560, fill:C.ink});
+    txt(svg, W, y0+9, fmt(h.votes), {'text-anchor':'end','font-size':12, 'font-weight':660, fill:C.ink});
+
+    el('rect', {x:0, y:y0+16, width:W, height:6, rx:3, fill:'#EFF3F6'}, svg);
+    el('rect', {x:0, y:y0+16, width:W*h.votes/maxV, height:6, rx:3, fill:colors[i]}, svg);
+
+    txt(svg, 0, y0+36, `均分 ${h.avg_score.toFixed(2)} · ${h.doctors} 位医师 · 三周 ${h.growth>0?'+':''}${h.growth}%`,
+        {'font-size':9.5, fill:C.ink3});
+  });
+})();
+
+/* ================= 医生 TOP10（单行：名次 / 姓名 / 科室 / 条形 / 票数） ================= */
+(function(){
+  const host = document.getElementById('chart-doc');
+  host.innerHTML='';
+  const W = host.clientWidth, H = host.clientHeight;
+  const rows = D.top_doctors;
+  const rowH = H / rows.length;
+  const wide = W > 620;
+  const padL = wide ? 156 : 76;      // 条形起点
+  const padR = wide ? 104 : 62;
+  const iw = Math.max(50, W - padL - padR);
+  const maxV = Math.max(...rows.map(r=>r.votes));
+  const svg = el('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`}, host);
+  const fs = rowH >= 24 ? 11.5 : 10.5;
+
+  rows.forEach((r,i)=>{
+    const cy = i * rowH + rowH/2 + 1;
+    txt(svg, 0, cy+4, String(i+1).padStart(2,'0'), {'font-size':9.5, fill:C.ink3});
+    txt(svg, 19, cy+4, r.name, {'font-size':fs, 'font-weight':560, fill:C.ink});
+    if (wide){
+      const dn = r.dept.length>8 ? r.dept.slice(0,8)+'…' : r.dept;
+      txt(svg, 66, cy+3.5, dn, {'font-size':9.5, fill:C.ink3});
+    }
+
+    const bh = rowH >= 28 ? 9 : 7;
+    const bx = padL, bw = iw * r.votes / maxV;
+    el('rect', {x:bx, y:cy-bh/2, width:iw, height:bh, rx:bh/2, fill:'#F3F6F8'}, svg);
+    const color = r.delta<0 ? C.accent : (i===0 ? C.brand : (r.rate>=20 ? '#3E8E82' : '#8FB5AE'));
+    el('rect', {x:bx, y:cy-bh/2, width:Math.max(bw,3), height:bh, rx:bh/2, fill:color}, svg);
+
+    // 右侧：宽屏两列（百分比 + 票数），窄屏只留票数
+    const vs = fmt(r.votes);
+    txt(svg, W, cy+4, vs, {'text-anchor':'end','font-size':11.5, 'font-weight':650, fill:C.ink});
+    if (wide){
+      txt(svg, W - 46, cy+3.5, `${r.delta>0?'▲':'▼'}${Math.abs(r.rate)}%`,
+          {'text-anchor':'end','font-size':8.5, fill:r.delta<0?C.accent:(r.rate>=20?C.brand:C.ink3)});
+    }
+  });
+})();
+
+/* ================= 科室环形图 ================= */
+(function(){
+  const host = document.getElementById('chart-dept');
+  host.innerHTML='';
+  const availH = host.clientHeight;
+  const availW = host.clientWidth;
+  const size = Math.max(96, Math.min(190, availH - 26, availW * 0.46));
+  const R = size*0.41, r = size*0.26, cx = size/2, cy = size/2;
+  const total = D.depts.reduce((a,b)=>a+b.n, 0);
+  const palette = [C.brand,'#2F7F73','#4E9388',C.blue,'#5A82AC','#8AA3BF','#9FB4C9','#B7C7D6','#CFDAE3'];
+
+  const wrap = document.createElement('div');
+  wrap.style.cssText = `display:flex;align-items:center;justify-content:center;gap:16px;width:100%;height:100%;min-width:0`;
+  host.appendChild(wrap);
+
+  const svg = el('svg', {width:size, height:size, viewBox:`0 0 ${size} ${size}`, style:'flex:0 0 auto'}, wrap);
+  let a0 = -Math.PI/2;
+  D.depts.forEach((d,i)=>{
+    const ang = d.n / total * Math.PI * 2;
+    const a1 = a0 + ang, large = ang > Math.PI ? 1 : 0;
+    const p = (rad, a) => [cx + rad*Math.cos(a), cy + rad*Math.sin(a)];
+    const [x0,y0] = p(R,a0), [x1,y1] = p(R,a1), [xi1,yi1] = p(r,a1), [xi0,yi0] = p(r,a0);
+    el('path', {d:`M ${x0} ${y0} A ${R} ${R} 0 ${large} 1 ${x1} ${y1} L ${xi1} ${yi1} A ${r} ${r} 0 ${large} 0 ${xi0} ${yi0} Z`,
+                fill:palette[i%palette.length], stroke:'#fff', 'stroke-width':1.5}, svg);
+    a0 = a1;
+  });
+  txt(svg, cx, cy-1, total, {'text-anchor':'middle','font-size':Math.round(size*0.13), 'font-weight':660, fill:C.ink});
+  txt(svg, cx, cy+11, '医师', {'text-anchor':'middle','font-size':9, fill:C.ink3});
+
+  const lg = document.createElement('div');
+  lg.style.cssText = 'flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;overflow:hidden';
+  D.depts.slice(0,7).forEach((d,i)=>{
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:5px;font-size:10px;color:#5A6875;white-space:nowrap;line-height:1.5';
+    row.innerHTML = `<i style="width:6px;height:6px;border-radius:1.5px;background:${palette[i%palette.length]};flex:0 0 auto"></i>
+      <span style="overflow:hidden;text-overflow:ellipsis;flex:1 1 auto">${d.name}</span>
+      <b style="color:#131C26;font-weight:600;font-variant-numeric:tabular-nums">${d.n}</b>`;
+    lg.appendChild(row);
+  });
+  const more = document.createElement('div');
+  more.style.cssText = 'font-size:9.5px;color:#93A1AE;padding-left:11px;margin-top:1px';
+  more.textContent = '+ 其余 28 个科室共 36 位';
+  lg.appendChild(more);
+  wrap.appendChild(lg);
+})();
+
+/* ================= 洞察条 ================= */
+(function(){
+  const box = document.getElementById('insight');
+  box.innerHTML='';
+  const top = D.declining[0];
+  const worst = D.declining.slice().sort((a,b)=>a.rate-b.rate)[0];
+  box.innerHTML = `
+    <div class="ins-item">
+      <span class="ins-ico warn">!</span>
+      <span class="ins-txt">头部回落：<b>${top.name}</b>（${top.hosp}·${top.dept}）${fmt(top.votes)} 票仍居首，环比 <em>${top.delta}（${top.rate}%）</em></span>
+    </div>
+    <div class="ins-item">
+      <span class="ins-txt"><span class="ins-cap">降幅最大</span><b>${worst.name}</b> <em>${worst.rate}%</em> · 共 ${D.declining.length} 位医师票数回落</span>
+    </div>
+    <div class="ins-item">
+      <span class="ins-ico ok">✓</span>
+      <span class="ins-txt"><span class="ins-cap">采集完整性</span>4 批次 · <b>3 院 × 60 医师</b> · 错误 0 · 字段对齐 100%</span>
+    </div>`;
+})();
+}
+let _lastW = 0, _lastH = 0, _raf = null;
+function _scheduleRender(){
+  if (_raf) cancelAnimationFrame(_raf);
+  _raf = requestAnimationFrame(()=>{
+    const b = document.querySelector('.board');
+    const w = b.clientWidth, h = b.clientHeight;
+    if (w === _lastW && h === _lastH) return;   // 尺寸未变不重绘，避免观察器死循环
+    _lastW = w; _lastH = h;
+    renderAll();
+  });
+}
+function _boot(){
+  _scheduleRender();
+  if (window.ResizeObserver){
+    const b = document.querySelector('.board');
+    new ResizeObserver(()=>_scheduleRender()).observe(b);
+  }
+}
+if (document.fonts && document.fonts.ready){
+  document.fonts.ready.then(_boot);
+  window.addEventListener('load', ()=>setTimeout(_boot, 60));
+} else {
+  window.addEventListener('load', _boot);
+}
+let _rt;
+window.addEventListener('resize', ()=>{clearTimeout(_rt); _rt=setTimeout(_scheduleRender, 180)});
+
+</script>
+</body>
+</html>
